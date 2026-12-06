@@ -1,0 +1,4 @@
+path,players,ppg_before,ppg_after,change_ppg,change_mpg,change_pts_per_40,pct_kept_80pct_scoring
+stayed,538,14.5,14.3,-0.1,-0.3,-0.2,83.0
+moved to another mid-major,138,13.6,10.1,-3.6,-5.1,-2.5,45.0
+moved up to power,125,16.0,8.9,-7.1,-8.6,-5.4,16.0

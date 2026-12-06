@@ -1,0 +1,33 @@
+season,direction,name,other_team,other_tier,ppg_before,ppg_after,mpg_after,was_leading_scorer
+2022,in,Abbey Ellis,Cal Poly,mid,15.3,11.5,29.0,False
+2022,in,Mide Oriyomi,Northeastern,mid,11.6,2.5,9.6,False
+2022,in,Jeanae Terry,Illinois,power,10.7,7.2,29.7,False
+2022,out,Kayana Traylor,Virginia Tech,power,15.0,10.4,27.2,True
+2022,out,Fatou Diagne,Houston,mid,8.5,3.1,12.1,False
+2022,out,Karissa McLaughlin,Marquette,power,7.6,13.1,34.4,False
+2022,out,Tamara Farquhar,Michigan State,power,6.5,6.3,26.6,False
+2023,in,Caitlyn Harper,California Baptist,mid,17.8,10.4,23.7,True
+2023,in,Lasha Petree,Rutgers,power,8.3,14.7,23.8,False
+2023,out,Ra Shaya Kyle,Florida,power,11.0,9.4,20.5,False
+2023,out,Rokia Doumbia,USC,power,3.9,3.0,15.8,False
+2023,out,Mide Oriyomi,Florida A&M,mid,2.5,10.0,27.6,False
+2023,out,Nyagoa Gony,UC Irvine,mid,1.4,2.6,13.4,False
+2024,in,Alaina Harper,Grand Canyon,mid,5.0,1.4,8.4,False
+2024,in,Mila Reynolds,Maryland,power,1.1,2.4,7.7,False
+2024,out,Ava Learn,Murray State,mid,3.1,11.2,21.0,False
+2024,out,Lilly Stoddard,Butler,power,0.4,1.8,7.3,False
+2025,in,Reagan Bass,Akron,mid,16.4,7.8,23.3,True
+2025,in,Destini Lombard,Stephen F. Austin,mid,10.1,9.6,28.4,False
+2025,in,Mahri Petree,UTEP,mid,8.3,2.6,10.8,False
+2025,out,Mary Ashley Stevenson,Stanford,power,9.7,4.5,17.5,False
+2025,out,Emily Monson,Middle Tennessee,mid,0.7,1.3,7.1,False
+2026,in,Taylor Feldman,Northern Arizona,mid,16.6,6.3,16.7,False
+2026,in,Nya Smith,UNC Greensboro,mid,11.0,8.0,23.9,False
+2026,in,Kiki Smith,Arkansas,power,10.0,10.7,26.4,False
+2026,in,Saige Stahl,Indiana State,mid,7.6,1.2,10.3,False
+2026,in,Tara Daye,St. John's,power,6.0,12.4,28.6,False
+2026,out,Rashunda Jones,Michigan State,power,9.9,11.7,27.6,True
+2026,out,Sophie Swanson,Virginia Tech,power,9.0,2.3,7.1,False
+2026,out,Jordyn Poole,Dayton,mid,2.8,5.5,18.5,False
+2026,out,Amiyah Reynolds,UT Arlington,mid,1.9,2.6,17.5,False
+2026,out,Jayla Smith,Missouri,power,0.0,7.8,23.7,False

@@ -1,0 +1,75 @@
+{
+  "mid_major_fallout": [
+    {
+      "fate": "kept star",
+      "teams": 563,
+      "margin_before": -1.2,
+      "margin_after": 0.4,
+      "change": 1.62,
+      "se": 0.25
+    },
+    {
+      "fate": "lost star to another mid-major",
+      "teams": 142,
+      "margin_before": -7.3,
+      "margin_after": -7.1,
+      "change": 0.15,
+      "se": 0.63
+    },
+    {
+      "fate": "star left D1 (graduated or turned pro)",
+      "teams": 453,
+      "margin_before": -1.3,
+      "margin_after": -3.2,
+      "change": -1.95,
+      "se": 0.36
+    },
+    {
+      "fate": "lost star to a power team",
+      "teams": 132,
+      "margin_before": -0.0,
+      "margin_after": -2.6,
+      "change": -2.55,
+      "se": 0.59
+    }
+  ],
+  "power_importers": {
+    "team_seasons": 390,
+    "importer_team_seasons": 111,
+    "effect_on_margin_controlling_last_season": 0.51,
+    "se": 0.73,
+    "margin_persistence": 0.73
+  },
+  "transfer_share_vs_winning": {
+    "big_ten_latest": {
+      "teams": 18,
+      "corr_transfer_share_vs_this_season_margin": -0.55,
+      "corr_transfer_share_vs_last_season_margin": -0.53,
+      "margin_per_10pt_transfer_share_controlling_last_season": -1.4,
+      "se": 1.34
+    },
+    "all_power_era": {
+      "teams": 390,
+      "corr_transfer_share_vs_this_season_margin": -0.16,
+      "corr_transfer_share_vs_last_season_margin": -0.17,
+      "margin_per_10pt_transfer_share_controlling_last_season": -0.22,
+      "se": 0.19
+    }
+  },
+  "definitions": {
+    "power_conference_ids": [
+      2,
+      4,
+      7,
+      8,
+      21,
+      23
+    ],
+    "first_player_season": 2017,
+    "star": "team's leading scorer with >= 250 points (regular season + postseason)",
+    "transfer": "primary team (most minutes) differs between consecutive seasons, both D1",
+    "era_start": 2022,
+    "rating_cap": 25,
+    "season": "labelled by the year it ends (2026 = 2025-26)"
+  }
+}

@@ -1,0 +1,5 @@
+# Raw data set (8.5 GB): provided by the challenge, not redistributed
+NCAA Women's Basketball Data Files 2026/
+.venv/
+__pycache__/
+.DS_Store
