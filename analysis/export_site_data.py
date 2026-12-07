@@ -51,6 +51,7 @@ def main() -> None:
         "importers": findings["power_importers"],
         "reverse": findings["transfer_share_vs_winning"],
         "tournament": records(read("ncaa_tournament").fillna("")),
+        "tourney_expected": records(read("tournament_expected")),
         "exchange": records(read("talent_exchange")),
         "stage": records(read("mover_stage")),
         "robust": findings["robustness"],

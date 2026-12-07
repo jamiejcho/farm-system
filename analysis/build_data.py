@@ -446,6 +446,46 @@ def ncaa_tournament(con) -> pd.DataFrame:
     """).df()
 
 
+def tournament_expected(con) -> pd.DataFrame:
+    """Mid-major wins vs. power teams in the NCAA tournament, actual vs. expected.
+
+    Expected wins come from each matchup's regular-season rating difference, through a
+    logistic curve fitted on all regular-season D1 games (rating difference plus home
+    court). Tournament games are treated as neutral; early rounds are often hosted by
+    higher seeds, so this slightly flatters the mid-majors' expected wins in every era.
+    The data has no seeds, so this is the stand-in for a seed-adjusted check.
+    """
+    reg = con.execute("""
+        select rh.rating - ra.rating as diff, (g.home_score > g.away_score)::int as w,
+               1 - coalesce(g.neutral_site, false)::int as home
+        from games g
+        join ratings rh on rh.team_id = g.home_id and rh.season = g.season
+        join ratings ra on ra.team_id = g.away_id and ra.season = g.season
+        where g.season_type = 2 and g.status_type_completed
+    """).df()
+    X, y, b = reg[["diff", "home"]].to_numpy(float), reg.w.to_numpy(float), np.zeros(2)
+    for _ in range(25):
+        p = 1 / (1 + np.exp(-X @ b))
+        b += np.linalg.solve(X.T @ (X * (p * (1 - p))[:, None]), X.T @ (y - p))
+    t = con.execute("""
+        with s as (
+            select season, home_id as t, away_id as o, home_won::int as w from ncaa
+            union all
+            select season, away_id, home_id, (not home_won)::int from ncaa)
+        select s.season, s.w, a.rating - b.rating as diff
+        from s
+        join tier ta on ta.team_id = s.t and ta.season = s.season
+        join tier tb on tb.team_id = s.o and tb.season = s.season
+        join ratings a on a.team_id = s.t and a.season = s.season
+        join ratings b on b.team_id = s.o and b.season = s.season
+        where ta.tier = 'mid' and tb.tier = 'power'
+    """).df()
+    t["expected"] = 1 / (1 + np.exp(-b[0] * t["diff"]))
+    out = t.groupby("season").agg(games=("w", "size"), wins=("w", "sum"),
+                                  expected_wins=("expected", "sum"), avg_rating_diff=("diff", "mean")).reset_index()
+    return out.round({"expected_wins": 1, "avg_rating_diff": 1})
+
+
 def talent_exchange(con) -> pd.DataFrame:
     """Scoring mid-majors send up vs. scoring they get back from power transfers.
 
@@ -656,6 +696,7 @@ def main() -> None:
     con.execute("create or replace table ratings as select * from ratings_df")
     tables["team_ratings"] = ratings
     tables["ncaa_tournament"] = ncaa_tournament(con)
+    tables["tournament_expected"] = tournament_expected(con)
     tables["talent_exchange"] = talent_exchange(con)
     tables["mover_stage"] = mover_stage(con)
     tables["gap_by_season"] = gap_by_season(ratings)
