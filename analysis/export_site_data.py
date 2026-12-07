@@ -54,6 +54,8 @@ def main() -> None:
         "exchange": records(read("talent_exchange")),
         "stage": records(read("mover_stage")),
         "robust": findings["robustness"],
+        "adjusted": findings["adjusted_change_by_group"],
+        "push": findings["transfer_push"],
         "purdue": records(read("purdue_seasons").query("season >= 2017")),
         "purdueTransfers": records(read("purdue_transfers")),
         "bigTen": records(big_ten),

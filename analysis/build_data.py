@@ -289,6 +289,37 @@ def paradox(con) -> dict:
         group by all order by change desc
     """).df()
 
+    # Same measure for every group: next-season change in margin, adjusted to a
+    # common starting margin (each group's own intercept, shared slope on last
+    # season's margin centred at the tier mean).
+    fate_rows = con.execute(f"""
+        with fate as (
+            select s.season, s.team_id,
+                   case when m.athlete_id is null then 'star left D1 (graduated or turned pro)'
+                        when not m.moved then 'kept star'
+                        when m.to_tier = 'power' then 'lost star to a power team'
+                        else 'lost star to another mid-major' end as fate
+            from player_season s
+            left join moves m on m.athlete_id = s.athlete_id and m.season = s.season + 1
+            where s.tier = 'mid' and s.scoring_rank = 1 and s.points >= {STAR_MIN_POINTS}
+              and s.season between {ERA_START - 1} and (select max(season) - 1 from player_season))
+        select fate, r0.margin as margin_before, r1.margin as margin_after
+        from fate
+        join team_results r0 on r0.team_id = fate.team_id and r0.season = fate.season
+        join team_results r1 on r1.team_id = fate.team_id and r1.season = fate.season + 1
+    """).df()
+
+    def adjusted(df: pd.DataFrame, group: str) -> list[dict]:
+        groups = sorted(df[group].unique())
+        D = np.column_stack([(df[group] == g).astype(float) for g in groups])
+        X = np.column_stack([D, df.margin_before - df.margin_before.mean()])
+        y = (df.margin_after - df.margin_before).values
+        coef = np.linalg.lstsq(X, y, rcond=None)[0]
+        resid = y - X @ coef
+        se = np.sqrt(np.diag(np.linalg.inv(X.T @ X)) * resid.var(ddof=X.shape[1]))
+        return [{"group": str(g), "teams": int(D[:, i].sum()), "adjusted_change": round(float(coef[i]), 2),
+                 "se": round(float(se[i]), 2)} for i, g in enumerate(groups)]
+
     importers = con.execute(f"""
         with imports as (
             select season, to_team as team_id, count(*) as stars_in from moves
@@ -305,6 +336,9 @@ def paradox(con) -> dict:
     """).df()
     coef, se = ols(np.column_stack([importers.imported.astype(float), importers.margin_before]),
                    importers.margin_after.values)
+    adjusted_rows = (adjusted(fate_rows, "fate")
+                     + adjusted(importers.assign(g=np.where(importers.imported, "power team imported a star",
+                                                                 "power team did not import a star")), "g"))
 
     mix = con.execute(f"""
         select m.season, m.team_id, t.conf_id, m.transfer_share,
@@ -337,6 +371,7 @@ def paradox(con) -> dict:
             "margin_persistence": round(float(coef[2]), 2),
         },
         "transfer_share_vs_winning": reverse,
+        "adjusted_change_by_group": adjusted_rows,
     }
 
 
@@ -418,7 +453,7 @@ def talent_exchange(con) -> pd.DataFrame:
     got_back: points the power-to-mid transfers scored at their new mid-major.
     Both are measured in mid-major games, so they are comparable.
     """
-    return con.execute("""
+    exchange = con.execute("""
         select season,
                count(*) filter (where from_tier = 'mid' and to_tier = 'power') as players_up,
                count(*) filter (where from_tier = 'power' and to_tier = 'mid') as players_down,
@@ -428,7 +463,15 @@ def talent_exchange(con) -> pd.DataFrame:
                round(avg(ppg_after) filter (where from_tier = 'power' and to_tier = 'mid'), 1) as down_ppg_after
         from moves where moved and season >= 2018
         group by season order by season
-    """).df().assign(got_back_per_point_sent=lambda d: (d.points_got_back / d.points_sent_up).round(2))
+    """).df()
+    mid_points = con.execute("""
+        select season + 1 as season, sum(points)::int as mid_points_season_before
+        from player_season where tier = 'mid' group by all
+    """).df()
+    return (exchange.merge(mid_points, on="season")
+            .assign(got_back_per_point_sent=lambda d: (d.points_got_back / d.points_sent_up).round(2),
+                    pct_sent_up=lambda d: (100 * d.points_sent_up / d.mid_points_season_before).round(1),
+                    pct_got_back=lambda d: (100 * d.points_got_back / d.mid_points_season_before).round(1)))
 
 
 def mover_stage(con) -> pd.DataFrame:
@@ -522,6 +565,70 @@ def robustness(con, ratings: pd.DataFrame) -> dict:
     }
 
 
+def transfer_push(con) -> dict:
+    """How much do transfers move team ratings, and how much do cross-tier flows push the gap?
+
+    For each team-season (2017-18 on), regress this season's rating on last season's
+    rating plus the points (scored last season, at the old school) brought in from
+    mid-majors, brought in from power teams, lost to mid-majors, lost to power teams
+    and lost to players leaving D1. Fitted separately for power and mid-major teams,
+    because a point scored at a mid-major is worth less at a power school.
+
+    The push on the gap in a season is the average rating change that cross-tier
+    transfers alone predict for power teams minus the same for mid-majors. It is the
+    effect of that season's moves, not a running total.
+    """
+    d = con.execute("""
+        with f as (select season, from_team, to_team, from_tier, to_tier, from_points as p from moves where moved),
+        sides as (
+            select season, to_team as team_id, 'in' as dir, from_tier as other, p from f
+            union all
+            select season, from_team, 'out', to_tier, p from f),
+        agg as (
+            select season, team_id,
+                   sum(p) filter (where dir = 'in' and other = 'mid') as in_mid,
+                   sum(p) filter (where dir = 'in' and other = 'power') as in_power,
+                   sum(p) filter (where dir = 'out' and other = 'mid') as out_mid,
+                   sum(p) filter (where dir = 'out' and other = 'power') as out_power
+            from sides group by all),
+        gone as (
+            select a.season + 1 as season, a.team_id, sum(a.points) as p
+            from player_season a
+            left join player_season b on b.athlete_id = a.athlete_id and b.season = a.season + 1
+            where b.athlete_id is null and a.season < (select max(season) from player_season)
+            group by all)
+        select r1.season, r1.team_id, t.tier,
+               r0.rating as r0, r1.rating as r1, r0.rating_capped as c0, r1.rating_capped as c1,
+               coalesce(in_mid, 0) as in_mid, coalesce(in_power, 0) as in_power,
+               coalesce(out_mid, 0) as out_mid, coalesce(out_power, 0) as out_power,
+               coalesce(gone.p, 0) as gone
+        from ratings r1
+        join ratings r0 on r0.team_id = r1.team_id and r0.season = r1.season - 1
+        join tier t on t.team_id = r1.team_id and t.season = r1.season
+        left join agg on agg.season = r1.season and agg.team_id = r1.team_id
+        left join gone on gone.season = r1.season and gone.team_id = r1.team_id
+        where r1.season > {first}
+    """.format(first=FIRST_PLAYER_SEASON)).df()
+    flows = ["in_mid", "in_power", "out_mid", "out_power", "gone"]
+    out = {"coefficients_per_100_points": {}, "push_on_gap_by_season": {}}
+    for before, after, label in [("r0", "r1", "uncapped"), ("c0", "c1", "capped")]:
+        coefs = {}
+        for tier in ["power", "mid"]:
+            sub = d[d.tier == tier]
+            c, se = ols(np.column_stack([sub[flows] / 100, sub[before]]), sub[after].values)
+            coefs[tier] = {k: [round(float(c[i + 1]), 2), round(float(se[i + 1]), 2)] for i, k in enumerate(flows)}
+            coefs[tier]["team_seasons"] = len(sub)
+            # Cross-tier part only: power gains from mid imports and loses exports to mids; and vice versa.
+            gain, loss = ("in_mid", "out_mid") if tier == "power" else ("in_power", "out_power")
+            d.loc[sub.index, "push_" + label] = (c[flows.index(gain) + 1] * sub[gain] + c[flows.index(loss) + 1] * sub[loss]) / 100
+        out["coefficients_per_100_points"][label] = coefs
+        by = d.groupby(["season", "tier"])["push_" + label].mean().unstack()
+        out["push_on_gap_by_season"][label] = {int(k): round(float(v), 2) for k, v in (by.power - by.mid).items()}
+        out["push_power_side_" + label] = {int(k): round(float(v), 2) for k, v in by.power.items()}
+        out["push_mid_side_" + label] = {int(k): round(float(-v), 2) for k, v in by.mid.items()}
+    return out
+
+
 def main() -> None:
     OUT.mkdir(exist_ok=True)
     con = connect()
@@ -553,6 +660,7 @@ def main() -> None:
 
     findings = paradox(con)
     findings["robustness"] = robustness(con, ratings)
+    findings["transfer_push"] = transfer_push(con)
     findings["definitions"] = {
         "power_conference_ids": list(POWER_CONF_IDS),
         "first_player_season": FIRST_PLAYER_SEASON,
