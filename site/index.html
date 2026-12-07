@@ -122,7 +122,7 @@
         <span><i class="line" style="background:var(--down)"></i>Power-conference stars who changed teams</span>
       </div>
       <div class="chart" id="exodus-line" role="img" aria-label="Line chart: share of all leading scorers who played for a different D1 team the next season, 2017-18 to 2025-26. Mid-major stars rise from 1% to 25%; those moving up to power teams rise from 1% to 12%; power-conference stars rise to about 18%."></div>
-      <p class="note">Share of <em>all</em> leading scorers (at least 250 points), including those who graduated or turned pro. Counting only stars who stayed in D1, the share is higher, 52% in 2025–26, but that figure jumped partly because fewer stars came back that year as the extra eligibility year granted after COVID-19 ran out. The share of all stars was flat at 25% in 2024–25 and 2025–26.</p>
+      <p class="note">Share of <em>all</em> leading scorers (at least 250 points), including those who graduated or turned pro. Counting only stars who stayed in D1, the share is higher, 52% in 2025–26, but that figure jumped partly because fewer stars came back that year as the extra eligibility year granted after COVID-19 ran out. The share of all stars was flat at 25% in 2024–25 and 2025–26. The 2021–22 point rests on a smaller base: the 2020–21 season was shortened by COVID-19, so only 191 mid-major leading scorers reached 250 points, against about 270 in other years.</p>
     </div>
     <div class="prose">
       <p>Power-conference stars move too, but almost always sideways, to another power program. For mid-majors, the traffic runs one way: up.</p>
@@ -177,7 +177,7 @@
 <section id="players">
   <div class="wrap">
     <p class="num">3 · The players</p>
-    <h2>The players trade points for one final season on a bigger stage</h2>
+    <h2>The players trade points for a bigger stage, for most of them in a final season</h2>
     <div class="prose">
       <p>Each line is a mid-major leading scorer who moved up to a power program between 2021–22 and 2025–26, from her last season at the mid-major to her first at the new school. Gold lines scored more after the move; gray lines scored less.</p>
     </div>
@@ -239,17 +239,24 @@
     <p class="note" id="worth-note"></p>
     <div class="prose">
       <p>At a power program, a point scored at a mid-major is worth about a third of a point scored at another power program. A typical mid-major star brings about 460 points, which works out to roughly +0.8 points of rating: about what the importer comparison above found, and too small to pick out of the noise of one team's season. The same transfer costs the mid-major she left more than the power team gains.</p>
-      <p>Add up every cross-tier move in a season and the model gives that season's push on the gap. Two things stand out:</p>
+      <p>Add up every cross-tier move in a season and the model gives that season's push on the gap. Ratings carry over from one season to the next (about 80% of a team's rating does), so each season's push also stacks on the ones before. Three things stand out:</p>
     </div>
-    <div class="cards" id="push-cards"></div>
-    <p class="note">Predicted effect of that season's cross-tier transfers alone on the power-minus-mid-major gap in ratings, from the estimates above. It's the effect of one season's moves, not a running total, and it comes from a model, so treat it as an estimate. With margins capped at 25 the pattern is the same, slightly smaller (1.1 points in 2025–26).</p>
+    <div class="figure">
+      <div class="legend">
+        <span><i style="background:var(--power)"></i>That season's push</span>
+        <span><i class="line" style="background:var(--ink)"></i>Running total, with earlier pushes carried over</span>
+      </div>
+      <div class="chart" id="push" role="img" aria-label="Column chart with a line, 2017-18 to 2025-26. The push on the gap from each season's cross-tier transfers is about zero until 2021-22, then 0.25, 0.65, 0.75 and 1.34 points. The running total reaches about 2.4 points in 2025-26."></div>
+      <p class="note" id="push-note"></p>
+    </div>
     <div class="prose">
       <p><b>First, transfers didn't cause the 2022–23 step.</b> Their push that season was only about a quarter of a point, against a step of 3.5 to 4 points. Something else lifted the power conferences that year. The data can't say what, but one candidate is the surge in attention and money around women's basketball that began then and flowed mostly to power programs.</p>
-      <p><b>Second, the push has grown every season since,</b> to about 1.3 points in 2025–26, and most of it (from about 70% to over 90%, depending on the year) comes from mid-majors getting weaker rather than power teams getting stronger. The farm system didn't open the gap. But it now pushes the gap wider every year, and that may be part of why the gap hasn't closed back up.</p>
+      <p><b>Second, the push has grown every season since,</b> to about 1.3 points in 2025–26. It keeps growing because more players cross each year, and because each move takes more from one side than it adds to the other.</p>
+      <p><b>Third, the model expects more widening than actually happened.</b> Carried forward, the pushes since 2022–23 add up to about 2.3 points of extra gap by 2025–26. The actual gap grew only about 1.1 points over those seasons (23.6 to 24.7), and with blowouts capped it shrank by about 1.1. So either the model overstates what transfers do, or something else has been pulling the tiers back together, or both, and the data can't separate these. The model isn't a controlled experiment. Teams don't take transfers at random: programs on the rise, or with a new coach, tend to recruit more of them, so some of what the model credits to transfers may belong to whatever drew them. The direction is the solid part. The farm system didn't open the gap, and it works against closing it. How much it adds is an estimate, likely an upper bound.</p>
       <h3>So who wins?</h3>
       <p><b>The players</b> trade a starring role for one season on a bigger stage. Whether that's a good deal is theirs to judge, and their name, image and likeness earnings aren't in the data.</p>
       <p><b>The mid-majors</b> lose: their stars, a growing share of their scoring, and their foothold in March.</p>
-      <p><b>The power programs</b> win as a group, slowly and mostly at the mid-majors' expense, while no single program visibly gains from any one import.</p>
+      <p><b>The power programs</b> win as a group, slowly, while no single program visibly gains from any one import. Each move costs the mid-major more than it adds to the power team.</p>
     </div>
   </div>
 </section>
@@ -299,7 +306,7 @@
       <dt>Transfer</dt><dd>A player whose main team (most minutes) changed between consecutive seasons, both in D1. ESPN player IDs stay the same across schools.</dd>
       <dt>Team rating</dt><dd>A least-squares margin rating adjusting for opponent strength and home court, from regular-season D1-vs-D1 games.</dd>
       <dt>NCAA tournament</dt><dd>Games labelled as the NCAA Women's Championship. First Four games are left out of the Sweet 16 count, which means two wins in the main bracket.</dd>
-      <dt>Transfer push</dt><dd>Each team's rating is modelled from its rating the season before plus the points (scored the season before) it brought in and lost through transfers, split by tier, and the points it lost to players leaving D1. Fitted separately for power teams and mid-majors. A season's push is the average rating change the cross-tier transfers alone predict for power teams, minus the same for mid-majors.</dd>
+      <dt>Transfer push</dt><dd>Each team's rating is modelled from its rating the season before plus the points (scored the season before) it brought in and lost through transfers, split by tier, and the points it lost to players leaving D1. Fitted separately for power teams and mid-majors. A season's push is the average rating change the cross-tier transfers alone predict for power teams, minus the same for mid-majors. The running total carries each tier's earlier pushes forward at that tier's estimated carry-over from last season's rating (about 0.8). Ratings average zero across D1 each season, so only the gap between tiers is meaningful; the model can't say how much of it is one tier rising versus the other falling.</dd>
       <dt>Talent exchange</dt><dd>Points sent up: what mid-major-to-power transfers scored at their mid-major the season before they moved. Points got back: what power-to-mid-major transfers scored at their new mid-major. All players, not only stars.</dd>
     </dl>
     <h3>Checks against the obvious objections</h3>
@@ -313,7 +320,7 @@
       <li><b>Points aren't equal across tiers:</b> the transfer-push model values a mid-major point and a power point separately, on both the giving and the receiving end.</li>
     </ul>
     <h3>Limits</h3>
-    <p>This is a correlational story. The transfer exception, NIL and an extra year of eligibility granted after COVID-19 all arrived around 2021, so the data can show timing but can't separate their effects. Two later changes overlap the most recent seasons too. The surge in attention and money around women's basketball from 2022–23 on is one candidate for the step in the gap that the transfers don't explain. And the House v. NCAA settlement let schools pay athletes directly from July 1, 2025, so 2025–26, the most extreme season in several charts, is also the first season of revenue sharing. Players who sat out a season don't register as transfers, so transfer rates are lower bounds. The tournament comparison rests on one tournament a year, so it shows a pattern rather than a precise rate. The Big Ten and Purdue comparisons involve small numbers and are shown as patterns, not proof.</p>
+    <p>This is a correlational story. The transfer exception, NIL and an extra year of eligibility granted after COVID-19 all arrived around 2021, so the data can show timing but can't separate their effects. Two later changes overlap the most recent seasons too. The surge in attention and money around women's basketball from 2022–23 on is one candidate for the step in the gap that the transfers don't explain. And the House v. NCAA settlement let schools pay athletes directly from July 1, 2025, so 2025–26, the most extreme season in several charts, is also the first season of revenue sharing. Players who sat out a season don't register as transfers, so transfer rates are lower bounds. The transfer-push model shares this limit: teams choose their transfers, and programs on the rise or with new coaches recruit more of them, so its estimates can mix the transfers' effect with whatever drew them, and its predicted widening runs ahead of the actual gap. The tournament comparison rests on one tournament a year, so it shows a pattern rather than a precise rate. The Big Ten and Purdue comparisons involve small numbers and are shown as patterns, not proof.</p>
     <h3>Sources for rule and settlement dates</h3>
     <p class="note">
       <a href="https://www.ncaa.org/news/2021/4/28/division-i-board-of-directors-presidential-forum-discuss-sustainability.aspx">NCAA: Division I Board of Directors ratifies one-time transfer exception (April 28, 2021)</a><br>
@@ -677,9 +684,37 @@
     ["At a mid-major: 100 points imported from a power team", cv(co.mid.in_power)],
   ].map(([t, v]) => `<div class="card"><div class="t">${t}</div><div class="v">${v}</div><div class="s">points of rating the next season</div></div>`).join(""));
   d3.select("#worth-note").text(`Points are what the players scored the season before, at their old school. Estimated separately for power teams (${co.power.team_seasons} team-seasons) and mid-majors (${co.mid.team_seasons}), 2017–18 to 2025–26, controlling for each team's rating the season before and for points lost to players leaving D1. ± shows the 95% interval.`);
-  const pu = D.push.push_on_gap_by_season.uncapped, pm = D.push.push_mid_side_uncapped;
-  d3.select("#push-cards").html([2023, 2024, 2025, 2026].map(sn =>
-    `<div class="card"><div class="t">${seasonLabel(sn)}</div><div class="v">${signed(pu[sn], 2)}</div><div class="s">${sn >= 2024 ? `${Math.round(100 * pm[sn] / pu[sn])}% from mid-majors weakening` : "points of gap (2021–22: about zero)"}</div></div>`).join(""));
+  const pu = D.push.push_on_gap_by_season.uncapped, pr = D.push.push_running_total.uncapped;
+  const pcr = D.push.push_running_total.capped, pc = D.push.push_on_gap_by_season.capped;
+  d3.select("#push-note").text(`Predicted effect of cross-tier transfers alone on the power-minus-mid-major gap in ratings, from the estimates above. It comes from a model, so treat it as an estimate. With margins capped at 25 the pattern is the same, slightly smaller: ${signed(pc[2026], 2)} in 2025–26 and a running total of ${signed(pcr[2026], 1)}.`);
+  function drawPush() {
+    const n = narrow();
+    const rows = Object.keys(pu).map(k => ({ season: +k, push: pu[k], total: pr[k] }));
+    const f = frame("#push", 260, { t: 24, r: n ? 40 : 70, b: 30, l: 40 });
+    const x = d3.scaleBand().domain(rows.map(d => d.season)).range([0, f.w]).padding(0.3);
+    const y = d3.scaleLinear().domain([Math.min(-0.5, d3.min(rows, d => Math.min(d.push, d.total))), Math.max(...rows.map(d => d.total)) * 1.1]).nice().range([f.h, 0]);
+    f.g.append("g").attr("class", "grid").call(d3.axisLeft(y).ticks(5).tickSize(-f.w).tickFormat(""));
+    f.g.append("g").attr("class", "axis").call(d3.axisLeft(y).ticks(5).tickFormat(tickSigned));
+    f.g.append("line").attr("x1", 0).attr("x2", f.w).attr("y1", y(0)).attr("y2", y(0)).attr("stroke", C.muted);
+    f.g.append("g").attr("class", "axis").attr("transform", `translate(0,${f.h})`)
+      .call(d3.axisBottom(x).tickFormat(d => n ? "'" + String(d).slice(2) : seasonLabel(d)));
+    f.g.append("text").attr("class", "anno").attr("x", -36).attr("y", -14).text("Points of gap");
+    f.g.selectAll("rect.p").data(rows).join("rect").attr("class", "p")
+      .attr("x", d => x(d.season)).attr("width", x.bandwidth())
+      .attr("y", d => y(Math.max(0, d.push))).attr("height", d => Math.abs(y(d.push) - y(0))).attr("fill", C.power);
+    const cx = d => x(d.season) + x.bandwidth() / 2;
+    f.g.append("path").datum(rows).attr("fill", "none").attr("stroke", C.ink).attr("stroke-width", 2.5)
+      .attr("d", d3.line().x(cx).y(d => y(d.total)));
+    f.g.selectAll("circle.t").data(rows).join("circle").attr("class", "t").attr("cx", cx).attr("cy", d => y(d.total))
+      .attr("r", 4).attr("fill", C.ink).attr("stroke", "#fff").attr("stroke-width", 1.5);
+    const last = rows[rows.length - 1];
+    f.g.append("text").attr("class", "anno-strong").attr("x", cx(last) + 8).attr("y", y(last.total) + 4).text(signed(last.total, 1));
+    f.g.append("text").attr("class", "anno").attr("x", x(last.season) + x.bandwidth() + 4).attr("y", y(last.push) + 4).text(signed(last.push, 1));
+    f.g.selectAll("rect.hit").data(rows).join("rect").attr("class", "hit").attr("x", d => x(d.season) - x.step() * x.padding() / 2).attr("width", x.step())
+      .attr("y", 0).attr("height", f.h).attr("fill", "transparent")
+      .on("mousemove", (e, d) => showTip(e, `<b>${seasonLabel(d.season)}</b><br>That season's push: ${signed(d.push, 2)} points<br>Running total: ${signed(d.total, 2)} points`))
+      .on("mouseleave", hideTip);
+  }
 
   // ---------- 5. Purdue ----------
   function drawPurdueTimeline() {
@@ -785,7 +820,7 @@
   function drawAll() {
     d3.select("#waffle").selectAll("svg").remove();
     waffleAnimate = false;
-    drawWaffle(); drawExodusLine(); drawStrip(); drawGapLine(); drawTourney(); drawSlope(); drawWhisker(); drawExchange();
+    drawWaffle(); drawExodusLine(); drawStrip(); drawGapLine(); drawTourney(); drawSlope(); drawWhisker(); drawExchange(); drawPush();
     drawPurdueTimeline(); drawPurdueImports(); drawBigTen();
   }
   drawAll();

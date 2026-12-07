@@ -576,7 +576,9 @@ def transfer_push(con) -> dict:
 
     The push on the gap in a season is the average rating change that cross-tier
     transfers alone predict for power teams minus the same for mid-majors. It is the
-    effect of that season's moves, not a running total.
+    effect of that season's moves. The running total carries each tier's earlier pushes
+    forward at that tier's own season-to-season carry-over (the coefficient on last
+    season's rating), so it is what the model implies for the gap so far.
     """
     d = con.execute("""
         with f as (select season, from_team, to_team, from_tier, to_tier, from_points as p from moves where moved),
@@ -610,14 +612,15 @@ def transfer_push(con) -> dict:
         where r1.season > {first}
     """.format(first=FIRST_PLAYER_SEASON)).df()
     flows = ["in_mid", "in_power", "out_mid", "out_power", "gone"]
-    out = {"coefficients_per_100_points": {}, "push_on_gap_by_season": {}}
+    out = {"coefficients_per_100_points": {}, "push_on_gap_by_season": {}, "push_running_total": {}, "carry_over": {}}
     for before, after, label in [("r0", "r1", "uncapped"), ("c0", "c1", "capped")]:
-        coefs = {}
+        coefs, carry = {}, {}
         for tier in ["power", "mid"]:
             sub = d[d.tier == tier]
             c, se = ols(np.column_stack([sub[flows] / 100, sub[before]]), sub[after].values)
             coefs[tier] = {k: [round(float(c[i + 1]), 2), round(float(se[i + 1]), 2)] for i, k in enumerate(flows)}
             coefs[tier]["team_seasons"] = len(sub)
+            carry[tier] = float(c[-1])
             # Cross-tier part only: power gains from mid imports and loses exports to mids; and vice versa.
             gain, loss = ("in_mid", "out_mid") if tier == "power" else ("in_power", "out_power")
             d.loc[sub.index, "push_" + label] = (c[flows.index(gain) + 1] * sub[gain] + c[flows.index(loss) + 1] * sub[loss]) / 100
@@ -626,6 +629,14 @@ def transfer_push(con) -> dict:
         out["push_on_gap_by_season"][label] = {int(k): round(float(v), 2) for k, v in (by.power - by.mid).items()}
         out["push_power_side_" + label] = {int(k): round(float(v), 2) for k, v in by.power.items()}
         out["push_mid_side_" + label] = {int(k): round(float(-v), 2) for k, v in by.mid.items()}
+        cum_p = cum_m = 0.0
+        running = {}
+        for season in sorted(by.index):
+            cum_p = carry["power"] * cum_p + by.power[season]
+            cum_m = carry["mid"] * cum_m + by.mid[season]
+            running[int(season)] = round(cum_p - cum_m, 2)
+        out["push_running_total"][label] = running
+        out["carry_over"][label] = {k: round(v, 2) for k, v in carry.items()}
     return out
 
 
