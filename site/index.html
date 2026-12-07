@@ -86,14 +86,14 @@
 
 <header class="hero">
   <div class="wrap">
-    <p class="kicker">NCAA Women's Basketball · 2017–2026</p>
+    <p class="kicker">NCAA Women's Basketball · 2005–06 to 2025–26</p>
     <h1>The Farm System</h1>
-    <p class="dek">Since the 2021 transfer rule changes, mid-major programs have been losing their best players to the power conferences at a rate that didn't exist five years ago. Have they become a farm system, and does anyone actually win?</p>
+    <p class="dek">Since the 2021 transfer rule changes, mid-major programs have been losing their best players to the power conferences at a rate that didn't exist five years ago. Have they become a farm system, and who actually wins the trade?</p>
     <p class="byline">By Jamie Youngjin Cho · Boiler Up, Hammer Data Challenge 2026</p>
     <div class="stats">
       <div class="stat"><b>52%</b><span>of returning mid-major leading scorers played for a new team in 2025–26. In 2017–18 it was 2%.</span></div>
-      <div class="stat"><b>−7.1</b><span>points a game, on average, for stars who moved up to a power program. Those who stayed: −0.1.</span></div>
-      <div class="stat"><b>≈0</b><span>measurable gain for the power teams that imported them, once their starting strength is accounted for.</span></div>
+      <div class="stat"><b>1 for 2</b><span>In 2025–26, mid-majors got back about 1 point of scoring from power-program transfers for every 2 they sent up. In 2021–22 they got back more than they sent.</span></div>
+      <div class="stat"><b>0–25</b><span>Mid-majors' record against power teams in the 2026 NCAA tournament. From 2008 to 2019 they won about 1 game in 7.</span></div>
     </div>
   </div>
 </header>
@@ -155,10 +155,20 @@
         <span><i class="line" style="background:var(--ink)"></i>Average power team minus average mid-major</span>
         <span><i class="line" style="background:var(--down)"></i>Same, with margins capped at 25</span>
       </div>
-      <div class="chart" id="gap-line" role="img" aria-label="Line chart: rating gap between power and mid-major teams, 2017 to 2026. It holds near 20 points through 2022 and rises to about 24.7 by 2026. With margins capped, it rises from about 15 to about 16 to 17."></div>
+      <div class="chart" id="gap-line" role="img" aria-label="Line chart: rating gap between power and mid-major teams, 2005-06 to 2025-26. It stays between 18 and 22.5 points for 17 seasons, then rises to about 24 from 2022-23 on. With margins capped at 25, it rises from about 15 to about 16.6."></div>
     </div>
     <div class="prose">
-      <p>From 2017 to 2022 the gap held steady at about 20 points. Since 2023 it has run about 4 points wider. An honest caveat: about half of that widening comes from power teams winning blowouts by more. With every margin capped at 25 points, the gap grows by about 2 points instead. Either way, it moved in one direction, and fewer mid-majors now crack the national top 50.</p>
+      <p>For 17 seasons the gap barely moved: it stayed between 18 and 22.5 points every year from 2005–06 to 2021–22. Then it stepped up, to about 24 points in each of the last four seasons. An honest caveat: part of that step comes from power teams winning blowouts by more. With every margin capped at 25 points, the step shrinks from about 4 points to about 2. But each of the last four capped gaps is higher than in any season before them. And the step isn't caused by conference realignment or new D1 programs: freeze every team's conference at its 2021–22 alignment and keep only the 330 teams that played D1 every season since 2016–17, and the gap still rises from about 21 to about 24.5.</p>
+      <h3>Where the gap shows: March</h3>
+      <p>A few points of rating can sound abstract. The NCAA tournament makes it concrete. Mid-majors used to win about one game in seven against power teams there, and usually put a team or two into the Sweet 16. After one strong year in 2022, the floor fell out: in the last three tournaments they've won 5 of 82, and no mid-major has reached the Sweet 16 since 2024.</p>
+    </div>
+    <div class="figure">
+      <div class="legend">
+        <span><i style="background:var(--mid)"></i>Mid-majors' win rate against power teams</span>
+        <span><i style="background:var(--power)"></i>Mid-major teams in the Sweet 16</span>
+      </div>
+      <div class="chart" id="tourney" role="img" aria-label="Column chart: mid-majors' win rate against power teams in the NCAA tournament, 2008 to 2026. It averages 15% from 2008 to 2019, then falls to 7% in 2024, 10% in 2025 and 0% (0-25) in 2026. Mid-majors reached the Sweet 16 about twice a year before 2020 and once in the last four tournaments."></div>
+      <p class="note">NCAA tournament games between a mid-major and a power-conference team, excluding the First Four. Sweet 16 means at least two wins in the main bracket. No tournament was held in 2020. UConn is counted as a power program throughout (see Method).</p>
     </div>
   </div>
 </section>
@@ -166,7 +176,7 @@
 <section id="players">
   <div class="wrap">
     <p class="num">3 · The players</p>
-    <h2>Moving up usually means playing less</h2>
+    <h2>The players trade points for a bigger stage</h2>
     <div class="prose">
       <p>Each line is a mid-major leading scorer who moved up to a power program between 2021–22 and 2025–26, from her last season at the mid-major to her first at the new school. Gold lines scored more after the move; gray lines scored less.</p>
     </div>
@@ -180,17 +190,24 @@
       <p class="caption" id="slope-caption"></p>
     </div>
     <div class="prose">
-      <p>Is that just a hot season cooling off? Mid-major leading scorers who <em>stayed</em> are the comparison. They had big seasons too, and they held their scoring almost exactly.</p>
+      <p>Is that just a hot season cooling off? Mid-major leading scorers who <em>stayed</em> are the comparison. They had big seasons too, and they held their scoring almost exactly. The drop for movers also holds at every scoring level: those who scored under 14, 14–17, 17–20 or over 20 points a game all lost about 7 points or more after moving up, while stayers at those same levels changed by 2 points or less. And it isn't a one-year adjustment: the 22 movers who stayed a second season at their power school didn't bounce back.</p>
+      <p>The drop has two parts. Changing teams at all costs something: stars who moved to <em>another mid-major</em> lost 3.6 points a game. Moving up costs about twice that. Movers play about 9 fewer minutes a game, and they score less in the minutes they get: 5.4 fewer points per 40 minutes.</p>
     </div>
     <div class="cards" id="outcome-cards"></div>
-    <p class="note">Mid-major leading scorers, 2021–22 to 2025–26, with at least 10 games the next season.</p>
+    <p class="note">Mid-major leading scorers, 2021–22 to 2025–26, with at least 10 games the next season. Seven movers played fewer than 10 games (2.7 points a game) and are left out, which makes the movers' numbers look slightly better, not worse.</p>
+    <div class="prose">
+      <h3>What they get in return</h3>
+      <p>Points aren't the only thing a player is choosing. Movers trade a starring role on an average team for a supporting role on a very good one, and a much better shot at March. For most, it's a final-year move: about 6 in 10 played one season at the power school and weren't in D1 the season after.</p>
+    </div>
+    <div class="cards" id="stage-cards"></div>
+    <p class="note">Team rank: national rank by schedule-adjusted rating, median player. NCAA tournament: share of players whose team made the field. Leading scorers who stayed at their mid-major are shown for comparison. Movers from 2021–22 to 2024–25 for the one-season figure (2025–26 movers can't have a second season yet). Money from name, image and likeness deals isn't in the data, so this side of the trade is undercounted.</p>
   </div>
 </section>
 
 <section id="winners">
   <div class="wrap">
     <p class="num">4 · Who wins?</p>
-    <h2>Mid-majors lose. Players often lose. No single power team measurably gains.</h2>
+    <h2>The mid-majors lose, and the deal is getting worse</h2>
     <div class="prose">
       <p>How much better or worse did teams get the season after a star moved? Dots show the average change in a team's scoring margin; bars show the range the true value likely falls in (95% interval).</p>
     </div>
@@ -199,8 +216,24 @@
       <p class="note">Mid-major rows: raw change in average scoring margin from one season to the next, 2021–22 to 2025–26. Power row: the difference between power teams that imported a mid-major leading scorer and similar power teams that didn't, controlling for the previous season's margin.</p>
     </div>
     <div class="prose">
-      <p>Losing a star to a power team hurts a mid-major about as much as losing her to graduation. The difference now is that it happens on top of graduation, and without warning.</p>
-      <p>On the other side, power teams that brought in a mid-major star did no measurably better than comparable power teams that didn't. So how did the gap still grow? Because it's a gap between <em>tiers</em>, not teams. Talent drains out of the mid-majors and spreads thinly across about 80 power rosters, too thinly for any one team's gain to show up. The farm system hollows out the mid-majors without making any single power program rich.</p>
+      <p>Losing a star to a power team hurts a mid-major at least as much as losing her to graduation. The difference now is that it happens on top of graduation, and without warning. The same holds beyond stars: across all mid-majors since 2021–22, every 10% of last season's minutes lost to power programs costs about 1.2 points of margin the next season, a little more than the same minutes lost to graduation (0.9).</p>
+      <h3>The trade, in points</h3>
+      <p>The traffic isn't only one way. Power programs also send players down: mostly bench players averaging 2–3 points a game, who more than double their scoring once they get minutes at a mid-major. So the real question is the exchange rate. Compare the points mid-majors' departing players scored for them the season before with the points incoming power transfers scored for them, both in mid-major games.</p>
+    </div>
+    <div class="figure">
+      <div class="legend">
+        <span><i style="background:var(--power)"></i>Points sent up: scored for mid-majors by players who then left for power programs</span>
+        <span><i style="background:var(--mid)"></i>Points got back: scored for mid-majors by transfers from power programs</span>
+      </div>
+      <div class="chart" id="exchange" role="img" aria-label="Paired column chart, 2017-18 to 2025-26. Points sent up grow from about 1,900 to 34,500; points got back grow to about 17,000 and then level off. Mid-majors got back 1.43 points per point sent in 2021-22, 0.99 in 2022-23, 0.64 in 2023-24, 0.62 in 2024-25 and 0.50 in 2025-26."></div>
+      <p class="note">All D1 transfers between tiers, not only stars. Points are season totals. Before 2021–22 only a few dozen players a year crossed tiers, so the ratio jumps around.</p>
+    </div>
+    <div class="prose">
+      <p>When the floodgates opened in 2021–22, the swap actually favored the mid-majors: they got back more scoring than they sent up. Every season since, the deal has gotten worse. By 2025–26 they sent up about 34,500 points and got back about 17,400, roughly 1 for 2.</p>
+      <h3>So who wins?</h3>
+      <p><b>The players</b> trade a starring role for a bigger stage, often in their final season. Whether that's a good deal is theirs to judge, and their name, image and likeness earnings aren't in the data.</p>
+      <p><b>The mid-majors</b> lose: their stars, a growing share of their scoring, and their foothold in March.</p>
+      <p><b>The power programs</b> are the puzzle. No single one measurably improved from importing a mid-major star: the estimate is +0.5 points, with a range from about −0.9 to +1.9, so a modest gain can't be ruled out but nothing shows up clearly. Yet the power tier <em>as a whole</em> pulled away, in the ratings and in the tournament. One explanation fits all of this: one import is a small addition to one power roster, but the flow adds up: by 2025–26, 113 mid-major players a year were moving up, spread across about 80 power programs. The data can't prove the transfers caused the gap to widen. But the timing, the direction and the size of the flows all point the same way.</p>
     </div>
   </div>
 </section>
@@ -244,13 +277,23 @@
     <p>Data: the NCAA Women's Basketball data set provided by the Boiler Up, Hammer Data Challenge (ESPN data processed by the SportsDataverse wehoop project), covering 2005–06 through 2025–26. Player-level analysis starts in 2016–17, the first season player box scores cover at least 97.5% of D1 games.</p>
     <dl class="method">
       <dt>Season</dt><dd>Labelled by the years it spans; "2026" in the data is 2025–26.</dd>
-      <dt>Power conference</dt><dd>ACC, Big East, Big Ten, Big 12, Pac-12 and SEC, assigned each season from the conference of a team's home games, so realignment is handled year by year. Results hold with the four largest conferences only.</dd>
+      <dt>Power conference</dt><dd>ACC, Big East, Big Ten, Big 12, Pac-12 and SEC, assigned each season from the conference of a team's home games, so realignment is handled year by year. One exception: UConn played in the American Athletic Conference from 2013–14 to 2019–20 while winning three national titles, so it's counted as a power program throughout. Results hold with the four largest conferences only.</dd>
       <dt>Star</dt><dd>A team's leading scorer with at least 250 points. Results hold with two other definitions (top-two scorers at 12+ points a game; any player at 15+ points and 20+ minutes a game).</dd>
       <dt>Transfer</dt><dd>A player whose main team (most minutes) changed between consecutive seasons, both in D1. ESPN player IDs stay the same across schools.</dd>
       <dt>Team rating</dt><dd>A least-squares margin rating adjusting for opponent strength and home court, from regular-season D1-vs-D1 games.</dd>
+      <dt>NCAA tournament</dt><dd>Games labelled as the NCAA Women's Championship. First Four games are left out of the Sweet 16 count, which means two wins in the main bracket.</dd>
+      <dt>Talent exchange</dt><dd>Points sent up: what mid-major-to-power transfers scored at their mid-major the season before they moved. Points got back: what power-to-mid-major transfers scored at their new mid-major. All players, not only stars.</dd>
     </dl>
+    <h3>Checks against the obvious objections</h3>
+    <ul class="note">
+      <li><b>Regression to the mean:</b> every mover comparison is set against mid-major stars who stayed, matched by scoring level (under 14, 14–17, 17–20, 20+ points a game).</li>
+      <li><b>Adjustment year:</b> the 22 movers who spent a second season at their power school scored 9.7 points a game in year one and 8.7 in year two.</li>
+      <li><b>Realignment and new D1 teams:</b> with conferences frozen at 2021–22 and only the 330 teams rated every season since 2016–17, the gap goes from 19.6–22.2 (2016–17 to 2021–22) to 23.4–24.9 (2022–23 to 2025–26).</li>
+      <li><b>Blowouts:</b> every rating is also computed with game margins capped at 25 points.</li>
+      <li><b>Teams, not just stars:</b> the mid-major fallout holds for all departing minutes, not only leading scorers.</li>
+    </ul>
     <h3>Limits</h3>
-    <p>This is a correlational story. The transfer exception, NIL and an extra year of eligibility granted after COVID-19 all arrived around 2021, so the data can show timing but can't separate their effects. Players who sat out a season don't register as transfers, so transfer rates are lower bounds. The Big Ten and Purdue comparisons involve small numbers and are shown as patterns, not proof.</p>
+    <p>This is a correlational story. The transfer exception, NIL and an extra year of eligibility granted after COVID-19 all arrived around 2021, so the data can show timing but can't separate their effects. Players who sat out a season don't register as transfers, so transfer rates are lower bounds. The tournament comparison rests on one tournament a year, so it shows a pattern rather than a precise rate. The Big Ten and Purdue comparisons involve small numbers and are shown as patterns, not proof.</p>
     <h3>Sources for rule dates</h3>
     <p class="note">
       <a href="https://www.ncaa.org/news/2021/4/28/division-i-board-of-directors-presidential-forum-discuss-sustainability.aspx">NCAA: Division I Board of Directors ratifies one-time transfer exception (April 28, 2021)</a><br>
@@ -262,7 +305,7 @@
 </main>
 
 <footer>
-  <div class="wrap">Built with D3.js. Analysis code and data tables are available with this project.</div>
+  <div class="wrap">Built with D3.js. All analysis code and data tables are on <a href="https://github.com/jamiejcho/farm-system">GitHub</a>, and every number on this page can be regenerated from them.</div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
@@ -424,24 +467,81 @@
 
   // ---------- 2b. Gap line ----------
   function drawGapLine() {
-    const f = frame("#gap-line", 260, { t: 16, r: 14, b: 30, l: 40 });
-    const rows = D.gap.filter(d => d.season >= 2017);
-    const x = d3.scaleLinear().domain([2017, 2026]).range([0, f.w]);
+    const f = frame("#gap-line", 280, { t: 16, r: 14, b: 30, l: 40 });
+    const rows = D.gap;
+    const x = d3.scaleLinear().domain(d3.extent(rows, d => d.season)).range([0, f.w]);
     const y = d3.scaleLinear().domain([0, 28]).range([f.h, 0]);
     f.g.append("rect").attr("x", x(2022.5)).attr("width", x(2026) - x(2022.5)).attr("y", 0).attr("height", f.h).attr("fill", C.power).attr("opacity", 0.08);
-    f.g.append("text").attr("class", "anno").attr("x", x(2022.5) + 6).attr("y", 12).text("Transfer era");
+    f.g.append("text").attr("class", "anno").attr("x", narrow() ? x(2026) - 4 : x(2022.5) + 6).attr("y", 12).attr("text-anchor", narrow() ? "end" : "start").text("2022–23 on");
+    const base = rows.filter(d => d.season <= 2022);
+    [["gap", d3.min(base, d => d.gap), d3.max(base, d => d.gap)]].forEach(([k, lo, hi]) => {
+      f.g.append("rect").attr("x", 0).attr("width", x(2022)).attr("y", y(hi)).attr("height", y(lo) - y(hi)).attr("fill", C.ink).attr("opacity", 0.05);
+      f.g.append("text").attr("class", "anno").attr("x", 6).attr("y", y(hi) - 6).text(narrow() ? `Through 2021–22: ${lo.toFixed(0)} to ${hi.toFixed(1)}` : `2005–06 to 2021–22: always between ${lo.toFixed(0)} and ${hi.toFixed(1)}`);
+    });
     f.g.append("g").attr("class", "grid").call(d3.axisLeft(y).ticks(4).tickSize(-f.w).tickFormat(""));
     f.g.append("g").attr("class", "axis").call(d3.axisLeft(y).ticks(4));
     f.g.append("g").attr("class", "axis").attr("transform", `translate(0,${f.h})`)
-      .call(d3.axisBottom(x).ticks(narrow() ? 4 : 10).tickFormat(d => narrow() ? seasonLabel(d).slice(2) : seasonLabel(d)));
+      .call(d3.axisBottom(x).tickValues(narrow() ? [2006, 2014, 2022, 2026] : [2006, 2010, 2014, 2018, 2022, 2026]).tickFormat(seasonLabel));
     [["gap", C.ink, "Gap"], ["gap_capped", C.down, "Gap, margins capped at 25"]].forEach(([k, c, n]) => {
       f.g.append("path").datum(rows).attr("fill", "none").attr("stroke", c).attr("stroke-width", 3)
         .attr("d", d3.line().x(d => x(d.season)).y(d => y(d[k])));
-      f.g.selectAll(null).data(rows).join("circle").attr("cx", d => x(d.season)).attr("cy", d => y(d[k])).attr("r", 4)
+      f.g.selectAll(null).data(rows).join("circle").attr("cx", d => x(d.season)).attr("cy", d => y(d[k])).attr("r", narrow() ? 2.5 : 3.5)
         .attr("fill", c).attr("stroke", "#fff").attr("stroke-width", 1.5)
         .on("mousemove", (e, d) => showTip(e, `<b>${n}</b><br>${seasonLabel(d.season)}: ${d[k].toFixed(1)} points`))
         .on("mouseleave", hideTip);
     });
+  }
+
+  // ---------- 2c. NCAA tournament ----------
+  function drawTourney() {
+    const n = narrow();
+    const f = frame("#tourney", 300, { t: 30, r: 10, b: 30, l: 40 });
+    const rows = D.tournament.map(d => ({ ...d, pct: d.mid_wins_vs_power / d.mid_games_vs_power }));
+    const seasons = d3.range(d3.min(rows, d => d.season), 2027);
+    const x = d3.scaleBand().domain(seasons).range([0, f.w]).padding(0.22);
+    const y = d3.scaleLinear().domain([0, 0.3]).range([f.h, 0]);
+    f.g.append("g").attr("class", "grid").call(d3.axisLeft(y).ticks(3).tickSize(-f.w).tickFormat(""));
+    f.g.append("g").attr("class", "axis").call(d3.axisLeft(y).ticks(3).tickFormat(d3.format(".0%")));
+    f.g.append("g").attr("class", "axis").attr("transform", `translate(0,${f.h})`)
+      .call(d3.axisBottom(x).tickValues(seasons.filter(s => n ? s % 6 === 2 : s % 2 === 0)).tickFormat(d => n ? "'" + String(d).slice(2) : d));
+    const early = rows.filter(d => d.season <= 2019);
+    const avg = d3.sum(early, d => d.mid_wins_vs_power) / d3.sum(early, d => d.mid_games_vs_power);
+    f.g.append("line").attr("x1", x(2008)).attr("x2", x(2019) + x.bandwidth()).attr("y1", y(avg)).attr("y2", y(avg)).attr("stroke", C.ink).attr("stroke-dasharray", "4 3");
+    f.g.append("text").attr("class", "anno-strong").attr("x", 0).attr("y", -14).text(`Dashed line: 2008–2019 average, ${Math.round(avg * 100)}%`);
+    f.g.append("text").attr("class", "anno").attr("x", x(2020) + x.bandwidth() / 2).attr("y", f.h - 6).attr("text-anchor", "middle").text(n ? "" : "none");
+    f.g.selectAll("rect").data(rows).join("rect")
+      .attr("x", d => x(d.season)).attr("width", x.bandwidth())
+      .attr("y", d => y(d.pct)).attr("height", d => f.h - y(d.pct)).attr("fill", C.mid).attr("opacity", d => d.season >= 2022 ? 1 : 0.6)
+      .on("mousemove", (e, d) => showTip(e, `<b>${d.season} NCAA tournament</b><br>Mid-majors vs. power teams: ${d.mid_wins_vs_power}–${d.mid_games_vs_power - d.mid_wins_vs_power}<br>Mid-majors in the Sweet 16: ${d.mid_sweet16}${d.mid_sweet16_teams ? " (" + d.mid_sweet16_teams + ")" : ""}`))
+      .on("mouseleave", hideTip);
+    // Sweet 16 mid-majors as gold dots above each column.
+    rows.forEach(d => d3.range(d.mid_sweet16).forEach(i => f.g.append("circle")
+      .attr("cx", x(d.season) + x.bandwidth() / 2).attr("cy", y(d.pct) - 7 - i * 10).attr("r", n ? 3 : 4).attr("fill", C.power).attr("pointer-events", "none")));
+    const last = rows.find(d => d.season === 2026);
+    if (last) f.g.append("text").attr("class", "anno-strong").attr("x", x(2026) + x.bandwidth()).attr("y", f.h - 8).attr("text-anchor", "end").text(`${last.mid_wins_vs_power}–${last.mid_games_vs_power}`);
+  }
+
+  // ---------- 4b. Talent exchange ----------
+  function drawExchange() {
+    const n = narrow();
+    const rows = D.exchange;
+    const f = frame("#exchange", 300, { t: 34, r: 10, b: 30, l: 50 });
+    const x = d3.scaleBand().domain(rows.map(d => d.season)).range([0, f.w]).padding(0.2);
+    const xi = d3.scaleBand().domain(["up", "back"]).range([0, x.bandwidth()]).padding(0.08);
+    const y = d3.scaleLinear().domain([0, d3.max(rows, d => d.points_sent_up) * 1.05]).nice().range([f.h, 0]);
+    f.g.append("g").attr("class", "grid").call(d3.axisLeft(y).ticks(4).tickSize(-f.w).tickFormat(""));
+    f.g.append("g").attr("class", "axis").call(d3.axisLeft(y).ticks(4).tickFormat(d3.format("~s")));
+    f.g.append("g").attr("class", "axis").attr("transform", `translate(0,${f.h})`)
+      .call(d3.axisBottom(x).tickFormat(d => n ? "'" + String(d).slice(2) : seasonLabel(d)));
+    const g = f.g.selectAll("g.s").data(rows).join("g").attr("class", "s").attr("transform", d => `translate(${x(d.season)},0)`);
+    [["up", "points_sent_up", C.power], ["back", "points_got_back", C.mid]].forEach(([k, key, c]) =>
+      g.append("rect").attr("x", xi(k)).attr("width", xi.bandwidth()).attr("y", d => y(d[key])).attr("height", d => f.h - y(d[key])).attr("fill", c));
+    g.append("rect").attr("width", x.bandwidth()).attr("y", 0).attr("height", f.h).attr("fill", "transparent")
+      .on("mousemove", (e, d) => showTip(e, `<b>${seasonLabel(d.season)}</b><br>Sent up: ${d3.format(",")(d.points_sent_up)} points (${d.players_up} players)<br>Got back: ${d3.format(",")(d.points_got_back)} points (${d.players_down} players)<br>${d.got_back_per_point_sent.toFixed(2)} points back per point sent`))
+      .on("mouseleave", hideTip);
+    g.filter(d => d.season >= 2022).append("text").attr("class", "anno-strong").attr("x", x.bandwidth() / 2).attr("text-anchor", "middle")
+      .attr("y", d => y(Math.max(d.points_sent_up, d.points_got_back)) - 8).text(d => n ? d.got_back_per_point_sent.toFixed(1) : `${d.got_back_per_point_sent.toFixed(2)}×`);
+    f.g.append("text").attr("class", "anno").attr("x", f.w).attr("y", -20).attr("text-anchor", "end").text("Labels: points got back per point sent up");
   }
 
   // ---------- 3. Slope chart ----------
@@ -497,13 +597,21 @@
     d3.select("#slope-caption").html(hit ? moverTip(hit).replace(/<br>/g, " · ") : defaultSlopeCaption);
   });
   const up = movers.filter(d => d.ppg_after >= d.ppg_before).length;
-  const defaultSlopeCaption = `<b>${movers.length - up} of ${movers.length}</b> players scored less after moving up. The typical player went from about ${d3.median(movers, d => d.ppg_before).toFixed(0)} points a game to about ${d3.median(movers, d => d.ppg_after).toFixed(0)}, mostly because she played fewer minutes.`;
+  const defaultSlopeCaption = `<b>${movers.length - up} of ${movers.length}</b> players scored less after moving up. The typical player went from about ${d3.median(movers, d => d.ppg_before).toFixed(0)} points a game to about ${d3.median(movers, d => d.ppg_after).toFixed(0)}, because she played fewer minutes <em>and</em> scored less per minute.`;
   d3.select("#slope-caption").html(defaultSlopeCaption);
 
   const order = ["stayed", "moved to another mid-major", "moved up to power"];
   const names = { "stayed": "Stayed", "moved to another mid-major": "Moved to another mid-major", "moved up to power": "Moved up to a power program" };
   d3.select("#outcome-cards").selectAll("div").data(order.map(k => D.outcomes.find(o => o.path === k))).join("div").attr("class", "card")
-    .html(d => `<div class="t">${names[d.path]} (${d.players} players)</div><div class="v">${d.ppg_before.toFixed(1)} → ${d.ppg_after.toFixed(1)}</div><div class="s">points a game · ${d.pct_kept_80pct_scoring}% kept at least 80% of their scoring</div>`);
+    .html(d => `<div class="t">${names[d.path]} (${d.players} players)</div><div class="v">${d.ppg_before.toFixed(1)} → ${d.ppg_after.toFixed(1)}</div><div class="s">points a game · ${signed(d.change_pts_per_40)} points per 40 minutes · ${d.pct_kept_80pct_scoring}% kept at least 80% of their scoring</div>`);
+
+  const st = k => D.stage.find(d => d.path === k);
+  const mv = st("moved up to power"), sy = st("stayed"), one = D.robust.movers_one_season_at_power_school;
+  d3.select("#stage-cards").html([
+    ["Their team's national rank", `${mv.median_team_rank_before} → ${mv.median_team_rank_after}`, `Stayers: ${sy.median_team_rank_before} → ${sy.median_team_rank_after}`],
+    ["Team made the NCAA tournament", `${mv.pct_ncaa_before}% → ${mv.pct_ncaa_after}%`, `Stayers: ${sy.pct_ncaa_before}% → ${sy.pct_ncaa_after}%`],
+    ["One season at the power school, then out of D1", `${one.pct_one_season_only}%`, `of ${one.players} movers, 2021–22 to 2024–25`],
+  ].map(([t, v, s]) => `<div class="card"><div class="t">${t}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join(""));
 
   // ---------- 4. Dot and whisker ----------
   function drawWhisker() {
@@ -635,7 +743,7 @@
   function drawAll() {
     d3.select("#waffle").selectAll("svg").remove();
     waffleAnimate = false;
-    drawWaffle(); drawExodusLine(); drawStrip(); drawGapLine(); drawSlope(); drawWhisker();
+    drawWaffle(); drawExodusLine(); drawStrip(); drawGapLine(); drawTourney(); drawSlope(); drawWhisker(); drawExchange();
     drawPurdueTimeline(); drawPurdueImports(); drawBigTen();
   }
   drawAll();

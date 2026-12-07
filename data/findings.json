@@ -56,6 +56,126 @@
       "se": 0.19
     }
   },
+  "robustness": {
+    "matched_by_scoring": [
+      {
+        "ppg_before_band": "14-17",
+        "path": "moved to mid-major",
+        "players": 41,
+        "change_ppg": -4.4
+      },
+      {
+        "ppg_before_band": "14-17",
+        "path": "moved up",
+        "players": 53,
+        "change_ppg": -6.7
+      },
+      {
+        "ppg_before_band": "14-17",
+        "path": "stayed",
+        "players": 186,
+        "change_ppg": -0.1
+      },
+      {
+        "ppg_before_band": "17-20",
+        "path": "moved to mid-major",
+        "players": 11,
+        "change_ppg": -7.3
+      },
+      {
+        "ppg_before_band": "17-20",
+        "path": "moved up",
+        "players": 32,
+        "change_ppg": -7.0
+      },
+      {
+        "ppg_before_band": "17-20",
+        "path": "stayed",
+        "players": 78,
+        "change_ppg": -0.1
+      },
+      {
+        "ppg_before_band": "20+",
+        "path": "moved to mid-major",
+        "players": 4,
+        "change_ppg": -6.6
+      },
+      {
+        "ppg_before_band": "20+",
+        "path": "moved up",
+        "players": 9,
+        "change_ppg": -9.8
+      },
+      {
+        "ppg_before_band": "20+",
+        "path": "stayed",
+        "players": 20,
+        "change_ppg": -2.0
+      },
+      {
+        "ppg_before_band": "under 14",
+        "path": "moved to mid-major",
+        "players": 82,
+        "change_ppg": -2.5
+      },
+      {
+        "ppg_before_band": "under 14",
+        "path": "moved up",
+        "players": 31,
+        "change_ppg": -7.0
+      },
+      {
+        "ppg_before_band": "under 14",
+        "path": "stayed",
+        "players": 254,
+        "change_ppg": 0.0
+      }
+    ],
+    "second_season_at_power_school": {
+      "players": 22,
+      "ppg_mid_major": 16.5,
+      "ppg_year1": 9.7,
+      "ppg_year2": 8.7
+    },
+    "movers_one_season_at_power_school": {
+      "players": 93,
+      "pct_one_season_only": 62
+    },
+    "movers_excluded_under_10_games": {
+      "players": 7,
+      "ppg_after": 2.7
+    },
+    "dose_response_margin_per_10pct_minutes_lost": {
+      "team_seasons": 1374,
+      "to_power": [
+        -1.24,
+        0.22
+      ],
+      "to_mid_major": [
+        -1.05,
+        0.13
+      ],
+      "left_d1": [
+        -0.9,
+        0.09
+      ]
+    },
+    "gap_fixed_membership": {
+      "teams": 330,
+      "by_season": {
+        "2017": 21.4,
+        "2018": 20.7,
+        "2019": 21.2,
+        "2020": 20.3,
+        "2021": 22.2,
+        "2022": 19.6,
+        "2023": 23.4,
+        "2024": 24.1,
+        "2025": 24.7,
+        "2026": 24.9
+      }
+    }
+  },
   "definitions": {
     "power_conference_ids": [
       2,

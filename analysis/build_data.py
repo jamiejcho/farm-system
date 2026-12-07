@@ -29,6 +29,10 @@ OUT = ROOT / "data"
 # assigned per season from each team's home-game conference, so realignment is
 # handled season by season.
 POWER_CONF_IDS = (2, 4, 7, 8, 21, 23)
+# UConn spent 2013-14 to 2019-20 in the American Athletic Conference while
+# remaining the sport's dominant program (three titles in that span). Counting
+# it as a mid-major would distort every comparison, so it is power throughout.
+ALWAYS_POWER_TEAM_IDS = (41,)
 # Player box scores cover >=97.5% of D1 games from 2017 on (2.5% to 0% missing).
 FIRST_PLAYER_SEASON = 2017
 # A "star" is her team's leading scorer with at least this many points.
@@ -51,12 +55,13 @@ def connect() -> duckdb.DuckDBPyConnection:
 
 def build_base_tables(con: duckdb.DuckDBPyConnection) -> None:
     power = ", ".join(str(i) for i in POWER_CONF_IDS)
+    always = ", ".join(str(i) for i in ALWAYS_POWER_TEAM_IDS)
 
     # One row per D1 team-season with its conference and tier.
     con.execute(f"""
         create table tier as
         select t.season, t.team_id, t.conf_id,
-               case when t.conf_id in ({power}) then 'power' else 'mid' end as tier,
+               case when t.conf_id in ({power}) or t.team_id in ({always}) then 'power' else 'mid' end as tier,
                tm.team as team, tm.display_name, tm.color
         from (select season, home_id as team_id, mode(home_conference_id) as conf_id
               from games where home_conference_id is not null group by all) t
@@ -118,7 +123,7 @@ def build_base_tables(con: duckdb.DuckDBPyConnection) -> None:
                a.team_id as from_team, a.tier as from_tier, a.conf_id as from_conf,
                b.team_id as to_team, b.tier as to_tier, b.conf_id as to_conf,
                a.team_id <> b.team_id as moved,
-               a.scoring_rank as from_rank, a.points as from_points,
+               a.scoring_rank as from_rank, a.points as from_points, b.points as to_points,
                a.points / a.games as ppg_before, a.minutes / a.games as mpg_before,
                b.points / b.games as ppg_after, b.minutes / b.games as mpg_after,
                40.0 * a.points / a.minutes as p40_before, 40.0 * b.points / b.minutes as p40_after,
@@ -368,6 +373,155 @@ def purdue(con) -> dict[str, pd.DataFrame]:
     return {"purdue_seasons": seasons, "purdue_transfers": transfers, "big_ten_roster_mix": big_ten}
 
 
+def ncaa_tournament(con) -> pd.DataFrame:
+    """Mid-majors in the NCAA tournament: wins vs. power teams and Sweet 16 places.
+
+    Sweet 16 = at least two wins outside the First Four, so it doesn't depend on
+    how ESPN labelled each round (labels changed over the years).
+    """
+    con.execute("""
+        create or replace table ncaa as
+        select season, home_id, away_id, home_score > away_score as home_won,
+               notes_headline ilike '%first four%' as first_four
+        from games
+        where season_type = 3 and status_type_completed
+          and notes_headline ilike 'NCAA Women''s%Championship%'
+    """)
+    return con.execute("""
+        with sides as (
+            select season, home_id as team_id, away_id as opp_id, home_won as won, first_four from ncaa
+            union all
+            select season, away_id, home_id, not home_won, first_four from ncaa),
+        x as (
+            select s.*, a.tier, b.tier as opp_tier, a.team
+            from sides s
+            join tier a on a.team_id = s.team_id and a.season = s.season
+            join tier b on b.team_id = s.opp_id and b.season = s.season),
+        runs as (
+            select season, team_id, team, tier, sum((won and not first_four)::int) as wins
+            from x group by all)
+        select x.season,
+               count(distinct x.team_id) filter (where x.tier = 'mid') as mid_teams,
+               sum(x.won::int) filter (where x.tier = 'mid' and x.opp_tier = 'power')::int as mid_wins_vs_power,
+               count(*) filter (where x.tier = 'mid' and x.opp_tier = 'power') as mid_games_vs_power,
+               (select count(*) from runs r where r.season = x.season and r.tier = 'mid' and r.wins >= 2) as mid_sweet16,
+               (select string_agg(team, ', ' order by team) from runs r
+                 where r.season = x.season and r.tier = 'mid' and r.wins >= 2) as mid_sweet16_teams
+        from x group by x.season order by x.season
+    """).df()
+
+
+def talent_exchange(con) -> pd.DataFrame:
+    """Scoring mid-majors send up vs. scoring they get back from power transfers.
+
+    sent_up: points the mid-to-power transfers scored at their mid-major the season before.
+    got_back: points the power-to-mid transfers scored at their new mid-major.
+    Both are measured in mid-major games, so they are comparable.
+    """
+    return con.execute("""
+        select season,
+               count(*) filter (where from_tier = 'mid' and to_tier = 'power') as players_up,
+               count(*) filter (where from_tier = 'power' and to_tier = 'mid') as players_down,
+               sum(from_points) filter (where from_tier = 'mid' and to_tier = 'power')::int as points_sent_up,
+               sum(to_points) filter (where from_tier = 'power' and to_tier = 'mid')::int as points_got_back,
+               round(avg(ppg_before) filter (where from_tier = 'power' and to_tier = 'mid'), 1) as down_ppg_before,
+               round(avg(ppg_after) filter (where from_tier = 'power' and to_tier = 'mid'), 1) as down_ppg_after
+        from moves where moved and season >= 2018
+        group by season order by season
+    """).df().assign(got_back_per_point_sent=lambda d: (d.points_got_back / d.points_sent_up).round(2))
+
+
+def mover_stage(con) -> pd.DataFrame:
+    """What movers gain: team strength and NCAA tournament appearances, before vs. after."""
+    return con.execute(f"""
+        with rk as (select season, team_id, rank() over (partition by season order by rating desc) as rk from ratings),
+        nt as (select distinct season, home_id as team_id from ncaa union select distinct season, away_id from ncaa),
+        p as (
+            select case when moved then 'moved up to power' else 'stayed' end as path, m.*
+            from moves m
+            where from_tier = 'mid' and from_rank = 1 and from_points >= {STAR_MIN_POINTS}
+              and season >= {ERA_START} and games_after >= 10
+              and (not moved or to_tier = 'power'))
+        select path, count(*) as players,
+               median(r0.rk)::int as median_team_rank_before, median(r1.rk)::int as median_team_rank_after,
+               round(100 * avg((n0.team_id is not null)::int))::int as pct_ncaa_before,
+               round(100 * avg((n1.team_id is not null)::int))::int as pct_ncaa_after
+        from p
+        join rk r0 on r0.team_id = p.from_team and r0.season = p.season - 1
+        join rk r1 on r1.team_id = p.to_team and r1.season = p.season
+        left join nt n0 on n0.team_id = p.from_team and n0.season = p.season - 1
+        left join nt n1 on n1.team_id = p.to_team and n1.season = p.season
+        group by path order by path
+    """).df()
+
+
+def robustness(con, ratings: pd.DataFrame) -> dict:
+    """Checks that answer the obvious objections; reported in findings.json and on the page."""
+    base = f"from_tier = 'mid' and from_rank = 1 and from_points >= {STAR_MIN_POINTS} and season >= {ERA_START} and games_after >= 10"
+    matched = con.execute(f"""
+        select case when ppg_before < 14 then 'under 14' when ppg_before < 17 then '14-17'
+                    when ppg_before < 20 then '17-20' else '20+' end as ppg_before_band,
+               case when not moved then 'stayed' when to_tier = 'power' then 'moved up' else 'moved to mid-major' end as path,
+               count(*) as players, round(avg(ppg_after - ppg_before), 1) as change_ppg
+        from moves where {base} group by all order by 1, 2
+    """).df()
+    second = con.execute(f"""
+        select count(*) as players, round(avg(a.ppg_before), 1) as ppg_mid_major,
+               round(avg(a.ppg_after), 1) as ppg_year1, round(avg(b.ppg_after), 1) as ppg_year2
+        from moves a join moves b on b.athlete_id = a.athlete_id and b.season = a.season + 1 and not b.moved
+        where a.moved and a.to_tier = 'power' and a.{base.replace(" and ", " and a.")}
+    """).df()
+    excluded = con.execute(f"""
+        select count(*) as players, round(avg(ppg_after), 1) as ppg_after from moves
+        where moved and to_tier = 'power' and {base.replace("games_after >= 10", "games_after < 10")}
+    """).df()
+    # Share of movers whose first power-school season was also their last in D1
+    # (the final season is excluded: its movers can't have a next season yet).
+    one_season = con.execute(f"""
+        select count(*) as players, round(100 * avg((nxt.athlete_id is null)::int))::int as pct_one_season_only
+        from moves m left join player_season nxt on nxt.athlete_id = m.athlete_id and nxt.season = m.season + 1
+        where m.moved and m.to_tier = 'power' and m.{base.replace(" and ", " and m.")}
+          and m.season < (select max(season) from player_season)
+    """).df()
+    dose = con.execute(f"""
+        with lost as (
+            select a.season + 1 as season, a.team_id,
+                   coalesce(sum(a.minutes) filter (where m.moved and m.to_tier = 'power'), 0) / sum(a.minutes) as to_power,
+                   coalesce(sum(a.minutes) filter (where m.moved and m.to_tier = 'mid'), 0) / sum(a.minutes) as to_mid,
+                   coalesce(sum(a.minutes) filter (where m.athlete_id is null), 0) / sum(a.minutes) as left_d1
+            from player_season a
+            left join moves m on m.athlete_id = a.athlete_id and m.season = a.season + 1
+            where a.tier = 'mid' group by all)
+        select l.*, r0.margin as margin_before, r1.margin as margin_after from lost l
+        join tier t on t.team_id = l.team_id and t.season = l.season and t.tier = 'mid'
+        join team_results r0 on r0.team_id = l.team_id and r0.season = l.season - 1
+        join team_results r1 on r1.team_id = l.team_id and r1.season = l.season
+        where l.season >= {ERA_START}
+    """).df()
+    c, s = ols(np.column_stack([dose.to_power * 10, dose.to_mid * 10, dose.left_d1 * 10, dose.margin_before]),
+               dose.margin_after.values)
+    # Gap with tier membership frozen at 2021-22 and only teams rated in every season since 2016-17.
+    r = ratings[ratings.season >= FIRST_PLAYER_SEASON]
+    every = r.groupby("team_id").season.nunique()
+    keep = every[every == r.season.nunique()].index
+    frozen = r[r.season == ERA_START].set_index("team_id").tier
+    f = r[r.team_id.isin(keep)].assign(tier=lambda d: d.team_id.map(frozen))
+    fixed_gap = (f[f.tier == "power"].groupby("season").rating.mean() - f[f.tier == "mid"].groupby("season").rating.mean()).round(1)
+    return {
+        "matched_by_scoring": matched.to_dict(orient="records"),
+        "second_season_at_power_school": second.to_dict(orient="records")[0],
+        "movers_one_season_at_power_school": one_season.to_dict(orient="records")[0],
+        "movers_excluded_under_10_games": excluded.to_dict(orient="records")[0],
+        "dose_response_margin_per_10pct_minutes_lost": {
+            "team_seasons": len(dose),
+            "to_power": [round(float(c[1]), 2), round(float(s[1]), 2)],
+            "to_mid_major": [round(float(c[2]), 2), round(float(s[2]), 2)],
+            "left_d1": [round(float(c[3]), 2), round(float(s[3]), 2)],
+        },
+        "gap_fixed_membership": {"teams": int(len(keep)), "by_season": {int(k): float(v) for k, v in fixed_gap.items()}},
+    }
+
+
 def main() -> None:
     OUT.mkdir(exist_ok=True)
     con = connect()
@@ -380,7 +534,12 @@ def main() -> None:
         "player_outcomes": player_outcomes(con),
     }
     ratings = team_ratings(con)
+    con.register("ratings_df", ratings)
+    con.execute("create or replace table ratings as select * from ratings_df")
     tables["team_ratings"] = ratings
+    tables["ncaa_tournament"] = ncaa_tournament(con)
+    tables["talent_exchange"] = talent_exchange(con)
+    tables["mover_stage"] = mover_stage(con)
     tables["gap_by_season"] = gap_by_season(ratings)
     tables.update(purdue(con))
     tables["conferences"] = con.execute("""
@@ -393,6 +552,7 @@ def main() -> None:
         print(f"{name}.csv: {len(df)} rows")
 
     findings = paradox(con)
+    findings["robustness"] = robustness(con, ratings)
     findings["definitions"] = {
         "power_conference_ids": list(POWER_CONF_IDS),
         "first_player_season": FIRST_PLAYER_SEASON,

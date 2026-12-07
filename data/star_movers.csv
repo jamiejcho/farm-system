@@ -4,20 +4,21 @@ season,name,from_team,from_conf,to_team,to_conf,to_color,ppg_before,ppg_after,mp
 2018,Iman Lathan,Cal State Fullerton,9,Butler,4,0d1361,14.5,5.1,28.2,20.0,32
 2019,Kristian Hudson,Florida International,11,Nebraska,7,e31937,14.4,2.4,36.6,14.3,7
 2019,Carly Santoro,Bowling Green,14,Ohio State,7,ba0c2f,12.3,11.3,32.1,31.4,29
+2020,Evelyn Adebayo,Murray State,20,UConn,62,0c2340,18.1,1.0,35.4,6.5,22
 2020,Elemy Colome,Rhode Island,3,Syracuse,2,000e54,14.1,1.6,30.8,6.0,16
 2021,Raina Perez,Cal State Fullerton,9,NC State,2,cc0000,19.7,9.5,37.3,32.4,25
 2021,Nicole Cardano-Hillary,George Mason,3,Indiana,7,970310,18.3,8.5,34.2,27.5,24
 2021,Jordan Walker,Western Michigan,14,Tennessee,23,ff8200,16.0,5.4,32.5,22.1,25
-2021,Micah Scheetz,East Tennessee State,24,Butler,4,0d1361,15.0,4.7,36.5,20.8,16
 2021,Ellie Mack,Bucknell,22,Oregon State,21,dc4405,15.0,6.8,31.7,24.2,20
+2021,Micah Scheetz,East Tennessee State,24,Butler,4,0d1361,15.0,4.7,36.5,20.8,16
 2021,Keyen Green,Liberty,46,Tennessee,23,ff8200,13.9,6.8,22.2,20.5,4
 2021,Laura Bagwell Katalinich,Cornell,12,Minnesota,7,5e0a2f,13.4,5.6,28.0,18.8,18
 2021,Johnasia Cash,SMU,62,Penn State,7,061440,11.2,13.7,24.4,24.0,24
 2022,Anastasia Hayes,Middle Tennessee,11,Mississippi State,23,5d1725,26.5,18.6,38.5,36.3,25
 2022,IImar'I Thomas,Cincinnati,62,UCLA,21,2774ae,23.7,15.7,39.4,33.6,31
 2022,Osh Brown,Ball State,14,Rutgers,7,ce0e2d,18.9,10.8,34.0,30.5,31
-2022,Angel Baker,Wright State,45,Ole Miss,23,13294b,18.0,11.1,34.7,23.8,31
 2022,Lasha Petree,Bradley,18,Rutgers,7,ce0e2d,18.0,8.3,31.5,24.4,31
+2022,Angel Baker,Wright State,45,Ole Miss,23,13294b,18.0,11.1,34.7,23.8,31
 2022,Jade Loville,Boise State,44,Arizona State,21,ffc627,17.1,16.6,30.8,28.2,25
 2022,JerKaila Jordan,Tulane,62,Mississippi State,23,5d1725,16.7,13.6,31.1,30.6,29
 2022,Alexus Dye,Troy,27,Tennessee,23,ff8200,16.6,10.2,26.9,23.1,34
@@ -26,8 +27,8 @@ season,name,from_team,from_conf,to_team,to_conf,to_color,ppg_before,ppg_after,mp
 2022,Nancy Mulkey,Rice,11,Washington,21,33006f,15.7,10.6,27.4,28.7,23
 2022,Emily Lytle,Liberty,46,Virginia Tech,2,6a2c3e,14.7,3.9,25.6,16.6,33
 2022,Andreana Wrister,Tennessee State,20,Providence,4,000000,14.5,0.0,33.3,9.0,1
-2022,Lashonda Monk,East Carolina,62,Ole Miss,23,13294b,13.5,9.3,30.0,21.8,32
 2022,Jayla Thornton,Howard,16,Syracuse,2,000e54,13.5,5.6,29.7,14.0,5
+2022,Lashonda Monk,East Carolina,62,Ole Miss,23,13294b,13.5,9.3,30.0,21.8,32
 2022,Taylor Hosendove,Georgia State,27,Oregon,21,00934b,12.5,1.8,26.8,6.3,10
 2022,Ali Brigham,George Washington,3,Penn State,7,061440,11.9,8.4,23.0,18.2,28
 2023,Dyaisha Fair,Buffalo,14,Syracuse,2,000e54,23.4,19.9,37.4,35.8,33
@@ -73,16 +74,16 @@ season,name,from_team,from_conf,to_team,to_conf,to_color,ppg_before,ppg_after,mp
 2024,Elissa Brett,Bowling Green,14,Michigan,7,00274c,14.7,7.7,30.9,27.3,31
 2024,Taylor Williams,Western Michigan,14,Michigan,7,00274c,14.7,4.3,23.8,11.5,24
 2024,Una Jovanovic,Cal State Fullerton,9,TCU,8,4d1979,14.6,7.1,37.9,28.3,33
-2024,Darian White,Montana State,5,Nebraska,7,e31937,14.3,6.6,30.5,20.9,34
 2024,Alexis Tucker,UC Santa Barbara,9,Florida State,2,782f40,14.3,5.2,30.9,19.1,34
+2024,Darian White,Montana State,5,Nebraska,7,e31937,14.3,6.6,30.5,20.9,34
 2024,Alex Cowan,Wagner,19,Georgetown,4,110E42,14.1,6.1,32.6,32.5,35
 2024,Del'Janae Williams,Indiana State,18,Alabama,23,9e1b32,13.9,3.6,30.6,12.4,32
 2024,Janay Sanders,App State,27,Minnesota,7,5e0a2f,13.5,7.3,29.6,19.1,36
 2024,Phoenix Gedeon,Robert Morris,45,St. John's,4,d10000,13.0,2.5,25.7,20.3,33
 2024,Hennie van Schaik,Cal State Bakersfield,9,Louisville,2,c9001f,11.6,1.6,30.4,5.8,14
 2024,I'yanna Lops,St. Bonaventure,3,Seton Hall,4,0857B1,11.2,3.6,34.4,13.9,32
-2024,Destiny Thomas,UCF,62,Georgia,23,ba0c2f,10.7,3.6,28.4,19.0,26
 2024,Skyler Gill,North Alabama,46,Kansas,8,0051ba,10.7,2.0,27.8,10.9,30
+2024,Destiny Thomas,UCF,62,Georgia,23,ba0c2f,10.7,3.6,28.4,19.0,26
 2025,Izzy Higginbottom,Arkansas State,27,Arkansas,23,a32136,22.2,24.4,37.2,34.7,31
 2025,Terren Ward,Georgia Southern,27,Mississippi State,23,5d1725,22.0,3.8,30.0,8.7,13
 2025,Temira Poindexter,Tulsa,62,Kansas State,8,330a57,21.0,12.5,34.2,28.6,36
@@ -97,8 +98,8 @@ season,name,from_team,from_conf,to_team,to_conf,to_color,ppg_before,ppg_after,mp
 2025,Sarah Te-Biasu,VCU,3,Maryland,7,ce1126,16.0,10.6,31.8,32.4,32
 2025,Kaitlyn Chen,Princeton,12,UConn,4,0c2340,15.8,6.9,34.9,23.4,40
 2025,Carter McCray,Northern Kentucky,45,Wisconsin,7,a00000,15.7,10.9,31.6,25.8,29
-2025,Nyah Wilson,New Mexico,44,Missouri,23,f1b82d,15.5,4.6,31.6,18.2,32
 2025,Elle Evans,North Dakota State,47,Kansas,8,0051ba,15.5,14.9,31.4,35.4,25
+2025,Nyah Wilson,New Mexico,44,Missouri,23,f1b82d,15.5,4.6,31.6,18.2,32
 2025,Mia Moore,UAB,62,Clemson,2,f56600,15.3,10.9,33.3,26.6,29
 2025,Alexis Whitfield,UC Santa Barbara,9,Oregon,7,00934b,15.1,4.1,32.4,13.5,29
 2025,Tessa Miller,Belmont,18,Clemson,2,f56600,14.4,8.2,29.0,23.6,30
@@ -128,20 +129,20 @@ season,name,from_team,from_conf,to_team,to_conf,to_color,ppg_before,ppg_after,mp
 2026,Anaya Brown,UT Martin,20,SMU,2,a80000,15.4,6.8,28.4,22.4,30
 2026,Amiya Joyner,East Carolina,62,LSU,23,461d76,15.4,9.2,29.3,20.9,34
 2026,Faith Blackstone,Stephen F. Austin,25,Rutgers,7,ce0e2d,15.2,9.8,32.5,23.9,19
-2026,Mya Perry,Florida Atlantic,62,Cincinnati,8,000000,15.0,17.8,32.9,34.1,31
 2026,Destiny Howell,Howard,16,Wisconsin,7,a00000,15.0,14.0,30.3,29.7,33
+2026,Mya Perry,Florida Atlantic,62,Cincinnati,8,000000,15.0,17.8,32.9,34.1,31
 2026,Amarachi Kimpson,UNLV,44,Miami,2,f47423,14.7,11.7,30.9,31.2,33
 2026,Nora Francois,LSU New Orleans,25,Arizona,8,cc0033,14.6,5.9,30.3,21.6,29
 2026,Sumayah Sugapong,UC San Diego,9,Arizona,8,cc0033,14.5,11.1,32.8,28.5,29
 2026,Gift Uchenna,Southern Illinois,18,Wisconsin,7,a00000,14.3,9.1,28.4,19.0,34
 2026,Teneisia Brown,Fairleigh Dickinson,19,Providence,4,000000,14.3,10.3,29.7,25.9,33
 2026,Raven Preston,Elon,10,Wake Forest,2,ceb888,12.9,8.2,31.4,19.6,9
-2026,Morgan Lee,Marist,13,Clemson,2,f56600,12.8,2.2,32.4,6.7,19
 2026,Sa'Mya Wyatt,Austin Peay,46,St. John's,4,d10000,12.8,10.9,31.8,24.1,34
+2026,Morgan Lee,Marist,13,Clemson,2,f56600,12.8,2.2,32.4,6.7,19
 2026,Evangelia Paulk,Wofford,24,Iowa State,8,ae192d,12.8,2.1,32.7,12.6,25
-2026,Jayla Murray,Wichita State,62,Ole Miss,23,13294b,12.5,2.5,27.8,9.2,32
 2026,Alancia Ramsey,Coastal Carolina,27,Alabama,23,9e1b32,12.5,3.0,25.3,10.3,27
 2026,Tate Walters,Furman,24,Northwestern,7,492f92,12.5,4.4,28.7,18.4,27
+2026,Jayla Murray,Wichita State,62,Ole Miss,23,13294b,12.5,2.5,27.8,9.2,32
 2026,Claire Johnson,Samford,24,Nebraska,7,e31937,12.2,3.5,26.0,10.6,31
 2026,Veronica Sheffey,San Diego State,44,TCU,8,4d1979,10.8,4.1,30.1,11.2,37
 2026,Chloe Sotell,Pepperdine,29,Missouri,23,f1b82d,10.2,8.0,28.7,29.4,34
