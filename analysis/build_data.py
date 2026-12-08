@@ -235,6 +235,8 @@ def gap_by_season(ratings: pd.DataFrame) -> pd.DataFrame:
             row["gap" + suffix] = round(power.mean() - mid.mean(), 2)
             row["mid_in_top50" + suffix] = int((top50.tier == "mid").sum())
             row["median_power_minus_25th_mid" + suffix] = round(power.median() - mid.nlargest(25).iloc[-1], 2)
+            # The top of each tier, roughly the teams that meet in the NCAA tournament.
+            row["top16_power_minus_top30_mid" + suffix] = round(power.nlargest(16).mean() - mid.nlargest(30).mean(), 2)
         out.append(row)
     return pd.DataFrame(out)
 
