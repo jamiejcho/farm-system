@@ -1,6 +1,6 @@
 # The Farm System
 
-Entry for the Boiler Up, Hammer Data Challenge (NCAA Women's Basketball data set). Submissions close **December 11, 2026**.
+Entry for the Boiler Up, Hammer Data Challenge (NCAA Women's Basketball data set).
 
 ## Research question
 
