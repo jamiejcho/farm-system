@@ -60,6 +60,8 @@ def main() -> None:
         "checks": findings["page_checks"],
         "trade": findings["trade_test"],
         "elig": findings["called_up_eligibility"],
+        "portal": records(read("portal_scorecard")),
+        "portalModel": findings["portal_model"],
         "purdue": records(read("purdue_seasons").query("season >= 2017")),
         "purdueTransfers": records(read("purdue_transfers")),
         "bigTen": records(big_ten),

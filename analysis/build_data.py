@@ -866,6 +866,55 @@ def called_up_eligibility(con) -> dict:
     }
 
 
+def portal_expectations(con) -> tuple[pd.DataFrame, dict]:
+    """Every transfer into a power program since 2021-22, split as in Purdue's
+    scorecard, for Purdue, the rest of the Big Ten and all power programs; plus
+    a simple projection of first-season scoring from scoring the season before.
+
+    Groups: from a mid-major with 15+ points a game; from a mid-major under 15;
+    from another power program. The projection is a straight line per origin
+    tier, fitted on transfers who played at least 10 games, with the 10th and
+    90th percentiles of the residuals as a range.
+    """
+    imp = con.execute(f"""
+        select m.season, m.to_team, m.from_tier, m.ppg_before, m.ppg_after, m.mpg_after,
+               m.games_after, t.conf_id as to_conf
+        from moves m join tier t on t.team_id = m.to_team and t.season = m.season
+        where m.moved and m.to_tier = 'power' and m.season >= {ERA_START}
+    """).df()
+    imp["group"] = np.where(imp.from_tier == "power", "from a power program",
+                            np.where(imp.ppg_before >= 15, "mid-major, 15+ points", "mid-major, under 15"))
+    sets = [("Purdue", imp.to_team == PURDUE),
+            ("Rest of the Big Ten", (imp.to_conf == BIG_TEN) & (imp.to_team != PURDUE)),
+            ("All power programs", pd.Series(True, index=imp.index))]
+    rows = []
+    for label, mask in sets:
+        for g, d in imp[mask].groupby("group"):
+            rows.append({"set": label, "group": g, "players": len(d),
+                         "ppg_before": round(d.ppg_before.mean(), 1), "ppg_after": round(d.ppg_after.mean(), 1),
+                         "pct_kept": round(100 * d.ppg_after.mean() / d.ppg_before.mean(), 0),
+                         "pct_20_min": round(100 * (d.mpg_after >= 20).mean(), 0),
+                         "pct_scored_more": round(100 * (d.ppg_after > d.ppg_before).mean(), 0)})
+    scorecard = pd.DataFrame(rows).sort_values(["set", "group"]).reset_index(drop=True)
+
+    model = {}
+    fit = imp[imp.games_after >= 10]
+    for tier, d in fit.groupby("from_tier"):
+        X = np.column_stack([np.ones(len(d)), d.ppg_before])
+        c = np.linalg.lstsq(X, d.ppg_after.values, rcond=None)[0]
+        resid = d.ppg_after.values - X @ c
+        model[tier] = {"players": len(d), "intercept": round(float(c[0]), 2), "slope": round(float(c[1]), 3),
+                       "resid_p10": round(float(np.percentile(resid, 10)), 2),
+                       "resid_p90": round(float(np.percentile(resid, 90)), 2),
+                       "r2": round(float(1 - resid.var() / d.ppg_after.var()), 2),
+                       "max_ppg_before": round(float(d.ppg_before.max()), 1)}
+    # Mid-major scoring that projects the same as a 10-point power transfer.
+    p, m = model["power"], model["mid"]
+    model["mid_equivalent_of_10ppg_power_transfer"] = round(
+        (p["intercept"] + 10 * p["slope"] - m["intercept"]) / m["slope"], 1)
+    return scorecard, model
+
+
 def main() -> None:
     OUT.mkdir(exist_ok=True)
     con = connect()
@@ -887,6 +936,7 @@ def main() -> None:
     tables["mover_stage"] = mover_stage(con)
     tables["gap_by_season"] = gap_by_season(ratings)
     tables.update(purdue(con))
+    tables["portal_scorecard"], portal_model = portal_expectations(con)
     tables["conferences"] = con.execute("""
         select distinct conference_id as conf_id, conference_short_name as conference
         from teams order by conf_id
@@ -902,6 +952,7 @@ def main() -> None:
     findings["page_checks"] = page_checks(con)
     findings["trade_test"] = trade_test(con)
     findings["called_up_eligibility"] = called_up_eligibility(con)
+    findings["portal_model"] = portal_model
     findings["definitions"] = {
         "power_conference_ids": list(POWER_CONF_IDS),
         "first_player_season": FIRST_PLAYER_SEASON,

@@ -155,6 +155,28 @@
     .short-answer li::before { font-size: 22px; }
   }
   .fig-title { font: 600 15px/1.35 var(--sans); margin: 0 0 8px; }
+  /* Transfer calculator (§3): a slider and a tier toggle, a big projected number, and a range chart. */
+  .calc-top { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 14px 28px; align-items: end; margin: 6px 0 8px; }
+  .calc-slider { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 2px 12px; margin-bottom: 12px; }
+  .calc-slider label { font: 600 14px/1.3 var(--sans); }
+  .calc-slider output { font: 700 22px/1 var(--serif); }
+  .calc-slider input { grid-column: 1 / -1; width: 100%; height: 32px; margin: 0; accent-color: var(--ink); cursor: pointer; border-radius: 6px; }
+  .calc-tier { margin: 0; display: inline-grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--rule); border-radius: 999px; padding: 3px; background: var(--bg); }
+  .calc-tier button { font-size: 14px; padding: 9px 14px; border: 0; background: none; white-space: nowrap; }
+  @media (max-width: 640px) { .calc-tier { display: grid; } .calc-tier button { font-size: 13px; padding: 9px 4px; } .sw { margin-right: 5px; } }
+  .sw { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 7px; vertical-align: 0; border: 1.5px solid #fff; }
+  .sw.mid { background: var(--mid); } .sw.power { background: var(--power); }
+  .calc-tier button[aria-pressed="false"] .sw { border-color: transparent; }
+  .calc-out { display: grid; gap: 2px; line-height: 1.35; font-size: 14px; color: var(--muted); }
+  .calc-out > b { font: 700 64px/1 var(--serif); color: var(--mid); }
+  .calc-out.power > b { color: var(--power-ink); }
+  .calc-out .calc-range { color: var(--ink); margin-top: 4px; }
+  .calc-out .calc-range b { font-weight: 700; }
+  @media (max-width: 640px) {
+    .calc-top { grid-template-columns: 1fr; }
+    .calc-out { grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; }
+    .calc-out > b { font-size: 48px; grid-row: span 2; }
+  }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   details.more { max-width: 680px; margin: 2px 0 14px; border-top: 1px solid var(--rule); padding-top: 10px; }
   details.more > summary { font: 600 15px/1.4 var(--sans); color: var(--ink); cursor: pointer; list-style: none; padding: 2px 0; }
@@ -355,14 +377,41 @@
       <div class="chart" id="purdue-scorecard" role="img"></div>
       <p class="note">First season at the new school. 20+ minutes a game is a starter-sized role. Scoring only; rebounding, defense and playmaking aren't measured.</p>
     </div>
+    <div class="prose">
+      <p><b>Purdue's results match the Big Ten's pattern.</b> Across every transfer into a power program since 2021–22, a mid-major import keeps about half her scoring whatever her level: 15+ scorers kept 48% in the rest of the Big Ten (17 players) and 56% across all power programs (93); players under 15 kept 53% and 56%. Transfers from other power programs score a little more: 114% in the rest of the Big Ten (94 players), 111% nationally (604). Scorers are still worth signing because half of 16 points is about 8, while half of 9 is under 5.</p>
+    </div>
+    <div class="figure" id="portal-calc">
+      <p class="fig-title">What to expect from a transfer in her first season at a power program</p>
+      <div class="calc-top">
+        <div class="calc-inputs">
+          <div class="calc-slider">
+            <label for="calc-ppg">Points a game last season</label>
+            <output id="calc-ppg-out" for="calc-ppg">16.0</output>
+            <input type="range" id="calc-ppg" min="0" max="25" step="0.5" value="16">
+          </div>
+          <div class="controls calc-tier" role="group" aria-label="Where she transfers from">
+            <button type="button" data-tier="mid" aria-pressed="true"><i class="sw mid" aria-hidden="true"></i>From a mid-major</button>
+            <button type="button" data-tier="power" aria-pressed="false"><i class="sw power" aria-hidden="true"></i>From a power program</button>
+          </div>
+        </div>
+        <div class="calc-out" id="calc-out">
+          <b id="calc-proj"></b>
+          <span>expected points a game in her first season at a power program</span>
+          <span class="calc-range">Likely range <b id="calc-range"></b></span>
+        </div>
+      </div>
+      <p class="sr-only" id="calc-live" aria-live="polite"></p>
+      <div class="chart" id="calc" role="img"></div>
+      <p class="note" id="calc-note"></p>
+    </div>
     <div class="callout">
       <p class="callout-title">What Purdue's record suggests</p>
       <ol>
-        <li><b>From mid-majors, sign scorers and plan for half their points.</b> Purdue's four imports who had averaged 15+ gave it about 9 a game (16.5 → 9.0), in line with called-up stars nationally (16.0 → 8.9 on average), and three played 20+ minutes. Its six other mid-major imports gave about 4, and only two earned 20+ minutes.</li>
-        <li><b>Power-program transfers have done about as well.</b> Five players who had averaged 7.2 points a game went to 9.5 points a game, and four of five scored more. Purdue's two seasons with the most power-transfer minutes beat the Big Ten expectation by the most (+5.0, +4.2), but two seasons can't separate them from everything else that changed, and nationally transfer share shows no detectable link to margin: a lead to test.</li>
+        <li><b>From mid-majors, sign scorers and plan for half their points.</b> Purdue's four imports who had averaged 15+ gave it about 9 a game (16.5 → 9.0) and three played 20+ minutes; its six other mid-major imports gave about 4. Both match the Big Ten and national rates above.</li>
+        <li><b>Price a power-program transfer against a mid-major star.</b> By the national projection, a 10-point power-program transfer projects to score about as much at a power program like Purdue as a 17-point mid-major star (about 9 points a game). Purdue's five went from 7.2 to 9.5 points a game, and four of five scored more. Its two seasons with the most power-transfer minutes beat the Big Ten expectation by the most (+5.0, +4.2), but two seasons can't separate them from everything else that changed.</li>
         <li><b>The players Purdue loses keep most of their scoring; its mid-major imports keep half.</b> The 10 who left for other power programs scored 73 points a game combined for Purdue and 70 at their new schools (only 4 of 10 scored more, and one hadn't scored the season before). Its 10 mid-major imports went from 120 to 61. Two departures were Purdue's leading scorer: Kayana Traylor (left after 2020–21, before Gearlds arrived) and Rashunda Jones (left after 2024–25).</li>
       </ol>
-      <p class="note">Five seasons, 15 players in and 10 out to power programs: patterns worth testing, not proof. The data has no NIL or revenue-sharing figures, so it can't say what each kind of transfer costs.</p>
+      <p class="note">Purdue's own numbers are small (15 players in, 10 out to power programs); the rates above come from all 977 transfers into power programs since 2021–22. Scoring only, and the data has no NIL or revenue-sharing figures, so it can't say what each kind of transfer costs.</p>
     </div>
     <div class="figure dark">
       <p class="fig-title">Purdue's minutes shifted to the portal; results bottomed out in 2024–25 and partly recovered in 2025–26</p>
@@ -528,7 +577,7 @@
       <p><b>The players</b> trade a starring role for a season on a bigger stage, for most, likely their last in D1. NIL money isn't in the data, so whether it pays is theirs to judge.</p>
       <p><b>The mid-majors</b> lose their stars more often and get back about half the scoring they send up; the bench players sent down are a partial refill.</p>
       <p><b>The power programs</b> may gain slightly, but the data can't confirm it, and no single program visibly gains from one import.</p>
-      <p><b>Purdue</b> got its best portal returns from proven mid-major scorers and power-program transfers, and twice lost its leading scorer to another power program. On 15 players in and 10 out, that's a lead, not proof.</p>
+      <p><b>Purdue</b> got its best portal returns from proven mid-major scorers and power-program transfers, the same pattern as the rest of the Big Ten, and twice lost its leading scorer to another power program.</p>
       <p><b>Fans</b> should expect few mid-major Sweet 16 runs while the gap at the top holds.</p>
       <p class="watch"><b>What to watch:</b> 2025–26 was the first season schools could pay players directly (revenue sharing under the House v. NCAA settlement), and it brought the most call-ups yet. 2026–27 is the first real test of whether pay speeds them up.</p>
     </div>
@@ -549,7 +598,7 @@
         <dt>Transfer</dt><dd>A player whose main team (most minutes) changed between consecutive seasons, both in D1. ESPN player IDs stay the same across schools.</dd>
         <dt>Margin and rating</dt><dd>Margin: average points per game a team wins or loses by, against D1 opponents. Rating: a least-squares margin rating adjusting for opponent strength and home court, from regular-season D1-vs-D1 games. Ratings average zero across D1 each season, so only the gap between tiers is meaningful.</dd>
         <dt>NCAA tournament</dt><dd>Games labelled as the NCAA Women's Championship. First Four games are left out of the Sweet 16 count, which means two wins in the main bracket. Expected wins use each game's difference in regular-season ratings, converted to win odds with a logistic curve fitted on every regular-season D1 game.</dd>
-        <dt>Trade test</dt><dd>Mid-major side: next-season change in margin for teams whose star was called up, against teams that kept her, with a shared adjustment for last season's margin (2021–22 to 2025–26). Power side: importers against non-importers, controlling for last season's margin. 95% intervals from 5,000 resamples of team-seasons.</dd><dt>Eligibility left</dt><dd>The data has no class years, so each called-up star's D1 seasons before the move are counted against four seasons, plus the COVID-19 extra year for anyone who played in 2020–21. Stars first seen in 2016–17 are left out (129 of 132 remain); redshirt and junior-college years are not visible. As a check, 36 of 40 stars it says had a season left did play another D1 season, against 6 of 56 it says were in their final year.</dd><dt>Talent exchange</dt><dd>Sent up: points a game that mid-major-to-power transfers scored at their mid-major the season before they moved. Got back: points a game that power-to-mid-major transfers scored at their new mid-major. All players, not only stars. Per game, because 2020–21 was shortened; each player counts equally, however many games she played.</dd>
+        <dt>Portal scorecard and projection</dt><dd>Every transfer into a power program from 2021–22 to 2025–26 (977 players), split by where she came from: a mid-major with 15+ points a game, a mid-major under 15, or another power program. "Kept" is first-season points a game as a share of the season before. The projection is a straight line per origin tier, fitted on transfers who played at least 10 games (342 from mid-majors, 576 from power programs); the range is the 10th to 90th percentile of the misses, so about 8 in 10 transfers land inside it. It explains about a quarter of the spread: role, fit and injuries do the rest.</dd><dt>Trade test</dt><dd>Mid-major side: next-season change in margin for teams whose star was called up, against teams that kept her, with a shared adjustment for last season's margin (2021–22 to 2025–26). Power side: importers against non-importers, controlling for last season's margin. 95% intervals from 5,000 resamples of team-seasons.</dd><dt>Eligibility left</dt><dd>The data has no class years, so each called-up star's D1 seasons before the move are counted against four seasons, plus the COVID-19 extra year for anyone who played in 2020–21. Stars first seen in 2016–17 are left out (129 of 132 remain); redshirt and junior-college years are not visible. As a check, 36 of 40 stars it says had a season left did play another D1 season, against 6 of 56 it says were in their final year.</dd><dt>Talent exchange</dt><dd>Sent up: points a game that mid-major-to-power transfers scored at their mid-major the season before they moved. Got back: points a game that power-to-mid-major transfers scored at their new mid-major. All players, not only stars. Per game, because 2020–21 was shortened; each player counts equally, however many games she played.</dd>
         <dt>Transfer push</dt><dd>Each team's rating is modelled from its rating the season before plus the points (scored the season before) it brought in and lost through transfers, split by tier, and the points it lost to players leaving D1. Fitted separately for power programs and mid-majors. A season's push is the average rating change the cross-tier transfers alone predict for power programs, minus the same for mid-majors. The running total carries each tier's earlier pushes forward at that tier's estimated carry-over from last season's rating (about 0.8). The model can't say how much of the gap is one tier rising versus the other falling.</dd>
         <dt>Purdue's expected margin</dt><dd>The margin a Big Ten team usually has the season after a given margin, from a straight-line fit on all 78 Big Ten team-seasons from 2021–22 to 2025–26. "New to D1" minutes: players with no D1 season the year before, mostly freshmen.</dd>
       </dl>
@@ -983,6 +1032,11 @@
     });
     return lines;
   }
+  // Small reference marks for averages of a comparison group: a vertical ink tick, or a hollow ink diamond.
+  function refMark(sel, shape, cx, cy) {
+    if (shape === "tick") return sel.append("line").attr("x1", cx).attr("x2", cx).attr("y1", cy - 6).attr("y2", cy + 6).attr("stroke", C.ink).attr("stroke-width", 2);
+    return sel.append("path").attr("d", `M${cx},${cy - 5}L${cx + 5},${cy}L${cx},${cy + 5}L${cx - 5},${cy}Z`).attr("fill", "#fff").attr("stroke", C.ink).attr("stroke-width", 1.5);
+  }
   // Before -> after dumbbells on a shared points axis. rows: {label, before, after, color, edge, lines[], side[]}.
   function drawDumbbells(id, rows, opts) {
     const n = tight(id);
@@ -992,15 +1046,28 @@
     const svg = el.append("svg").attr("width", W);
     const m = { t: 26, r: 14 + sideW, l: 10 };
     const w = W - m.l - m.r;
-    const g = svg.append("g").attr("transform", `translate(${m.l},${m.t})`);
     const x = d3.scaleLinear().domain(opts.domain).range([0, w]);
-    // Key: hollow = season before, filled = the season after.
-    const key = g.append("g").attr("transform", "translate(0,-14)");
-    key.append("circle").attr("cx", 5).attr("r", 5).attr("fill", "#fff").attr("stroke", C.muted).attr("stroke-width", 2);
-    const k1 = key.append("text").attr("class", "anno").attr("x", 15).attr("y", 4).text(opts.keyBefore);
-    const kx = 15 + k1.node().getComputedTextLength() + 18;
-    key.append("circle").attr("cx", kx + 5).attr("r", 5).attr("fill", C.ink);
-    key.append("text").attr("class", "anno").attr("x", kx + 15).attr("y", 4).text(opts.keyAfter);
+    // Key: hollow = season before, filled = the season after; then any reference marks (opts.refs), wrapping to the width.
+    const key = svg.append("g").attr("transform", `translate(${m.l},12)`);
+    let kx = 0, ky = 0;
+    const keyItem = (draw, label, cls = "anno") => {
+      const t = key.append("text").attr("class", cls).attr("y", ky + 4).text(label);
+      const iw = 15 + t.node().getComputedTextLength();
+      if (kx > 0 && kx + iw > W - m.l - 4) { kx = 0; ky += 18; t.attr("y", ky + 4); }
+      draw(key.append("g").attr("transform", `translate(${kx + 5},${ky})`));
+      t.attr("x", kx + (draw === noMark ? 0 : 15));
+      kx += (draw === noMark ? iw - 15 : iw) + 18;
+    };
+    const noMark = () => {};
+    keyItem(k => k.append("circle").attr("r", 5).attr("fill", "#fff").attr("stroke", C.muted).attr("stroke-width", 2), opts.keyBefore);
+    keyItem(k => k.append("circle").attr("r", 5).attr("fill", C.ink), opts.keyAfter);
+    if (opts.refs) {
+      kx = 0; ky += 18;
+      if (opts.refsLead) { keyItem(noMark, opts.refsLead); if (n) { kx = 0; ky += 18; } }
+      opts.refs.forEach(rf => keyItem(k => refMark(k, rf.shape, 0, 0), rf.label));
+    }
+    m.t = 26 + ky;
+    const g = svg.append("g").attr("transform", `translate(${m.l},${m.t})`);
     let yy = 14;
     const rg = g.append("g");
     rows.forEach(d => {
@@ -1014,7 +1081,13 @@
       r.append("circle").attr("cx", x(d.after)).attr("cy", cy).attr("r", 6.5).attr("fill", d.color).attr("stroke", d.edge && d.edge !== d.color ? d.edge : "#fff").attr("stroke-width", 1.5);
       [[lo, "end", -10], [hi, "start", 10]].forEach(([v, anchor, dx]) => r.append("text").attr("class", "anno-strong").attr("x", x(v) + dx).attr("y", cy + 4.5)
         .attr("text-anchor", anchor).style("font-size", "13px").text(v.toFixed(1)));
+      // Reference marks (same group elsewhere) on a rail just under the dumbbell, on the same axis.
       let ly = cy + 26;
+      if (d.refs && d.refs.length) {
+        const ry = cy + 18;
+        d.refs.slice().sort((a, b) => (a.shape === "tick") - (b.shape === "tick")).forEach(rf => refMark(r, rf.shape, x(rf.value), ry));
+        ly += 12;
+      }
       const extra = n && opts.side ? [d.side.join(" · "), ...d.lines] : d.lines;
       extra.forEach((t, i) => {
         const tx = r.append("text").attr("class", "anno").attr("x", 0).attr("y", ly).style("fill", i === 0 && n && opts.side ? C.ink : null).text(t);
@@ -1291,7 +1364,9 @@
       ["Transfers from power programs", d => d.direction === "in" && d.other_tier === "power", C.power, "in"],
       ["Lost to other power programs", d => d.direction === "out" && d.other_tier === "power", C.ink, "out"],
     ];
-    const rows = groups.map(([t, f, c, dir]) => {
+    const refGroup = ["mid-major, 15+ points", "mid-major, under 15", "from a power program"];
+    const refSets = [["Rest of the Big Ten", "tick"], ["All power programs", "diamond"]];
+    const rows = groups.map(([t, f, c, dir], gi) => {
       const r = T.filter(f).sort((a, b) => b.ppg_after - a.ppg_after);
       const before = d3.mean(r, d => d.ppg_before), after = d3.mean(r, d => d.ppg_after);
       const rot = r.filter(d => d.mpg_after >= 20).length;
@@ -1299,14 +1374,110 @@
       const last = d => d.name.split(" ").slice(-1)[0];
       const side = [`${rot} of ${r.length} played 20+ min${dir === "out" ? " there" : ""}`];
       if (c === C.power) side.push(`${more} of ${r.length} scored more`);
+      // Incoming groups: the same group's first-season average in the rest of the Big Ten and across all power programs.
+      const refs = dir === "in" ? refSets.map(([set, shape]) => {
+        const p = D.portal.find(q => q.set === set && q.group === refGroup[gi]);
+        return { set, shape, value: p.ppg_after, before: p.ppg_before, n: p.players };
+      }) : [];
+      const refTip = refs.map(q => `<br>${q.set}: ${q.before.toFixed(1)} → ${q.value.toFixed(1)} (${q.n} players)`).join("");
       return { label: `${t} · ${r.length} players`, before, after, color: c, edge: c === C["mid-light"] ? C.mid : c,
-        lineOpacity: c === C["mid-light"] ? 1 : 0.5, side, lines: [r.map(last).join(", ")],
-        tip: `<b>${t}</b><br>average points a game, ${dir === "in" ? "before → at Purdue" : "for Purdue → at the new school"}: ${before.toFixed(1)} → ${after.toFixed(1)}<br>${side.join("<br>")}` };
+        lineOpacity: c === C["mid-light"] ? 1 : 0.5, side, lines: [r.map(last).join(", ")], refs,
+        tip: `<b>${t}</b><br>average points a game, ${dir === "in" ? "before → at Purdue" : "for Purdue → at the new school"}: ${before.toFixed(1)} → ${after.toFixed(1)}<br>${side.join("<br>")}${refTip}` };
     });
-    drawDumbbells("#purdue-scorecard", rows, { domain: [0, 20], side: true, keyBefore: "Season before", keyAfter: "First season at the new school", axis: "Average points a game" });
+    drawDumbbells("#purdue-scorecard", rows, { domain: [0, 20], side: true, keyBefore: "Season before", keyAfter: "First season at the new school", axis: "Average points a game",
+      refsLead: "Same group, first season:", refs: refSets.map(([label, shape]) => ({ label, shape })) });
     d3.select("#purdue-scorecard").attr("aria-label", "Dumbbell chart of Purdue's transfers, average points a game the season before and in the first season at the new school: " +
-      rows.map(r => `${r.label}, ${r.before.toFixed(1)} to ${r.after.toFixed(1)}, ${r.side.join(", ")}`).join("; ") + ".");
+      rows.map(r => `${r.label}, ${r.before.toFixed(1)} to ${r.after.toFixed(1)}, ${r.side.join(", ")}` +
+        r.refs.map(q => `; ${q.set} average for the same group ${q.value.toFixed(1)}`).join("")).join("; ") + ".");
   }
+
+  // ---------- 5c. Transfer calculator: expected first season at a power program ----------
+  const PM = D.portalModel;
+  const calc = { x: 16, tier: "mid" };
+  const tierName = { mid: "From a mid-major", power: "From a power program" };
+  const tierColor = t => t === "mid" ? C.mid : C.power;
+  const tierInk = t => t === "mid" ? C.mid : C["power-ink"];
+  const fmt = v => v.toFixed(1);
+  function project(t, x) {
+    const p = PM[t], y = p.intercept + p.slope * x;
+    return { y, lo: Math.max(0, y + p.resid_p10), hi: Math.max(0, y + p.resid_p90) };
+  }
+  let calcLiveTimer;
+  function updateCalc(announce) {
+    const { x: v, tier } = calc, P = project(tier, v);
+    const other = tier === "mid" ? "power" : "mid", O = project(other, v);
+    d3.select("#calc-ppg-out").text(fmt(v));
+    d3.select("#calc-ppg").attr("aria-valuetext", `${fmt(v)} points a game`);
+    d3.select("#calc-out").classed("power", tier === "power");
+    d3.select("#calc-proj").text(fmt(P.y));
+    d3.select("#calc-range").text(`${fmt(P.lo)} to ${fmt(P.hi)}`);
+    const above = v > PM[tier].max_ppg_before;
+    d3.select("#calc-note").text(`Projection from every transfer into a power program since 2021–22 who played at least 10 games (${PM.mid.players} from mid-majors, ${PM.power.players} from power programs), one straight line per origin. About 8 in 10 transfers land inside the range; it explains about a quarter of the spread, because role, fit and injuries matter too.` +
+      (above ? " (above the highest scorer in the data; treat as a rough guide)" : ""));
+    const summary = `${tierName[tier]}, ${fmt(v)} points a game last season: about ${fmt(P.y)} expected in her first season at a power program, likely range ${fmt(P.lo)} to ${fmt(P.hi)}. ${tierName[other]}: about ${fmt(O.y)}.`;
+    d3.select("#calc").attr("aria-label", "Range chart. " + summary);
+    clearTimeout(calcLiveTimer);
+    if (announce) calcLiveTimer = setTimeout(() => d3.select("#calc-live").text(summary), 450);
+    drawCalc();
+  }
+  function drawCalc() {
+    const n = tight("#calc");
+    const { x: v, tier } = calc, P = project(tier, v);
+    const other = tier === "mid" ? "power" : "mid", O = project(other, v);
+    const m = { t: 30, r: 14, b: 44, l: 10 };
+    const r1 = 22, r2 = 114; // row label baselines
+    const cy1 = r1 + 34, cy2 = r2 + 24;
+    const f = frame("#calc", m.t + cy2 + 24 + m.b, m);
+    const { g, w } = f;
+    const x = d3.scaleLinear().domain([0, 25]).range([0, w]);
+    // Key: hollow = last season, filled = expected, capped bar = likely range.
+    const key = g.append("g").attr("transform", "translate(0,-14)");
+    let kx = 0;
+    const kItem = (draw, label) => { draw(key.append("g").attr("transform", `translate(${kx + 6},0)`)); const t = key.append("text").attr("class", "anno").attr("x", kx + 18).attr("y", 4).text(label); kx += 18 + t.node().getComputedTextLength() + 16; };
+    kItem(k => k.append("circle").attr("r", 5).attr("fill", "#fff").attr("stroke", C.ink).attr("stroke-width", 2), "Last season");
+    kItem(k => k.append("circle").attr("r", 5).attr("fill", C.ink), "Expected");
+    kItem(k => { k.append("line").attr("x1", -6).attr("x2", 6).attr("stroke", C.ink).attr("stroke-width", 2.5); [-6, 6].forEach(e => k.append("line").attr("x1", e).attr("x2", e).attr("y1", -4).attr("y2", 4).attr("stroke", C.ink).attr("stroke-width", 2)); }, n ? "Likely range" : "Likely range (about 8 in 10)");
+    // Light grid inside each row's band.
+    [cy1, cy2].forEach(cy => g.append("g").selectAll("line").data(x.ticks(5)).join("line").attr("x1", t => x(t)).attr("x2", t => x(t)).attr("y1", cy - 10).attr("y2", cy + 10).attr("stroke", C.rule));
+    // Same input for both rows: a thin dashed guide at last season's points.
+    g.append("line").attr("x1", x(v)).attr("x2", x(v)).attr("y1", cy1).attr("y2", cy2 + 10).attr("stroke", C.down).attr("stroke-dasharray", "3 3");
+    const range = (cy, Q, t, op) => {
+      const s = g.append("g").attr("opacity", op), col = t === "power" ? C["power-ink"] : C.mid;
+      s.append("line").attr("x1", x(Q.lo)).attr("x2", x(Q.hi)).attr("y1", cy).attr("y2", cy).attr("stroke", col).attr("stroke-width", 2.5);
+      [Q.lo, Q.hi].forEach(e => s.append("line").attr("x1", x(e)).attr("x2", x(e)).attr("y1", cy - 6).attr("y2", cy + 6).attr("stroke", col).attr("stroke-width", 2));
+      s.append("circle").attr("cx", x(Q.y)).attr("cy", cy).attr("r", 7.5).attr("fill", tierColor(t)).attr("stroke", "#fff").attr("stroke-width", 1.5);
+    };
+    // Row 1: the chosen origin, before -> expected.
+    g.append("text").attr("x", 0).attr("y", r1).style("font", "600 13.5px var(--sans)").style("fill", tierInk(tier)).text(tierName[tier]);
+    range(cy1, P, tier, 1);
+    // An arrow arcing from last season down (or up) to the expectation.
+    const dx = x(P.y) - x(v);
+    if (Math.abs(dx) > 30) {
+      const x0 = x(v) + Math.sign(dx) * 6, x1 = x(P.y) - Math.sign(dx) * 9, top = cy1 - Math.min(24, 10 + Math.abs(dx) / 8);
+      g.append("path").attr("d", `M${x0},${cy1 - 6}Q${(x0 + x1) / 2},${top - 6} ${x1},${cy1 - 9}`).attr("fill", "none").attr("stroke", C.ink).attr("stroke-width", 1.3);
+      const a = Math.atan2(cy1 - 9 - (top - 6), x1 - (x0 + x1) / 2);
+      g.append("path").attr("d", d3.symbol(d3.symbolTriangle, 26)()).attr("fill", C.ink)
+        .attr("transform", `translate(${x1},${cy1 - 9}) rotate(${a * 180 / Math.PI + 90})`);
+    }
+    g.append("circle").attr("cx", x(v)).attr("cy", cy1).attr("r", 6).attr("fill", "#fff").attr("stroke", C.ink).attr("stroke-width", 2);
+    // Values under the row: expected (bold) and last season; the last-season value drops a line if they would touch.
+    const close = Math.abs(dx) < 40;
+    g.append("text").attr("class", "anno-strong halo").attr("x", x(P.y)).attr("y", cy1 + 22).attr("text-anchor", "middle").style("font-size", "13px").style("fill", tierInk(tier)).text(fmt(P.y));
+    g.append("text").attr("class", "anno halo").attr("x", x(v)).attr("y", cy1 + (close ? 36 : 22)).attr("text-anchor", "middle").text(fmt(v));
+    // Row 2: the other origin, faint, for comparison.
+    g.append("text").attr("class", "halo").attr("x", 0).attr("y", r2).style("font", "600 13.5px var(--sans)").style("fill", C.muted).text(`${tierName[other]}, for comparison`);
+    range(cy2, O, other, 0.5);
+    g.append("text").attr("class", "anno halo").attr("x", x(O.y)).attr("y", cy2 + 22).attr("text-anchor", "middle").text(fmt(O.y));
+    const axY = cy2 + 24;
+    g.append("g").attr("class", "axis").attr("transform", `translate(0,${axY})`).call(d3.axisBottom(x).ticks(5));
+    g.append("text").attr("class", "anno").attr("x", w).attr("y", axY + 32).attr("text-anchor", "end").text("Average points a game");
+  }
+  d3.select("#calc-ppg").on("input", function () { calc.x = +this.value; updateCalc(true); });
+  d3.selectAll(".calc-tier button").on("click", function () {
+    calc.tier = this.dataset.tier;
+    d3.selectAll(".calc-tier button").attr("aria-pressed", function () { return this.dataset.tier === calc.tier; });
+    updateCalc(true);
+  });
 
   // ---------- Hero: stars crossing between tiers ----------
   function drawHero() {
@@ -1369,7 +1540,7 @@
     // Charts inside closed <details> have no width yet: draw them when opened.
     const shown = id => document.querySelector(id).clientWidth > 0;
     drawHero(); drawExodusLine(); drawGapLine(); drawTourney(); drawSlope(); drawWhisker(); drawExchange(); drawWorth();
-    drawPurdueTimeline(); drawPurdueScorecard(); drawOutcomes();
+    drawPurdueTimeline(); drawPurdueScorecard(); drawOutcomes(); updateCalc(false);
     if (shown("#waffle")) drawWaffle();
     if (shown("#strip")) drawStrip();
     if (shown("#purdue-imports")) drawPurdueImports();
