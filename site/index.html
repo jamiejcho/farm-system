@@ -21,6 +21,16 @@
     --power-ink: #8a6406;
     --stay: #cdd2d9;
     --down: #9aa5b1;
+    /* Purdue band (section 3 only). Data marks on the band use --power, --mid-on-black, --returning-on-black, --new-on-black.
+       --boiler-gold is Purdue's Boilermaker Gold: type and rules only, never a data mark. */
+    --black: #101214;
+    --panel-dark: #15181b;
+    --on-black-muted: #aab3bf;
+    --rule-dark: #2c3138;
+    --mid-on-black: #5b95c8;
+    --returning-on-black: #4b5563;
+    --new-on-black: #9aa5b1;
+    --boiler-gold: #cfb991;
     --serif: "Source Serif 4", Georgia, serif;
     --sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
     color-scheme: light;
@@ -33,19 +43,54 @@
   .prose { max-width: 680px; }
   .wrap.prose { max-width: 980px; }
   .wrap.prose > * { max-width: 680px; }
-  header.hero { padding: 72px 0 40px; border-bottom: 1px solid var(--rule); }
+  header.hero { padding: 56px 0 44px; border-bottom: 1px solid var(--rule); }
   .kicker { font: 600 13px/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--power-ink); margin: 0 0 14px; }
-  h1 { font: 700 clamp(44px, 9vw, 84px)/1 var(--serif); margin: 0 0 20px; letter-spacing: -.01em; }
-  .dek { font-size: clamp(19px, 2.6vw, 23px); line-height: 1.45; color: var(--ink); max-width: 720px; margin: 0 0 18px; }
-  .byline { color: var(--muted); font-size: 14px; margin: 0; }
-  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 36px 0 0; }
-  .stat { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 18px; }
-  .stat b { display: block; font: 700 38px/1.1 var(--serif); margin-bottom: 6px; }
-  .stat span { color: var(--muted); font-size: 14.5px; line-height: 1.45; display: block; }
+  h1 { font: 700 clamp(48px, 10vw, 104px)/.95 var(--serif); margin: 0 0 18px; letter-spacing: -.02em; }
+  .dek { font-size: clamp(19px, 2.4vw, 23px); line-height: 1.45; color: var(--ink); max-width: 760px; margin: 0 0 26px; }
+  .byline { color: var(--muted); font-size: 14px; margin: 18px 0 0; }
+  .hero-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px 16px; flex-wrap: wrap; }
+  .hero-callout { display: flex; gap: 22px; align-items: flex-end; margin-bottom: 8px; }
+  .hero-callout div { line-height: 1.15; }
+  .hero-callout b { display: block; font: 700 54px/1 var(--serif); }
+  .hero-callout .up b { color: var(--power-ink); }
+  .hero-callout .down b { color: var(--mid); }
+  .hero-callout span { font-size: 13px; color: var(--muted); }
+  .answer-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 32px; margin-top: 34px; align-items: start; }
+  .short-answer h2 { font: 700 13px/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+  .short-answer ol { list-style: none; margin: 0; padding: 0; counter-reset: a; }
+  .short-answer li { counter-increment: a; position: relative; padding: 12px 0 12px 44px; border-top: 1px solid var(--rule); font-size: 16.5px; line-height: 1.5; }
+  .short-answer li::before { content: counter(a); position: absolute; left: 0; top: 10px; font: 700 26px/1 var(--serif); color: var(--ink); }
+  .stats { display: grid; gap: 10px; }
+  .stat { display: grid; grid-template-columns: 112px 1fr; gap: 14px; align-items: start; background: var(--panel); border: 1px solid var(--rule); border-left: 4px solid var(--ink); border-radius: 0 10px 10px 0; padding: 12px 14px; }
+  .stat b { font: 700 34px/1.05 var(--serif); white-space: nowrap; }
+  .stat span { color: var(--muted); font-size: 14px; line-height: 1.45; }
   section { padding: 56px 0 24px; border-bottom: 1px solid var(--rule); }
-  .num { font: 600 13px/1 var(--sans); color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin: 0 0 10px; }
-  h2 { font: 700 clamp(28px, 4.4vw, 40px)/1.15 var(--serif); margin: 0 0 18px; }
-  h3 { font: 600 17px/1.35 var(--sans); margin: 32px 0 6px; }
+  .num { display: flex; align-items: center; gap: 10px; font: 600 13px/1 var(--sans); color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin: 0 0 12px; }
+  .num .n { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: #fff; font: 700 14px/1 var(--serif); letter-spacing: 0; }
+  h2 { font: 700 clamp(30px, 4.8vw, 46px)/1.1 var(--serif); margin: 0 0 18px; letter-spacing: -.01em; }
+  h3 { font: 700 22px/1.3 var(--serif); margin: 36px 0 8px; }
+  section { scroll-margin-top: 46px; }
+  /* Sticky section nav */
+  nav.toc { position: sticky; top: 0; z-index: 20; background: rgba(251,250,247,.95); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border-bottom: 1px solid var(--rule); }
+  nav.toc .wrap { display: flex; align-items: center; gap: 22px; height: 46px; position: relative; }
+  nav.toc .brand { font: 700 16px/1 var(--serif); white-space: nowrap; color: var(--ink); text-decoration: none; }
+  nav.toc ol { list-style: none; display: flex; gap: 4px; margin: 0; padding: 0; overflow-x: auto; scrollbar-width: none; }
+  nav.toc ol::-webkit-scrollbar { display: none; }
+  nav.toc a.s { display: block; font: 500 13px/1 var(--sans); color: var(--muted); text-decoration: none; padding: 8px 9px; border-radius: 999px; white-space: nowrap; }
+  nav.toc a.s b { font-weight: 600; color: var(--ink); margin-right: 4px; }
+  nav.toc a.s[aria-current="true"] { background: var(--ink); color: #fff; }
+  nav.toc a.s[aria-current="true"] b { color: #fff; }
+  nav.toc a.s:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+  nav.toc .progress { position: absolute; left: 0; bottom: -1px; height: 2px; background: var(--ink); width: 0; }
+  @media (max-width: 760px) { nav.toc .brand { display: none; } nav.toc .wrap { padding: 0 8px; } }
+  @media (max-width: 640px) { nav.toc a.s span { display: none; } nav.toc a.s.m span { display: inline; } nav.toc a.s b { margin: 0; } }
+  /* Pull-stat band between sections */
+  .pullstat { background: var(--ink); color: #fff; padding: 34px 0; }
+  .pullstat .wrap { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center; }
+  .pullstat b { font: 700 clamp(44px, 8vw, 72px)/1 var(--serif); white-space: nowrap; }
+  .pullstat p { margin: 0; font-size: 18px; line-height: 1.45; max-width: 560px; color: #e9ecef; }
+  .pullstat small { display: block; margin-top: 6px; font-size: 13px; color: #b8c0ca; }
+  @media (max-width: 640px) { .pullstat .wrap { grid-template-columns: 1fr; gap: 10px; } }
   p { margin: 0 0 16px; }
   .note { font-size: 14px; color: var(--muted); line-height: 1.5; }
   .figure { background: var(--panel); border: 1px solid var(--rule); border-radius: 12px; padding: 18px 18px 12px; margin: 22px 0 26px; }
@@ -55,7 +100,7 @@
   .controls .label { font-size: 13px; color: var(--muted); margin-right: 4px; }
   .controls button { font: 500 13px/1 var(--sans); padding: 7px 10px; border-radius: 999px; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); cursor: pointer; }
   .controls button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
-  .controls button:focus-visible, input:focus-visible { outline: 2px solid var(--power); outline-offset: 2px; }
+  .controls button:focus-visible, input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
   .toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink); cursor: pointer; }
   .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; margin: 0 0 12px; }
   .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
@@ -74,20 +119,24 @@
   .grid path { display: none; }
   .anno { font: 12px var(--sans); fill: var(--muted); }
   .anno-strong { font: 600 12.5px var(--sans); fill: var(--ink); }
+  .halo { paint-order: stroke; stroke: var(--panel); stroke-width: 4px; stroke-linejoin: round; }
   #tooltip { position: fixed; pointer-events: none; opacity: 0; background: var(--ink); color: #fff; font-size: 13px; line-height: 1.45; padding: 8px 10px; border-radius: 6px; max-width: 260px; z-index: 10; transition: opacity .12s; }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-  @media (max-width: 760px) { .two { grid-template-columns: 1fr; } header.hero { padding-top: 48px; } }
+  @media (max-width: 760px) { .two, .answer-grid { grid-template-columns: 1fr; } .answer-grid { gap: 22px; } }
   .method dt { font-weight: 600; margin-top: 12px; }
   .method dd { margin: 2px 0 0; color: var(--ink); }
   footer { padding: 32px 0 56px; color: var(--muted); font-size: 14px; }
-  .hero .answer { font-size: 18px; line-height: 1.55; max-width: 720px; margin: 14px 0 16px; }
-  .hero-fig { margin: 30px 0 0; }
+  .hero-fig { margin: 0; border-radius: 14px; padding: 20px 22px 14px; }
   .hint-touch { display: none; }
   @media (hover: none) { .hint-touch { display: inline; } .hint-hover { display: none; } }
   @media (max-width: 640px) {
-    .stats { grid-template-columns: 1fr; gap: 10px; margin-top: 24px; }
-    .stat { display: grid; grid-template-columns: 84px 1fr; gap: 12px; align-items: start; padding: 12px 14px; }
-    .stat b { font-size: 28px; margin: 0; white-space: nowrap; }
+    header.hero { padding: 34px 0 32px; }
+    .hero-fig { padding: 14px 14px 10px; }
+    .hero-callout b { font-size: 40px; }
+    .stat { grid-template-columns: 84px 1fr; gap: 12px; }
+    .stat b { font-size: 27px; }
+    .short-answer li { padding-left: 34px; font-size: 16px; }
+    .short-answer li::before { font-size: 22px; }
   }
   .fig-title { font: 600 15px/1.35 var(--sans); margin: 0 0 8px; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -96,7 +145,7 @@
   details.more > summary::-webkit-details-marker { display: none; }
   details.more > summary::before { content: "▸"; display: inline-block; width: 1em; color: var(--muted); transition: transform .15s; }
   details.more[open] > summary::before { transform: rotate(90deg); }
-  details.more > summary:focus-visible { outline: 2px solid var(--power); outline-offset: 2px; }
+  details.more > summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
   details.more > :not(summary) { font-size: 14px; color: var(--muted); line-height: 1.55; }
   details.more > p:first-of-type, details.more > ul, details.more > dl { margin-top: 10px; }
   details.more ul { padding-left: 20px; }
@@ -108,31 +157,88 @@
   .callout ol { margin: 0 0 12px; padding-left: 22px; }
   .callout li { margin-bottom: 8px; }
   .card .names { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+  /* Purdue band: section 3 on Purdue black. White figure cards stay white; the timeline figure is dark. */
+  section.purdue-band { background: var(--black); color: #fff; padding-top: 0; border-bottom: 0; }
+  .purdue-band .dateline { background: #000; padding: 14px 0; margin-bottom: 48px; }
+  .purdue-band .dateline .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font: 700 12px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--boiler-gold); }
+  .purdue-band .num { color: var(--boiler-gold); }
+  .purdue-band .num .n { background: var(--boiler-gold); color: var(--black); }
+  .purdue-band h2 { color: #fff; }
+  .purdue-band .prose p { color: #dfe3e8; }
+  .purdue-band .prose b { color: #fff; }
+  .purdue-band .figure { color: var(--ink); }
+  .purdue-band .figure.dark { background: var(--panel-dark); border-color: var(--rule-dark); color: #fff; }
+  .figure.dark .legend, .figure.dark .note { color: var(--on-black-muted); }
+  .figure.dark .legend i { border-radius: 2px; }
+  .figure.dark .axis text { fill: var(--on-black-muted); }
+  .figure.dark .axis path, .figure.dark .axis line { stroke: #3a4048; }
+  .anno-d { font: 12px var(--sans); fill: var(--on-black-muted); }
+  .anno-ds { font: 600 12.5px var(--sans); fill: #fff; }
+  .purdue-band .callout { color: var(--ink); }
+  .purdue-band details.more { border-top-color: var(--rule-dark); }
+  .purdue-band details.more > summary { color: #fff; }
+  .purdue-band details.more > summary::before { color: var(--on-black-muted); }
+  .purdue-band details.more > summary:focus-visible { outline-color: #fff; }
+  .purdue-band details.more > :not(summary) { color: var(--on-black-muted); }
+  .purdue-band details.more b { color: #fff; }
 </style>
 </head>
 <body>
 <div id="tooltip" role="tooltip"></div>
+<nav class="toc" aria-label="Sections">
+  <div class="wrap">
+    <a class="brand" href="#top">The Farm System</a>
+    <ol>
+      <li><a class="s" href="#exodus"><b>1</b><span>Exodus</span></a></li>
+      <li><a class="s" href="#players"><b>2</b><span>Players</span></a></li>
+      <li><a class="s" href="#purdue"><b>3</b><span>Purdue</span></a></li>
+      <li><a class="s" href="#winners"><b>4</b><span>The trade</span></a></li>
+      <li><a class="s" href="#gap"><b>5</b><span>The gap</span></a></li>
+      <li><a class="s" href="#verdict"><b>6</b><span>Verdict</span></a></li>
+      <li><a class="s m" href="#method"><span>Method</span></a></li>
+    </ol>
+    <div class="progress" aria-hidden="true"></div>
+  </div>
+</nav>
 
-<header class="hero">
+<header class="hero" id="top">
   <div class="wrap">
     <p class="kicker">NCAA Women's Basketball · 2005–06 to 2025–26</p>
     <h1>The Farm System</h1>
     <p class="dek">Since the 2021 transfer rule changes, mid-major programs have been losing their best players to the power conferences at a rate that didn't exist five years ago. Have they become a farm system, and who actually wins the trade?</p>
-    <p class="answer"><b>Yes, but a wasteful one.</b> One in four mid-major stars now plays for a different team the next season. Those called up to power programs score about half as much there. <b>By our estimate, each move is linked to a loss at the mid-major at least twice the power team's gain.</b> The gap between the tiers jumped in 2022–23, mostly for other reasons; by our model, transfers have added a growing push every year since, though still smaller than that jump. <b>Purdue sits in the middle of the ladder</b>, importing mid-major players and losing its own to other power programs, and its record suggests which imports pay off.</p>
-    <p class="byline">By Jamie Youngjin Cho · Boiler Up, Hammer Data Challenge 2026</p>
     <div class="figure hero-fig">
-      <p class="fig-title">Stars now cross between the tiers almost only one way: up</p>
-      <div class="legend">
-        <span><i style="background:var(--power)"></i>Called up: mid-major to power program</span>
-        <span><i style="background:var(--mid)"></i>Sent down: power program to mid-major</span>
+      <div class="hero-head">
+        <div>
+          <p class="fig-title">Stars now cross between the tiers almost only one way: up</p>
+          <div class="legend">
+            <span><i style="background:var(--power)"></i>Called up: mid-major to power program</span>
+            <span><i style="background:var(--mid)"></i>Sent down: power program to mid-major</span>
+          </div>
+        </div>
+        <div class="hero-callout" aria-hidden="true">
+          <div class="up"><b>33</b><span>called up, 2025–26</span></div>
+          <div class="down"><b>0</b><span>sent down, 2025–26</span></div>
+        </div>
       </div>
       <div class="chart" id="hero-flow" role="img" aria-label="Column chart, 2017–18 to 2025–26. Mid-major stars called up to power programs rise from 2 or 3 a year to 33 in 2025–26. Power-conference stars who moved down to a mid-major: one in 2020–21, one in 2022–23, and none in every other season."></div>
       <p class="note">Stars are team leading scorers with at least 250 points. Counted when they played for a D1 team in the other tier the next season, and labelled by the season they moved into. <span class="hint-hover">Hover over any bar, dot or line in the charts for details.</span><span class="hint-touch">Tap any bar, dot or line in the charts for details.</span></p>
     </div>
+    <div class="answer-grid">
+      <div class="short-answer">
+        <h2>The short answer</h2>
+        <ol>
+          <li><b>Yes, but a wasteful one.</b> One in four mid-major stars now plays for a different team the next season. Those called up to power programs score about half as much there.</li>
+          <li><b>By our estimate, each move is linked to a loss at the mid-major at least twice the power team's gain.</b></li>
+          <li>The gap between the tiers jumped in 2022–23, mostly for other reasons; by our model, transfers have added a growing push every year since, though still smaller than that jump.</li>
+          <li><b>Purdue sits in the middle of the ladder</b>, importing mid-major players and losing its own to other power programs, and its record suggests which imports pay off.</li>
+        </ol>
+        <p class="byline">By Jamie Youngjin Cho · Boiler Up, Hammer Data Challenge 2026</p>
+      </div>
     <div class="stats">
       <div class="stat"><b>1 in 4</b><span>of the 2024–25 mid-major stars played for a different D1 team in 2025–26. Before 2020–21 it was 1 to 3 in 100.</span></div>
       <div class="stat"><b>1 for 2</b><span>In 2025–26, mid-majors got back about 1 point a game from power-program transfers for every 2 they sent up (all players, not only stars). In 2021–22 they got back more than they sent.</span></div>
       <div class="stat"><b>16 → 8</b><span>Points a game for the typical called-up star, before and after the move. Mid-major stars who stayed put held their scoring.</span></div>
+    </div>
     </div>
   </div>
 </header>
@@ -140,7 +246,7 @@
 <main>
 <section id="exodus">
   <div class="wrap">
-    <p class="num">1 · The exodus</p>
+    <p class="num"><span class="n">1</span>The exodus</p>
     <h2>One in four mid-major stars now changes teams</h2>
     <div class="prose">
       <p>A <b>star</b> here is a team's leading scorer with at least 250 points. "Mid-major" means any Division I program outside the six power conferences: the ACC, Big East, Big Ten, Big 12, Pac-12 and SEC. Each dot is one mid-major star; pick a season to see where she played next.</p>
@@ -178,10 +284,10 @@
 
 <section id="players">
   <div class="wrap">
-    <p class="num">2 · The players</p>
+    <p class="num"><span class="n">2</span>The players</p>
     <h2>Called up, a star scores half as much</h2>
     <div class="prose">
-      <p>Each line is a mid-major star called up to a power program between 2021–22 and 2025–26, from her last season at the mid-major to her first at the new school. Gold lines scored more after the move; gray lines scored less.</p>
+      <p>Each line is a mid-major star called up to a power program between 2021–22 and 2025–26, from her last season at the mid-major to her first at the new school. Dark lines scored more after the move; gray lines scored less.</p>
     </div>
     <div class="figure">
       <p class="fig-title">118 of 125 called-up stars scored less at their power program</p>
@@ -223,21 +329,24 @@
   </div>
 </section>
 
-<section id="purdue">
+<section id="purdue" class="purdue-band">
+  <div class="dateline"><div class="wrap"><span>West Lafayette, Ind.</span><span>Purdue · Big Ten</span></div></div>
   <div class="wrap">
-    <p class="num">3 · Close to home</p>
+    <p class="num"><span class="n">3</span>Close to home</p>
     <h2>Purdue's portal record: the mid-major scorers stuck, the role players didn't</h2>
     <div class="prose">
       <p><b>Purdue sits in the middle of the ladder.</b> It brings in players from mid-majors, and its own players leave for other power programs. And it leans on the portal more than most: its share of minutes from transfers was above the Big Ten average in four of the last five seasons, and 45% in 2025–26, third of 18. The portal era also arrived with a new coach: Katie Gearlds was named head coach-in-waiting in March 2021 and took over that September, so 2021–22 was a new staff's first roster.</p>
     </div>
-    <div class="figure">
+    <div class="figure dark">
       <p class="fig-title">Purdue's record and where its minutes came from</p>
       <div class="legend">
-        <span><i style="background:var(--mid)"></i>Transfers from mid-majors</span>
+        <span><i style="background:var(--returning-on-black)"></i>Returning players</span>
+        <span><i style="background:var(--new-on-black)"></i>New to D1 (mostly freshmen)</span>
+        <span><i style="background:var(--mid-on-black)"></i>Transfers from mid-majors</span>
         <span><i style="background:var(--power)"></i>Transfers from power programs</span>
       </div>
-      <div class="chart" id="purdue-timeline" role="img" aria-label="Purdue by season, 2016–17 to 2025–26: average scoring margin against D1 teams, and share of minutes from transfers by where they came from. Margin falls from +5.3 in 2022–23 to −12.6 in 2024–25, when all 30% of transfer minutes came from mid-majors, and recovers to −2.8 in 2025–26, when 27% of minutes came from power-program transfers and 18% from mid-majors."></div>
-      <p class="note">Games against D1 opponents only. The 2020–21 season was shortened by COVID-19.</p>
+      <div class="chart" id="purdue-timeline" role="img" aria-label="Purdue by season, 2016–17 to 2025–26: average scoring margin against D1 teams with the Big Ten expectation, and where its minutes came from. Margin falls from +5.3 in 2022–23 to −12.6 in 2024–25, when all 30% of transfer minutes came from mid-majors and 39% went to players new to D1, and recovers to −2.8 in 2025–26, when 27% of minutes came from power-program transfers and 18% from mid-majors."></div>
+      <p class="note">Games against D1 opponents only. The 2020–21 season was shortened by COVID-19. Big Ten expectation: the margin a Big Ten team usually has the season after a given margin (2021–22 on). Gold still means power programs: Purdue is one.</p>
     </div>
     <div class="prose">
       <p><b>Which transfers paid off?</b> Split Purdue's 15 incoming transfers since 2021–22 three ways (4, 6 and 5 players), and a pattern appears. Three of the four mid-major players who had averaged 15 or more points became rotation regulars in West Lafayette, scoring about half their old total, the same drop called-up stars show nationally. Mid-major role players mostly fell out of the rotation. Transfers from other power programs, mostly bench players given bigger roles, did about as well as the mid-major scorers: four of five scored more at Purdue than before.</p>
@@ -255,7 +364,7 @@
       <p class="fig-title">Every Purdue transfer since 2021–22, in and out</p>
       <div class="legend">
         <span><i style="background:#fff;border:2px solid var(--muted)"></i>Points per game the season before</span>
-        <span><i style="background:var(--power)"></i>First season at the new school</span>
+        <span><i style="background:var(--ink)"></i>First season at the new school</span>
       </div>
       <div class="chart" id="purdue-imports" role="img"></div>
       <p class="caption" id="purdue-imports-caption"></p>
@@ -279,7 +388,7 @@
 
 <section id="winners">
   <div class="wrap">
-    <p class="num">4 · Who wins the trade?</p>
+    <p class="num"><span class="n">4</span>Who wins the trade?</p>
     <h2>Mid-majors lose the trade, and the terms are getting worse</h2>
     <div class="prose">
       <p>How did teams change the season after a star left? The measure is <b>margin</b>, the average points per game a team wins or loses by. Strong and weak teams drift toward the middle, so every row is adjusted to the same starting point. Dots show that adjusted change; bars show the 95% interval.</p>
@@ -324,7 +433,12 @@
     </div>
     <div class="figure">
       <p class="fig-title">What 100 transferred points are worth the next season</p>
-      <div class="cards" id="worth-cards"></div>
+      <div class="legend">
+        <span><i style="background:var(--power)"></i>At a power program</span>
+        <span><i style="background:var(--mid)"></i>At a mid-major</span>
+        <span><i class="line" style="background:var(--down)"></i>95% interval</span>
+      </div>
+      <div class="chart" id="worth" role="img"></div>
     </div>
     <div class="prose">
       <p><b>A mid-major point is worth about a third as much at a power program</b> as one imported from another power program. For a typical star, that's under 1 point of rating, too small to see in one team's season. <b>Her old team loses at least twice that, and probably far more.</b></p>
@@ -337,9 +451,16 @@
   </div>
 </section>
 
+<div class="pullstat">
+  <div class="wrap">
+    <b>1.26 → 0.48</b>
+    <p>Points a game mid-majors got back for each one they sent up to power programs, 2021–22 to 2025–26.<small>From section 4 · all players, not only stars</small></p>
+  </div>
+</div>
+
 <section id="gap">
   <div class="wrap">
-    <p class="num">5 · The gap</p>
+    <p class="num"><span class="n">5</span>The gap</p>
     <h2>The power conferences pulled away, and transfers explain only part of it</h2>
     <div class="prose">
       <p>Every team gets a rating each season: how many points per game better or worse it is than an average D1 team, adjusted for opponents and home court. Each dot is a team.</p>
@@ -386,7 +507,7 @@
       <div class="legend">
         <span><i style="background:var(--mid)"></i>Mid-majors' win rate against power teams</span>
         <span><i class="line" style="background:var(--ink)"></i>Win rate expected from regular-season ratings</span>
-        <span><i style="background:var(--power)"></i>Mid-major teams in the Sweet 16</span>
+        <span><i style="background:var(--ink)"></i>Mid-major teams in the Sweet 16</span>
       </div>
       <div class="chart" id="tourney" role="img" aria-label="Column chart: mid-majors' win rate against power teams in the NCAA tournament, 2008 to 2026. It averages 15% from 2008 to 2019, then falls to 7% in 2024, 10% in 2025 and 0% (0–25) in 2026. Mid-majors put about 1.6 teams a year into the Sweet 16 from 2008 to 2019 and once in the last four tournaments."></div>
       <p class="note">NCAA tournament games between a mid-major and a power-conference team, excluding the First Four. Tournaments from 2022 on, after the rule changes, are drawn darker. Sweet 16 means at least two wins in the main bracket. No tournament was held in 2020.</p>
@@ -423,7 +544,7 @@
 
 <section id="verdict">
   <div class="wrap prose">
-    <p class="num">6 · The verdict</p>
+    <p class="num"><span class="n">6</span>The verdict</p>
     <h2>Who wins? No one clearly. Mid-majors lose.</h2>
     <p><b>The players</b> trade a starring role for a season on a bigger stage, usually their last. NIL earnings aren't in the data, so whether it pays is theirs to judge.</p>
     <p><b>The mid-majors</b> lose their stars more often, and get back about half the scoring they send up. Keeping a star is worth about 1.4 to 1.9 points of margin by her minutes alone. The bench players power programs send down are a partial refill.</p>
@@ -567,7 +688,7 @@
     { key: "moved_up", label: "Called up to a power program", color: C.power },
     { key: "moved_mid", label: "Moved to another mid-major", color: C["mid-light"] },
     { key: "stayed", label: "Stayed", color: C.stay },
-    { key: "left", label: "Left D1 (graduated, pro, sat out or other)", color: "#ece9e3" },
+    { key: "left", label: "Left D1 (graduated, pro, sat out or other)", color: "#fff", stroke: C.down },
   ];
   function drawWaffle() {
     const r = midExodus.find(d => d.season === waffleSeason);
@@ -589,14 +710,14 @@
         enter => enter.append("circle")
           .attr("cx", (d, i) => (i % cols) * cell + cell / 2)
           .attr("cy", (d, i) => Math.floor(i / cols) * cell + cell / 2)
-          .attr("r", animate ? 0 : cell * 0.38).attr("fill", d => d.color),
+          .attr("r", animate ? 0 : cell * 0.38).attr("fill", d => d.color).attr("stroke", d => d.stroke || "none").attr("stroke-width", 1.3),
         update => update,
         exit => animate ? exit.transition().duration(300).attr("r", 0).remove() : exit.remove()
       );
     (animate ? circles.transition().duration(500).delay((d, i) => i * 2) : circles)
-      .attr("r", cell * 0.38).attr("fill", d => d.color);
+      .attr("r", cell * 0.38).attr("fill", d => d.color).attr("stroke", d => d.stroke || "none");
     d3.select("#waffle-legend").html(waffleCats.map(c =>
-      `<span><i style="background:${c.color}"></i>${c.label}: <b>${r[c.key]}</b></span>`).join(""));
+      `<span><i style="background:${c.color}${c.stroke ? ";box-shadow:inset 0 0 0 1.5px " + c.stroke : ""}"></i>${c.label}: <b>${r[c.key]}</b></span>`).join(""));
     el.attr("aria-label", `${seasonLabel(waffleSeason)}: of ${r.stars} mid-major stars, ${r.moved_up} were called up to a power program, ${r.moved_mid} moved to another mid-major, ${r.stayed} stayed and ${r.left} left D1.`);
     d3.select("#waffle-caption").html(
       `Going into <b>${seasonLabel(waffleSeason)}</b>, <b>${r.pct_moved_of_all}%</b> of the ${r.stars} mid-major stars from the season before played for a new D1 team, and <b>${r.pct_up_of_all}%</b> were called up to a power program. Of the ${r.returned} who stayed in D1, ${r.pct_moved_of_returning}% changed teams.`);
@@ -663,7 +784,8 @@
     if (pu) {
       const cy = y(pu.tier) + y.bandwidth() / 2 + jitter(pu.team) * y.bandwidth() * 0.8;
       f.g.append("circle").attr("cx", x(pu[key])).attr("cy", cy).attr("r", rad + 3).attr("fill", "none").attr("stroke", C.ink).attr("stroke-width", 2).attr("pointer-events", "none");
-      f.g.append("text").attr("class", "anno-strong").attr("x", x(pu[key])).attr("y", y(pu.tier) - 2).attr("text-anchor", "middle").text("Purdue");
+      const leftSide = x(pu[key]) < x(cutoff);
+      f.g.append("text").attr("class", "anno-strong halo").attr("x", x(pu[key]) + (leftSide ? -(rad + 7) : rad + 7)).attr("y", cy + 4).attr("text-anchor", leftSide ? "end" : "start").text("Purdue");
     }
     const g = D.gap.find(d => d.season === stripSeason);
     const nMid = capped ? g.mid_in_top50_capped : g.mid_in_top50;
@@ -680,17 +802,17 @@
     const rows = D.gap;
     const x = d3.scaleLinear().domain(d3.extent(rows, d => d.season)).range([0, f.w]);
     const y = d3.scaleLinear().domain([0, 28]).range([f.h, 0]);
-    f.g.append("rect").attr("x", x(2022.5)).attr("width", x(2026) - x(2022.5)).attr("y", 0).attr("height", f.h).attr("fill", C.power).attr("opacity", 0.08);
+    f.g.append("rect").attr("x", x(2022.5)).attr("width", x(2026) - x(2022.5)).attr("y", 0).attr("height", f.h).attr("fill", C.down).attr("opacity", 0.14);
     f.g.append("text").attr("class", "anno").attr("x", narrow() ? x(2026) - 4 : x(2022.5) + 6).attr("y", 12).attr("text-anchor", narrow() ? "end" : "start").text("2022–23 on");
     const base = rows.filter(d => d.season <= 2022);
     [["gap", d3.min(base, d => d.gap), d3.max(base, d => d.gap)]].forEach(([k, lo, hi]) => {
       f.g.append("rect").attr("x", 0).attr("width", x(2022)).attr("y", y(hi)).attr("height", y(lo) - y(hi)).attr("fill", C.ink).attr("opacity", 0.05);
-      f.g.append("text").attr("class", "anno").attr("x", 6).attr("y", y(hi) - 6).text(narrow() ? `Through 2021–22: ${lo.toFixed(0)} to ${hi.toFixed(1)}` : `2005–06 to 2021–22: always between ${lo.toFixed(0)} and ${hi.toFixed(1)}`);
+      f.g.append("text").attr("class", "anno halo").attr("x", 6).attr("y", narrow() ? 12 : y(hi) - 6).text(narrow() ? `Through 2021–22: ${lo.toFixed(0)} to ${hi.toFixed(1)}` : `2005–06 to 2021–22: always between ${lo.toFixed(0)} and ${hi.toFixed(1)}`);
     });
     f.g.append("g").attr("class", "grid").call(d3.axisLeft(y).ticks(4).tickSize(-f.w).tickFormat(""));
     f.g.append("g").attr("class", "axis").call(d3.axisLeft(y).ticks(4));
     f.g.append("g").attr("class", "axis").attr("transform", `translate(0,${f.h})`)
-      .call(d3.axisBottom(x).tickValues(narrow() ? [2006, 2014, 2022, 2026] : [2006, 2010, 2014, 2018, 2022, 2026]).tickFormat(seasonLabel));
+      .call(d3.axisBottom(x).tickValues(narrow() ? [2006, 2016, 2026] : [2006, 2010, 2014, 2018, 2022, 2026]).tickFormat(seasonLabel));
     [["gap", C.ink, "Gap"], ["gap_capped", C.down, "Gap, margins capped at 25"]].forEach(([k, c, n]) => {
       f.g.append("path").datum(rows).attr("fill", "none").attr("stroke", c).attr("stroke-width", 3)
         .attr("d", d3.line().x(d => x(d.season)).y(d => y(d[k])));
@@ -713,7 +835,7 @@
     f.g.append("g").attr("class", "grid").call(d3.axisLeft(y).ticks(3).tickSize(-f.w).tickFormat(""));
     f.g.append("g").attr("class", "axis").call(d3.axisLeft(y).ticks(3).tickFormat(d3.format(".0%")));
     f.g.append("g").attr("class", "axis").attr("transform", `translate(0,${f.h})`)
-      .call(d3.axisBottom(x).tickValues(seasons.filter(s => n ? s % 6 === 2 : s % 2 === 0)).tickFormat(d => n ? "'" + String(d).slice(2) : d));
+      .call(d3.axisBottom(x).tickValues(seasons.filter(s => n ? (2026 - s) % 6 === 0 : s % 2 === 0)).tickFormat(d => n ? "'" + String(d).slice(2) : d));
     const early = rows.filter(d => d.season <= 2019);
     const avg = d3.sum(early, d => d.mid_wins_vs_power) / d3.sum(early, d => d.mid_games_vs_power);
     f.g.append("line").attr("x1", x(2008)).attr("x2", x(2019) + x.bandwidth()).attr("y1", y(avg)).attr("y2", y(avg)).attr("stroke", C.ink).attr("stroke-dasharray", "4 3");
@@ -731,9 +853,14 @@
       .attr("stroke", C.ink).attr("stroke-width", 2.5);
     // Sweet 16 mid-majors as gold dots above each column.
     rows.forEach(d => d3.range(d.mid_sweet16).forEach(i => f.g.append("circle")
-      .attr("cx", x(d.season) + x.bandwidth() / 2).attr("cy", y(d.pct) - 7 - i * 10).attr("r", n ? 3 : 4).attr("fill", C.power).attr("pointer-events", "none")));
+      .attr("cx", x(d.season) + x.bandwidth() / 2).attr("cy", y(d.pct) - 7 - i * 10).attr("r", n ? 3 : 4).attr("fill", C.ink).attr("pointer-events", "none")));
     const last = rows.find(d => d.season === 2026);
-    if (last) f.g.append("text").attr("class", "anno-strong").attr("x", n ? x(2026) + x.bandwidth() : x(2026) + x.bandwidth() / 2).attr("y", n ? y(0.14) : y(last.ex.expected_wins / last.ex.games) - 8).attr("text-anchor", n ? "end" : "middle").text(`${last.mid_wins_vs_power}–${last.mid_games_vs_power}`);
+    if (last && !n) f.g.append("text").attr("class", "anno-strong").attr("x", x(2026) + x.bandwidth() / 2).attr("y", y(last.ex.expected_wins / last.ex.games) - 8).attr("text-anchor", "middle").text(`${last.mid_wins_vs_power}–${last.mid_games_vs_power}`);
+    if (last && n) {
+      const cx26 = x(2026) + x.bandwidth() / 2;
+      f.g.append("line").attr("x1", cx26).attr("x2", cx26).attr("y1", y(0.285) + 4).attr("y2", y(last.ex.expected_wins / last.ex.games) - 4).attr("stroke", C.ink).attr("stroke-width", 1);
+      f.g.append("text").attr("class", "anno-strong halo").attr("x", x(2026) + x.bandwidth()).attr("y", y(0.285)).attr("text-anchor", "end").text(`2026: ${last.mid_wins_vs_power}–${last.mid_games_vs_power}`);
+    }
   }
 
   // ---------- 4b. Talent exchange ----------
@@ -756,7 +883,7 @@
       .on("mousemove", (e, d) => showTip(e, `<b>${seasonLabel(d.season)}</b><br>Sent up: ${d3.format(",.0f")(d.ppg_sent_up)} points a game (${d.players_up} players)<br>Got back: ${d3.format(",.0f")(d.ppg_got_back)} points a game (${d.players_down} players)<br>${d.got_back_per_ppg_sent.toFixed(2)} points back per point sent<br>Season totals: ${d3.format(",")(d.points_sent_up)} sent, ${d3.format(",")(d.points_got_back)} back`))
       .on("mouseleave", hideTip);
     g.filter(d => d.season >= 2022).append("text").attr("class", "anno-strong").attr("x", x.bandwidth() / 2).attr("text-anchor", "middle")
-      .attr("y", d => y(Math.max(d.ppg_sent_up, d.ppg_got_back)) - 8).text(d => n ? d.got_back_per_ppg_sent.toFixed(1) : `${d.got_back_per_ppg_sent.toFixed(2)}×`);
+      .attr("y", d => y(Math.max(d.ppg_sent_up, d.ppg_got_back)) - 8).style("font-size", n ? "10.5px" : null).text(d => n ? d.got_back_per_ppg_sent.toFixed(2) : `${d.got_back_per_ppg_sent.toFixed(2)}×`);
     f.g.append("text").attr("class", "anno").attr("x", f.w).attr("y", -20).attr("text-anchor", "end").text("Labels: points got back per point sent up");
   }
 
@@ -775,7 +902,7 @@
     f.g.append("text").attr("class", "anno-strong").attr("x", xL).attr("y", -22).text(n ? "Before" : "Last season at mid-major");
     f.g.append("text").attr("class", "anno-strong").attr("x", xR).attr("y", -22).attr("text-anchor", "end").text(n ? "After" : "First season at power program");
     f.g.append("text").attr("class", "anno").attr("x", f.w / 2).attr("y", -22).attr("text-anchor", "middle").text("points per game");
-    const color = d => d.ppg_after >= d.ppg_before ? C.power : C.down;
+    const color = d => d.ppg_after >= d.ppg_before ? C.ink : C.down;
     f.g.append("g").selectAll("line").data(movers).join("line")
       .attr("class", "mover")
       .attr("x1", xL).attr("x2", xR).attr("y1", d => y(d.ppg_before)).attr("y2", d => y(d.ppg_after))
@@ -845,14 +972,15 @@
     const f = frame("#whisker", n ? 460 : 340, m);
     const x = d3.scaleLinear().domain([-4.5, 4.5]).range([0, f.w]);
     const y = d3.scaleBand().domain(rows.map(d => d.label)).range([0, f.h]).padding(0.4);
-    f.g.append("g").attr("class", "grid").attr("transform", `translate(0,${f.h})`).call(d3.axisBottom(x).ticks(9).tickSize(-f.h).tickFormat(""));
+    if (!n) f.g.append("g").attr("class", "grid").attr("transform", `translate(0,${f.h})`).call(d3.axisBottom(x).ticks(9).tickSize(-f.h).tickFormat(""));
     f.g.append("g").attr("class", "axis").attr("transform", `translate(0,${f.h})`).call(d3.axisBottom(x).ticks(n ? 5 : 9).tickFormat(tickSigned));
     f.g.append("text").attr("class", "anno").attr("x", f.w).attr("y", f.h + 34).attr("text-anchor", "end").text("Change in margin (points per game)");
-    f.g.append("line").attr("x1", x(0)).attr("x2", x(0)).attr("y1", -6).attr("y2", f.h).attr("stroke", C.ink);
+    if (!n) f.g.append("line").attr("x1", x(0)).attr("x2", x(0)).attr("y1", -6).attr("y2", f.h).attr("stroke", C.ink);
     f.g.append("text").attr("class", "anno").attr("x", x(0)).attr("y", -12).attr("text-anchor", "middle").text("No change");
     const sep = (y(rows[3].label) + y.bandwidth() + y(rows[4].label)) / 2;
     f.g.append("line").attr("x1", -m.l + 4).attr("x2", f.w).attr("y1", sep).attr("y2", sep).attr("stroke", C.rule);
     const row = f.g.selectAll("g.row").data(rows).join("g").attr("class", "row").attr("transform", d => `translate(0,${y(d.label) + y.bandwidth() / 2})`);
+    if (n) row.selectAll("line.gt").data(x.ticks(9)).join("line").attr("x1", t => x(t)).attr("x2", t => x(t)).attr("y1", -9).attr("y2", 9).attr("stroke", t => t === 0 ? C.ink : C.rule);
     row.append("text").attr("x", n ? 0 : -12).attr("y", n ? -15 : 4).attr("text-anchor", n ? "start" : "end").style("font", `${n ? 13 : 14}px var(--sans)`).style("fill", C.ink).text(d => d.label);
     row.append("line").attr("x1", d => x(d.v - 1.96 * d.se)).attr("x2", d => x(d.v + 1.96 * d.se)).attr("stroke", d => d.color).attr("stroke-width", 4).attr("stroke-linecap", "round").attr("opacity", 0.45);
     row.append("circle").attr("cx", d => x(d.v)).attr("r", 7).attr("fill", d => d.color).attr("stroke", "#fff").attr("stroke-width", 2)
@@ -863,13 +991,46 @@
 
   // ---------- 4c. What a transferred point is worth; push on the gap ----------
   const co = D.push.coefficients_per_100_points.uncapped;
-  const cv = ([v, se]) => `${signed(v, 2)} <span style="font:400 14px var(--sans);color:var(--muted)">± ${(1.96 * se).toFixed(2)}</span>`;
-  d3.select("#worth-cards").html([
-    ["At a power program: 100 points imported from a mid-major", cv(co.power.in_mid)],
-    ["At a power program: 100 points imported from another power program", cv(co.power.in_power)],
-    ["At a mid-major: 100 points lost to a power program", cv(co.mid.out_power)],
-    ["At a mid-major: 100 points imported from a power program", cv(co.mid.in_power)],
-  ].map(([t, v]) => `<div class="card"><div class="t">${t}</div><div class="v">${v}</div><div class="s">points of rating the next season</div></div>`).join(""));
+  // What 100 transferred points are worth: dot = estimate, bar = 95% interval, colour = the tier of the team whose rating changes.
+  function drawWorth() {
+    const rows = [
+      { grp: "At a power program", label: "Imported from a mid-major", short: "From a mid-major", c: co.power.in_mid, color: C.power },
+      { grp: "At a power program", label: "Imported from another power program", short: "From another power program", c: co.power.in_power, color: C.power },
+      { grp: "At a mid-major", label: "Lost to a power program", short: "Lost to a power program", c: co.mid.out_power, color: C.mid },
+      { grp: "At a mid-major", label: "Imported from a power program", short: "From a power program", c: co.mid.in_power, color: C.mid },
+    ].map(d => ({ ...d, v: d.c[0], lo: d.c[0] - 1.96 * d.c[1], hi: d.c[0] + 1.96 * d.c[1], pm: 1.96 * d.c[1] }));
+    const n = narrow();
+    const rowH = n ? 58 : 46, grpH = 30;
+    let yy = 0, last = null; const heads = [];
+    rows.forEach(d => { if (d.grp !== last) { heads.push({ text: d.grp, y: yy + 20 }); yy += grpH; last = d.grp; } d.y = yy + rowH / 2 + (n ? 10 : 0); yy += rowH; });
+    const plotH = yy;
+    const m = { t: 6, r: n ? 8 : 120, b: 40, l: n ? 4 : 290 };
+    const f = frame("#worth", plotH + m.t + m.b, m);
+    const x = d3.scaleLinear().domain([-1.25, 1.75]).range([0, f.w]);
+    if (!n) {
+      f.g.append("g").attr("class", "grid").attr("transform", `translate(0,${plotH})`).call(d3.axisBottom(x).ticks(6).tickSize(-plotH).tickFormat(""));
+      f.g.append("line").attr("x1", x(0)).attr("x2", x(0)).attr("y1", 0).attr("y2", plotH).attr("stroke", C.ink);
+    }
+    f.g.append("g").attr("class", "axis").attr("transform", `translate(0,${plotH})`).call(d3.axisBottom(x).ticks(6).tickFormat(v => signed(v, 1)));
+    f.g.append("text").attr("class", "anno").attr("x", f.w).attr("y", plotH + 34).attr("text-anchor", "end").text("Points of rating the next season, per 100 points");
+    heads.forEach(h => f.g.append("text").attr("x", n ? 0 : -m.l + 4).attr("y", h.y).style("font", "700 13px var(--sans)").style("letter-spacing", ".06em").style("fill", C.ink).text(h.text.toUpperCase()));
+    const g = f.g.selectAll("g.wr").data(rows).join("g").attr("class", "wr").attr("transform", d => `translate(0,${d.y})`);
+    if (n) g.selectAll("line.gt").data(x.ticks(6)).join("line").attr("x1", t => x(t)).attr("x2", t => x(t)).attr("y1", -10).attr("y2", 10).attr("stroke", t => t === 0 ? C.ink : C.rule);
+    g.append("line").attr("x1", d => x(d.lo)).attr("x2", d => x(d.hi)).attr("stroke", d => d.color).attr("stroke-width", 6).attr("stroke-linecap", "round").attr("opacity", .35);
+    [d => d.lo, d => d.hi].forEach(k => g.append("line").attr("x1", d => x(k(d))).attr("x2", d => x(k(d))).attr("y1", -7).attr("y2", 7).attr("stroke", d => d.color).attr("stroke-width", 2));
+    g.append("circle").attr("cx", d => x(d.v)).attr("r", 8).attr("fill", d => d.color).attr("stroke", "#fff").attr("stroke-width", 2)
+      .on("mousemove", (e, d) => showTip(e, `<b>${d.grp}: 100 points ${d.label.toLowerCase()}</b><br>${signed(d.v, 2)} points of rating the next season (95% interval ${signed(d.lo, 2)} to ${signed(d.hi, 2)})`))
+      .on("mouseleave", hideTip);
+    if (n) {
+      g.append("text").attr("x", 0).attr("y", -16).style("font", "14px var(--sans)").style("fill", C.ink)
+        .text(d => d.short + " · ").append("tspan").style("font-weight", 700).text(d => `${signed(d.v, 2)} ± ${d.pm.toFixed(2)}`);
+    } else {
+      g.append("text").attr("x", -16).attr("y", 5).attr("text-anchor", "end").style("font", "15px var(--sans)").style("fill", C.ink).text(d => d.label);
+      g.append("text").attr("x", f.w + 14).attr("y", 6).style("font", "700 17px var(--serif)").style("fill", C.ink).text(d => signed(d.v, 2))
+        .append("tspan").style("font", "400 13px var(--sans)").style("fill", C.muted).text(d => `  ± ${d.pm.toFixed(2)}`);
+    }
+    d3.select("#worth").attr("aria-label", `Interval chart of the rating change the next season per 100 transferred points. At a power program: ${signed(rows[0].v, 2)} for points imported from a mid-major and ${signed(rows[1].v, 2)} for points imported from another power program. At a mid-major: ${signed(rows[2].v, 2)} for points lost to a power program and ${signed(rows[3].v, 2)} for points imported from a power program. Bars show 95% intervals.`);
+  }
   d3.select("#worth-note").text(`Points are what the players scored the season before, at their old school. Estimated separately for power programs (${co.power.team_seasons} team-seasons) and mid-majors (${co.mid.team_seasons}), 2017–18 to 2025–26, controlling for each team's rating the season before and for points lost to players leaving D1. ± shows the 95% interval.`);
   const pu = D.push.push_on_gap_by_season.uncapped, pr = D.push.push_running_total.uncapped;
   const pcr = D.push.push_running_total.capped, pc = D.push.push_on_gap_by_season.capped;
@@ -905,44 +1066,60 @@
 
   // ---------- 5. Purdue ----------
   function drawPurdueTimeline() {
-    const rows = D.purdue;
-    const n = narrow();
-    const f = frame("#purdue-timeline", 330, { t: 24, r: 14, b: 30, l: n ? 44 : 120 });
-    const h1 = f.h * 0.58, gap = 34, h2 = f.h - h1 - gap;
-    const x = d3.scaleBand().domain(rows.map(d => d.season)).range([0, f.w]).padding(0.25);
+    const rows = D.purdue, n = narrow();
+    const V = k => css.getPropertyValue("--" + k).trim();
+    const f = frame("#purdue-timeline", n ? 486 : 470, { t: n ? 44 : 28, r: n ? 6 : 150, b: 30, l: n ? 34 : 44 });
+    const h1 = f.h * 0.42, gap = 46, h2 = f.h - h1 - gap;
+    const x = d3.scaleBand().domain(rows.map(d => d.season)).range([0, f.w]).padding(n ? 0.18 : 0.26);
     const y1 = d3.scaleLinear().domain([-14, 10]).range([h1, 0]);
-    const y2 = d3.scaleLinear().domain([0, 0.5]).range([h1 + gap + h2, h1 + gap]);
-    f.g.append("text").attr("class", "anno-strong").attr("x", n ? -40 : -112).attr("y", -10).text("Average margin vs. D1 teams");
+    const y2 = d3.scaleLinear().domain([0, 1]).range([h1 + gap + h2, h1 + gap]);
+    const tipHtml = d => `<b>Purdue, ${seasonLabel(d.season)}</b><br>${d.wins}–${d.losses} vs. D1 teams<br>Average margin ${signed(d.margin)}${d.expected_margin != null ? `<br>Big Ten expectation ${signed(d.expected_margin)} (${signed(d.vs_expected)})<br>${d.margin_rank} of ${d.teams_in_conf} in the Big Ten by margin` : ""}` +
+      (d.transfer_share != null ? `<br>Minutes from mid-major transfers: ${Math.round((d.from_mid_share || 0) * 100)}%<br>From power-program transfers: ${Math.round((d.transfer_share - (d.from_mid_share || 0)) * 100)}%<br>Returning players: ${Math.round(d.returning_share * 100)}%<br>New to D1 (mostly freshmen): ${Math.round(d.new_to_d1_share * 100)}%` : "");
+    // Top panel: average margin, with the Big Ten expectation as a dashed tick.
+    f.g.append("text").attr("class", "anno-ds").attr("x", n ? -30 : -40).attr("y", n ? -28 : -12).text("Average margin vs. D1 teams");
     f.g.append("g").attr("class", "axis").call(d3.axisLeft(y1).ticks(4).tickFormat(tickSigned));
-    f.g.append("line").attr("x1", 0).attr("x2", f.w).attr("y1", y1(0)).attr("y2", y1(0)).attr("stroke", C.muted);
+    f.g.append("line").attr("x1", 0).attr("x2", f.w).attr("y1", y1(0)).attr("y2", y1(0)).attr("stroke", "#5b6573");
     f.g.selectAll("rect.m").data(rows).join("rect").attr("class", "m")
       .attr("x", d => x(d.season)).attr("width", x.bandwidth())
       .attr("y", d => y1(Math.max(0, d.margin))).attr("height", d => Math.abs(y1(d.margin) - y1(0)))
-      .attr("fill", d => d.margin >= 0 ? C.ink : C.down)
-      .on("mousemove", (e, d) => showTip(e, `<b>Purdue, ${seasonLabel(d.season)}</b><br>${d.wins}–${d.losses} vs. D1 teams<br>Average margin ${signed(d.margin)}${d.expected_margin != null ? `<br>Big Ten expectation ${signed(d.expected_margin)} (${signed(d.vs_expected)})<br>${d.margin_rank} of ${d.teams_in_conf} in the Big Ten by margin` : ""}`))
-      .on("mouseleave", hideTip);
-    f.g.selectAll("text.m").data(rows).join("text").attr("class", "anno")
-      .attr("x", d => x(d.season) + x.bandwidth() / 2).attr("y", d => d.margin >= 0 ? y1(d.margin) - 4 : y1(d.margin) + 13)
-      .attr("text-anchor", "middle").text(d => n ? "" : `${d.wins}–${d.losses}`);
-    f.g.append("text").attr("class", "anno-strong").attr("x", n ? -40 : -112).attr("y", h1 + gap - 10).text("Share of minutes from transfers");
-    f.g.append("g").attr("class", "axis").call(d3.axisLeft(y2).ticks(2).tickFormat(d3.format(".0%")));
+      .attr("fill", d => d.margin >= 0 ? "#e8e6e1" : "#7d8794");
+    const ex = rows.filter(d => d.expected_margin != null);
+    f.g.selectAll("line.ex").data(ex).join("line").attr("class", "ex").attr("pointer-events", "none")
+      .attr("x1", d => x(d.season) - 4).attr("x2", d => x(d.season) + x.bandwidth() + 4)
+      .attr("y1", d => y1(d.expected_margin)).attr("y2", d => y1(d.expected_margin))
+      .attr("stroke", V("boiler-gold")).attr("stroke-width", 2.5).attr("stroke-dasharray", "5 3");
+    const exLabel = f.g.append("g").attr("transform", n ? `translate(-30,-12)` : `translate(${f.w + 10},${y1(ex[ex.length - 1].expected_margin)})`);
+    exLabel.append("line").attr("x1", 0).attr("x2", 16).attr("stroke", V("boiler-gold")).attr("stroke-width", 2.5).attr("stroke-dasharray", "5 3");
+    exLabel.append("text").attr("class", "anno-d").attr("x", 21).attr("y", 4).style("fill", V("boiler-gold")).text("Big Ten expectation");
+    f.g.selectAll("text.m").data(n ? rows.filter(d => d.season === 2025) : rows).join("text").attr("class", "anno-d").attr("text-anchor", "middle")
+      .attr("x", d => x(d.season) + x.bandwidth() / 2).attr("y", d => d.margin >= 0 ? y1(d.margin) - 5 : y1(d.margin) + 14).text(d => `${d.wins}–${d.losses}`);
+    // Bottom panel: where the minutes came from, 100% stacked.
+    f.g.append("text").attr("class", "anno-ds").attr("x", n ? -30 : -40).attr("y", h1 + gap - 12).text("Where its minutes came from");
+    f.g.append("g").attr("class", "axis").call(d3.axisLeft(y2).ticks(n ? 2 : 4).tickFormat(d3.format(".0%")));
+    const keys = [["returning_share", "returning-on-black", "Returning"], ["new_to_d1_share", "new-on-black", "New to D1"], ["from_mid_share", "mid-on-black", "From mid-majors"], ["from_power_share", "power", "From power programs"]];
     const tr = rows.filter(d => d.transfer_share != null);
-    const midS = d => d.from_mid_share || 0;
-    f.g.selectAll("rect.t").data(tr).join("rect").attr("class", "t")
-      .attr("x", d => x(d.season)).attr("width", x.bandwidth())
-      .attr("y", d => y2(midS(d))).attr("height", d => y2(0) - y2(midS(d))).attr("fill", C.mid);
-    f.g.selectAll("rect.tp").data(tr).join("rect").attr("class", "tp")
-      .attr("x", d => x(d.season)).attr("width", x.bandwidth())
-      .attr("y", d => y2(d.transfer_share)).attr("height", d => y2(midS(d)) - y2(d.transfer_share)).attr("fill", C.power);
-    f.g.selectAll("rect.th").data(tr).join("rect").attr("class", "th")
-      .attr("x", d => x(d.season)).attr("width", x.bandwidth()).attr("y", h1 + gap).attr("height", h2).attr("fill", "transparent")
-      .on("mousemove", (e, d) => showTip(e, `<b>Purdue, ${seasonLabel(d.season)}</b><br>Minutes from mid-major transfers: ${Math.round(midS(d) * 100)}%<br>From power-program transfers: ${Math.round((d.transfer_share - midS(d)) * 100)}%<br>Returning players: ${Math.round(d.returning_share * 100)}%<br>New to D1 (mostly freshmen): ${Math.round(d.new_to_d1_share * 100)}%`))
-      .on("mouseleave", hideTip);
-    f.g.selectAll("text.t").data(tr).join("text").attr("class", "anno")
-      .attr("x", d => x(d.season) + x.bandwidth() / 2).attr("y", d => y2(d.transfer_share) - 4).attr("text-anchor", "middle")
-      .text(d => Math.round(d.transfer_share * 100) + "%");
+    tr.forEach(d => {
+      let acc = 0;
+      keys.forEach(([k, c]) => {
+        const val = d[k] || 0; if (val <= 0) return;
+        const y0 = y2(acc), yA = y2(acc + val);
+        f.g.append("rect").attr("x", x(d.season)).attr("width", x.bandwidth()).attr("y", yA).attr("height", Math.max(0, y0 - yA - 1.5)).attr("fill", V(c)).attr("pointer-events", "none");
+        if (!n && y0 - yA >= 18) f.g.append("text").attr("x", x(d.season) + x.bandwidth() / 2).attr("y", (y0 + yA) / 2 + 4).attr("text-anchor", "middle").attr("pointer-events", "none")
+          .style("font", "600 11.5px var(--sans)").style("fill", c === "new-on-black" || c === "power" ? "#101214" : "#fff").text(Math.round(val * 100) + "%");
+        acc += val;
+      });
+    });
+    if (!n) {
+      const lastRow = tr[tr.length - 1]; let acc = 0;
+      keys.forEach(([k, , lab]) => { const val = lastRow[k] || 0; const mid = y2(acc + val / 2); acc += val;
+        f.g.append("text").attr("class", "anno-d").attr("x", f.w + 10).attr("y", mid + 4).style("fill", "#dfe3e8").text(lab); });
+    }
     f.g.append("g").attr("class", "axis").attr("transform", `translate(0,${h1 + gap + h2})`)
-      .call(d3.axisBottom(x).tickFormat(d => n ? "'" + String(d).slice(2) : seasonLabel(d)));
+      .call(d3.axisBottom(x).tickSize(0).tickPadding(8).tickFormat(d => n ? "'" + String(d).slice(2) : seasonLabel(d))).select(".domain").remove();
+    // One hit target per season for the tooltip.
+    f.g.selectAll("rect.hit").data(rows).join("rect").attr("class", "hit")
+      .attr("x", d => x(d.season) - x.step() * x.padding() / 2).attr("width", x.step()).attr("y", 0).attr("height", h1 + gap + h2).attr("fill", "transparent")
+      .on("mousemove", (e, d) => showTip(e, tipHtml(d))).on("mouseleave", hideTip);
   }
 
   function drawPurdueImports() {
@@ -959,13 +1136,13 @@
     f.g.append("g").attr("class", "axis").attr("transform", `translate(0,${ordered.length * rowH})`).call(d3.axisBottom(x).ticks(4));
     f.g.append("text").attr("class", "anno").attr("x", f.w).attr("y", ordered.length * rowH + 28).attr("text-anchor", "end").text("Points per game");
     const g = f.g.selectAll("g.r").data(ordered).join("g").attr("class", "r").attr("transform", (d, i) => `translate(0,${i * rowH + rowH / 2})`);
-    g.filter(d => d.header).append("text").attr("x", -f.svg.attr("width") + f.w + 20 + 4).attr("y", 5).style("font", "600 14px var(--sans)").style("fill", C.ink).text(d => d.header);
+    g.filter(d => d.header).append("text").attr("class", "halo").attr("x", -f.svg.attr("width") + f.w + 20 + 4).attr("y", 5).style("font", "600 14px var(--sans)").style("fill", C.ink).text(d => d.header);
     const p = g.filter(d => !d.header);
     p.append("text").attr("x", -10).attr("y", 4).attr("text-anchor", "end").style("font", `${n ? 11.5 : 13}px var(--sans)`).style("fill", C.ink)
       .text(d => (n ? d.name : `${d.name}, ${d.direction === "out" ? "to " : ""}${d.other_team} (${seasonLabel(d.season)})`) + (d.direction === "out" && d.was_leading_scorer ? " ★" : ""));
-    p.append("line").attr("x1", d => x(d.ppg_before)).attr("x2", d => x(d.ppg_after)).attr("stroke", d => d.ppg_after >= d.ppg_before ? C.power : C.down).attr("stroke-width", 3);
+    p.append("line").attr("x1", d => x(d.ppg_before)).attr("x2", d => x(d.ppg_after)).attr("stroke", d => d.ppg_after >= d.ppg_before ? C.ink : C.down).attr("stroke-width", 3);
     p.append("circle").attr("cx", d => x(d.ppg_before)).attr("r", 5.5).attr("fill", "#fff").attr("stroke", C.muted).attr("stroke-width", 2);
-    p.append("circle").attr("cx", d => x(d.ppg_after)).attr("r", 5.5).attr("fill", C.power);
+    p.append("circle").attr("cx", d => x(d.ppg_after)).attr("r", 5.5).attr("fill", C.ink);
     p.append("rect").attr("x", -f.svg.attr("width")).attr("width", +f.svg.attr("width") * 2).attr("y", -rowH / 2).attr("height", rowH).attr("fill", "transparent")
       .on("mousemove", (e, d) => showTip(e, d.direction === "out"
         ? `<b>${d.name}</b><br>Purdue → ${d.other_team}, ${seasonLabel(d.season)}${d.was_leading_scorer ? "<br>Purdue's leading scorer the season before" : ""}<br>${d.ppg_before} → ${d.ppg_after} points a game<br>${d.mpg_after} minutes a game at ${d.other_team}`
@@ -981,8 +1158,8 @@
   function drawPurdueScorecard() {
     const ins = D.purdueTransfers.filter(d => d.direction === "in");
     const groups = [
-      ["Mid-major scorers (15+ points a game before)", d => d.other_tier === "mid" && d.ppg_before >= 15, C.power],
-      ["Mid-major role players (under 15)", d => d.other_tier === "mid" && d.ppg_before < 15, C.down],
+      ["Mid-major scorers (15+ points a game before)", d => d.other_tier === "mid" && d.ppg_before >= 15, C.mid],
+      ["Mid-major role players (under 15)", d => d.other_tier === "mid" && d.ppg_before < 15, C["mid-light"]],
       ["Transfers from power programs", d => d.other_tier === "power", C.power],
     ];
     d3.select("#purdue-scorecard").html(groups.map(([t, f, c]) => {
@@ -1003,36 +1180,56 @@
     const n = narrow();
     const mid = D.exodus.filter(d => d.tier === "mid"), pow = new Map(D.exodus.filter(d => d.tier === "power").map(d => [d.season, d]));
     const rows = mid.map(d => ({ season: d.season, up: d.moved_up, down: pow.get(d.season).moved - pow.get(d.season).moved_up }));
-    const f = frame("#hero-flow", n ? 190 : 210, { t: 22, r: 8, b: 44, l: 8 });
-    const x = d3.scaleBand().domain(rows.map(d => d.season)).range([0, f.w]).padding(0.18);
+    const f = frame("#hero-flow", n ? 220 : 280, { t: 30, r: 4, b: 34, l: 4 });
+    const x = d3.scaleBand().domain(rows.map(d => d.season)).range([0, f.w]).padding(n ? 0.16 : 0.22);
     const top = d3.max(rows, d => d.up);
-    const y = d3.scaleLinear().domain([-top * 0.18, top]).range([f.h, 0]);
+    const y = d3.scaleLinear().domain([-top * 0.16, top]).range([f.h, 0]);
+    // Era band: seasons after the one-time transfer rule + NIL (2021-22 on).
+    const rx = x(2022) - x.step() * x.padding() / 2;
+    f.g.append("rect").attr("x", rx).attr("y", -24).attr("width", f.w - rx + 4).attr("height", f.h + 24).attr("fill", C.down).attr("opacity", 0.14);
+    f.g.append("text").attr("class", "anno-strong").attr("x", rx + 8).attr("y", -10).text(n ? "New rules →" : "One-time transfer rule + NIL →");
     f.g.selectAll("rect.up").data(rows).join("rect").attr("class", "up")
       .attr("x", d => x(d.season)).attr("width", x.bandwidth()).attr("y", d => y(d.up)).attr("height", d => y(0) - y(d.up))
-      .attr("fill", C.power).attr("opacity", d => d.season >= 2022 ? 1 : 0.55);
+      .attr("fill", C.power);
     f.g.selectAll("rect.down").data(rows.filter(d => d.down > 0)).join("rect").attr("class", "down")
       .attr("x", d => x(d.season)).attr("width", x.bandwidth()).attr("y", y(0)).attr("height", d => y(-d.down) - y(0)).attr("fill", C.mid);
-    f.g.append("line").attr("x1", 0).attr("x2", f.w).attr("y1", y(0)).attr("y2", y(0)).attr("stroke", C.ink);
-    // The one-time transfer exception and NIL took effect for 2021-22.
-    const rx = x(2022) - x.step() * x.padding() / 2;
-    f.g.append("line").attr("x1", rx).attr("x2", rx).attr("y1", -14).attr("y2", f.h).attr("stroke", C.muted).attr("stroke-dasharray", "3 3");
-    f.g.append("text").attr("class", "anno").attr("x", rx - 6).attr("y", -6).attr("text-anchor", "end").text(n ? "New rules →" : "One-time transfer rule + NIL →");
+    f.g.append("line").attr("x1", 0).attr("x2", f.w).attr("y1", y(0)).attr("y2", y(0)).attr("stroke", C.ink).attr("stroke-width", 1.5);
     f.g.selectAll("text.v").data(rows).join("text").attr("class", "anno-strong").attr("text-anchor", "middle")
-      .attr("x", d => x(d.season) + x.bandwidth() / 2).attr("y", d => y(d.up) - 6).text(d => d.up);
+      .attr("x", d => x(d.season) + x.bandwidth() / 2).attr("y", d => y(d.up) - 6).style("font-size", n ? "12px" : "14px").text(d => d.up);
     f.g.selectAll("text.d").data(rows.filter(d => d.down > 0)).join("text").attr("class", "anno").attr("text-anchor", "middle")
       .attr("x", d => x(d.season) + x.bandwidth() / 2).attr("y", d => y(-Math.max(d.down, 0)) + 14).text(d => d.down);
     f.g.selectAll("text.s").data(rows).join("text").attr("class", "anno").attr("text-anchor", "middle")
-      .attr("x", d => x(d.season) + x.bandwidth() / 2).attr("y", f.h + 34).text(d => n ? "'" + String(d.season).slice(2) : seasonLabel(d.season));
+      .attr("x", d => x(d.season) + x.bandwidth() / 2).attr("y", f.h + 26).text(d => n ? "'" + String(d.season).slice(2) : seasonLabel(d.season));
     f.g.selectAll("rect.hit").data(rows).join("rect").attr("class", "hit")
       .attr("x", d => x(d.season)).attr("width", x.bandwidth()).attr("y", 0).attr("height", f.h).attr("fill", "transparent")
       .on("mousemove", (e, d) => showTip(e, `<b>${seasonLabel(d.season)}</b><br>Called up: ${d.up} mid-major leading scorers<br>Sent down: ${d.down} power-program leading scorers`))
       .on("mouseleave", hideTip);
   }
 
+  // ---------- Sticky nav: current section and reading progress ----------
+  const navLinks = [...document.querySelectorAll("nav.toc a.s")];
+  const navTargets = navLinks.map(a => document.querySelector(a.getAttribute("href")));
+  let navTick = false;
+  function updateNav() {
+    navTick = false;
+    const y = window.scrollY + 80;
+    let cur = -1;
+    navTargets.forEach((t, i) => { if (t && t.offsetTop <= y) cur = i; });
+    navLinks.forEach((a, i) => { if (i === cur) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    document.querySelector("nav.toc .progress").style.width = (max > 0 ? Math.min(100, window.scrollY / max * 100) : 0) + "%";
+    if (cur >= 0 && navLinks[cur].scrollIntoView && document.querySelector("nav.toc ol").scrollWidth > document.querySelector("nav.toc ol").clientWidth) {
+      const ol = document.querySelector("nav.toc ol"), a = navLinks[cur];
+      ol.scrollLeft = a.offsetLeft - ol.clientWidth / 2 + a.offsetWidth / 2;
+    }
+  }
+  window.addEventListener("scroll", () => { if (!navTick) { navTick = true; requestAnimationFrame(updateNav); } }, { passive: true });
+  updateNav();
+
   function drawAll() {
     d3.select("#waffle").selectAll("svg").remove();
     waffleAnimate = false;
-    drawHero(); drawWaffle(); drawExodusLine(); drawStrip(); drawGapLine(); drawTourney(); drawSlope(); drawWhisker(); drawExchange(); drawPush();
+    drawHero(); drawWaffle(); drawExodusLine(); drawStrip(); drawGapLine(); drawTourney(); drawSlope(); drawWhisker(); drawExchange(); drawPush(); drawWorth();
     drawPurdueTimeline(); drawPurdueImports(); drawPurdueScorecard();
   }
   drawAll();
