@@ -305,22 +305,37 @@ def paradox(con) -> dict:
             left join moves m on m.athlete_id = s.athlete_id and m.season = s.season + 1
             where s.tier = 'mid' and s.scoring_rank = 1 and s.points >= {STAR_MIN_POINTS}
               and s.season between {ERA_START - 1} and (select max(season) - 1 from player_season))
-        select fate, r0.margin as margin_before, r1.margin as margin_after
+        select fate.team_id, fate, r0.margin as margin_before, r1.margin as margin_after
         from fate
         join team_results r0 on r0.team_id = fate.team_id and r0.season = fate.season
         join team_results r1 on r1.team_id = fate.team_id and r1.season = fate.season + 1
     """).df()
 
-    def adjusted(df: pd.DataFrame, group: str) -> list[dict]:
+    def adjusted(df: pd.DataFrame, group: str, n_boot: int = 2000) -> list[dict]:
+        df = df.reset_index(drop=True)
         groups = sorted(df[group].unique())
+
+        def fit(d: pd.DataFrame) -> np.ndarray:
+            D = np.column_stack([(d[group] == g).astype(float) for g in groups])
+            X = np.column_stack([D, d.margin_before - d.margin_before.mean()])
+            return np.linalg.lstsq(X, (d.margin_after - d.margin_before).values, rcond=None)[0][:len(groups)]
+
         D = np.column_stack([(df[group] == g).astype(float) for g in groups])
         X = np.column_stack([D, df.margin_before - df.margin_before.mean()])
         y = (df.margin_after - df.margin_before).values
         coef = np.linalg.lstsq(X, y, rcond=None)[0]
         resid = y - X @ coef
         se = np.sqrt(np.diag(np.linalg.inv(X.T @ X)) * resid.var(ddof=X.shape[1]))
+        # 95% intervals from resampling whole teams (a team appears in several seasons).
+        teams = df.team_id.unique()
+        idx = {t: np.flatnonzero(df.team_id.values == t) for t in teams}
+        rng = np.random.default_rng(2026)
+        boots = np.array([fit(df.iloc[np.concatenate([idx[t] for t in rng.choice(teams, len(teams))])])
+                          for _ in range(n_boot)])
+        lo, hi = np.percentile(boots, [2.5, 97.5], axis=0)
         return [{"group": str(g), "teams": int(D[:, i].sum()), "adjusted_change": round(float(coef[i]), 2),
-                 "se": round(float(se[i]), 2)} for i, g in enumerate(groups)]
+                 "se": round(float(se[i]), 2), "ci95": [round(float(lo[i]), 2), round(float(hi[i]), 2)]}
+                for i, g in enumerate(groups)]
 
     importers = con.execute(f"""
         with imports as (

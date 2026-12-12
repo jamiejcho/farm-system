@@ -61,37 +61,61 @@
       "group": "kept star",
       "teams": 563,
       "adjusted_change": 1.82,
-      "se": 0.26
+      "se": 0.26,
+      "ci95": [
+        1.42,
+        2.24
+      ]
     },
     {
       "group": "lost star to a power team",
       "teams": 132,
       "adjusted_change": -1.89,
-      "se": 0.54
+      "se": 0.54,
+      "ci95": [
+        -2.9,
+        -0.89
+      ]
     },
     {
       "group": "lost star to another mid-major",
       "teams": 142,
       "adjusted_change": -1.9,
-      "se": 0.53
+      "se": 0.53,
+      "ci95": [
+        -2.89,
+        -0.98
+      ]
     },
     {
       "group": "star left D1 (graduated or turned pro)",
       "teams": 453,
       "adjusted_change": -1.76,
-      "se": 0.29
+      "se": 0.29,
+      "ci95": [
+        -2.36,
+        -1.23
+      ]
     },
     {
       "group": "power team did not import a star",
       "teams": 279,
       "adjusted_change": 0.65,
-      "se": 0.39
+      "se": 0.39,
+      "ci95": [
+        0.0,
+        1.25
+      ]
     },
     {
       "group": "power team imported a star",
       "teams": 111,
       "adjusted_change": 1.16,
-      "se": 0.62
+      "se": 0.62,
+      "ci95": [
+        -0.04,
+        2.33
+      ]
     }
   ],
   "robustness": {
