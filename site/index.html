@@ -22,7 +22,7 @@
     --stay: #cdd2d9;
     --down: #9aa5b1;
     /* Purdue band (section 3 only). Data marks on the band use --power, --mid-on-black, --returning-on-black, --new-on-black.
-       --boiler-gold is Purdue's Boilermaker Gold: type and rules only, never a data mark. */
+       --boiler-gold is Purdue's Boilermaker Gold: type only (dateline, section label), never a data mark or chart rule. */
     --black: #101214;
     --panel-dark: #15181b;
     --on-black-muted: #aab3bf;
@@ -87,6 +87,20 @@
   /* Pull-stat band between sections */
   .verdict-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-top: 8px; }
   .verdict-grid p { margin: 0; padding: 14px 16px; background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; font-size: 16px; line-height: 1.5; }
+  /* "What to watch": a full-width ink strip under the five verdict cards. */
+  .verdict-grid p.watch { grid-column: 1 / -1; background: var(--ink); border-color: var(--ink); color: #fff; padding: 14px 20px; }
+  /* Desktop: three cards, then two wider ones, so the row has no empty cell. */
+  @media (min-width: 761px) {
+    .verdict-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .verdict-grid p { grid-column: span 2; }
+    .verdict-grid p:nth-child(4), .verdict-grid p:nth-child(5) { grid-column: span 3; }
+  }
+  /* Phone: the verdict is a compact rule-separated list; the watch strip stays last. */
+  @media (max-width: 640px) {
+    .verdict-grid { gap: 0; }
+    .verdict-grid p { background: none; border: 0; border-top: 1px solid var(--rule); border-radius: 0; padding: 10px 0; font-size: 15.5px; }
+    .verdict-grid p.watch { background: var(--ink); border-radius: 8px; padding: 12px 14px; margin-top: 10px; }
+  }
   p { margin: 0 0 14px; }
   .note { font-size: 14px; color: var(--muted); line-height: 1.5; }
   .figure { background: var(--panel); border: 1px solid var(--rule); border-radius: 12px; padding: 16px 16px 10px; margin: 16px 0 20px; }
@@ -110,11 +124,6 @@
   .legend i.line { border-radius: 2px; height: 4px; vertical-align: 3px; width: 18px; }
   .caption { font-size: 15px; margin: 10px 0 4px; }
   .caption b { font-weight: 700; }
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 18px 0 8px; }
-  .card { border: 1px solid var(--rule); border-radius: 10px; padding: 12px 14px; background: var(--bg); }
-  .card .t { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
-  .card .v { font: 700 24px/1.2 var(--serif); }
-  .card .s { font-size: 13px; color: var(--muted); }
   input[type="search"] { font: 15px var(--sans); padding: 8px 12px; border: 1px solid var(--rule); border-radius: 8px; width: min(320px, 100%); background: var(--bg); }
   .axis text { font: 12px var(--sans); fill: var(--muted); }
   .axis path, .axis line { stroke: #cfcac0; }
@@ -158,7 +167,6 @@
   details.more ul { padding-left: 20px; }
   details.more .method dd { color: var(--muted); }
   details.more .method dt { color: var(--ink); }
-  .figure .cards { margin: 4px 0 8px; }
   /* Details that hold a figure open at full figure width; their text stays at prose width. */
   details.more.wide { max-width: none; border-top: 0; padding-top: 0; }
   details.more.wide > summary { max-width: 680px; border-top: 1px solid var(--rule); padding-top: 12px; }
@@ -171,22 +179,11 @@
   .duo > .figure { margin: 0; }
   .duo > .prose p:last-child, .duo > .callout { margin-bottom: 0; }
   .duo > .callout { max-width: none; margin-top: 0; }
-  @media (min-width: 761px) { .duo .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 760px) { .duo { display: block; margin: 0; } .duo > .figure { margin: 12px 0 16px; } .duo > .callout { margin: 6px 0 20px; } }
   .callout { max-width: 680px; border-left: 4px solid var(--ink); background: var(--panel); border-radius: 0 10px 10px 0; padding: 14px 18px 4px; margin: 6px 0 20px; }
   .callout-title { font: 700 20px/1.3 var(--serif); margin: 0 0 8px; }
   .callout ol { margin: 0 0 12px; padding-left: 22px; }
   .callout li { margin-bottom: 8px; }
-  .card .names { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
-  /* Phone: compact cards. Label and number share the first row; the note runs full width below. */
-  @media (max-width: 640px) {
-    .cards, .figure .cards { grid-template-columns: 1fr; gap: 8px; }
-    .card { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "t v" "s s" "n n"; column-gap: 12px; align-items: center; padding: 9px 12px; }
-    .card .t { grid-area: t; margin: 0; line-height: 1.35; }
-    .card .v { grid-area: v; font-size: 21px; white-space: nowrap; }
-    .card .s { grid-area: s; margin-top: 4px; line-height: 1.4; }
-    .card .names { grid-area: n; margin-top: 3px; }
-  }
   /* Purdue band: section 3 on Purdue black. White figure cards stay white; the timeline figure is dark. */
   section.purdue-band { background: var(--black); color: #fff; padding-top: 0; border-bottom: 0; }
   .purdue-band .dateline { background: #000; padding: 12px 0; margin-bottom: 34px; }
@@ -203,6 +200,7 @@
   .figure.dark .axis text { fill: var(--on-black-muted); }
   .figure.dark .axis path, .figure.dark .axis line { stroke: #3a4048; }
   .anno-d { font: 12px var(--sans); fill: var(--on-black-muted); }
+  @media (min-width: 641px) { .legend.phone-only { display: none; } }
   .anno-ds { font: 600 12.5px var(--sans); fill: #fff; }
   .purdue-band .callout { color: var(--ink); }
   .purdue-band details.more { border-top-color: var(--rule-dark); }
@@ -243,10 +241,6 @@
       <div class="hero-head">
         <div>
           <p class="fig-title">Mid-major stars called up to power programs: 2–3 a year before 2020–21, 33 in 2025–26</p>
-          <div class="legend">
-            <span><i style="background:var(--power)"></i>Called up: mid-major to power program</span>
-            <span><i style="background:var(--mid)"></i>Sent down: power program to mid-major</span>
-          </div>
         </div>
         <div class="hero-callout" aria-hidden="true">
           <div class="up"><b>33</b><span>called up, 2025–26</span></div>
@@ -286,11 +280,6 @@
       </div>
       <div class="figure">
         <p class="fig-title">Mid-major stars changing teams: 1% in 2017–18, 25% in 2025–26 (12% called up)</p>
-        <div class="legend">
-          <span><i class="line" style="background:var(--mid)"></i>Mid-major stars who changed teams</span>
-          <span><i class="line" style="background:var(--power)"></i>…who were called up to a power program</span>
-          <span><i class="line" style="background:var(--down)"></i>Power-conference stars who changed teams</span>
-        </div>
         <div class="chart" id="exodus-line" role="img" aria-label="Line chart: share of the previous season's stars who played for a different D1 team, 2017–18 to 2025–26. Mid-major stars rise from 1% to 25%; those called up to power programs rise from 1% to 12%; power-conference stars rise to about 18%."></div>
         <p class="note">Share of <em>all</em> of the previous season's stars, including those who left D1.</p>
       </div>
@@ -334,7 +323,7 @@
       </div>
       <div class="figure">
         <p class="fig-title">Stayers held their scoring; called-up stars lost about half</p>
-        <div class="cards" id="outcome-cards"></div>
+        <div class="chart" id="outcome-cards" role="img"></div>
         <p class="note">Mid-major stars, 2021–22 to 2025–26, with at least 10 games the next season. Averages, so the called-up group shows 16.0 → 8.9 where the typical (median) player went 15.8 → 8.3.</p>
       </div>
     </div>
@@ -363,7 +352,7 @@
     </div>
     <div class="figure">
       <p class="fig-title">Which transfers paid off, 2021–22 to 2025–26</p>
-      <div class="cards cards-4" id="purdue-scorecard"></div>
+      <div class="chart" id="purdue-scorecard" role="img"></div>
       <p class="note">First season at the new school. 20+ minutes a game is a starter-sized role. Scoring only; rebounding, defense and playmaking aren't measured.</p>
     </div>
     <div class="callout">
@@ -377,7 +366,7 @@
     </div>
     <div class="figure dark">
       <p class="fig-title">Purdue's minutes shifted to the portal: low point in 2024–25, rebound in 2025–26</p>
-      <div class="legend">
+      <div class="legend phone-only">
         <span><i style="background:var(--returning-on-black)"></i>Returning players</span>
         <span><i style="background:var(--new-on-black)"></i>New to D1 (mostly freshmen)</span>
         <span><i style="background:var(--mid-on-black)"></i>Transfers from mid-majors</span>
@@ -432,11 +421,7 @@
     </div>
     <div class="figure">
       <p class="fig-title">Mid-majors now get back 1 point a game for every 2 they send up</p>
-      <div class="legend">
-        <span><i style="background:var(--power)"></i>Sent up: points a game, at their mid-major, of players who then left for power programs</span>
-        <span><i style="background:var(--mid)"></i>Got back: points a game, at their new mid-major, of transfers from power programs</span>
-      </div>
-      <div class="chart" id="exchange" role="img" aria-label="Paired column chart, 2017–18 to 2025–26, of points per game summed over every transferring player. Sent up rises from about 70 to about 1,230; got back rises to about 750 in 2022–23 and then falls to about 590. Mid-majors got back 1.26 points per point sent in 2021–22, 0.98 in 2022–23, 0.68 in 2023–24, 0.70 in 2024–25 and 0.48 in 2025–26."></div>
+      <div class="chart" id="exchange" role="img" aria-label="Line chart, 2017–18 to 2025–26: points a game mid-majors got back from power-program transfers for every point they sent up, against an even trade of 1. Before 2021–22 only a few dozen players crossed each year, so the ratio jumps around. Mid-majors got back 1.26 points per point sent in 2021–22, 0.98 in 2022–23, 0.68 in 2023–24, 0.70 in 2024–25 and 0.48 in 2025–26."></div>
       <p class="note">All D1 transfers between tiers, not only stars; each player's points a game, summed. Players sent up are counted at their old mid-major, before the drop most suffer; players coming back, at their new one: the trade as mid-majors see it. Before 2021–22 only a few dozen crossed each year, so the ratio jumps around.</p>
     </div>
     <details class="more">
@@ -450,12 +435,7 @@
     </div>
     <div class="duo">
       <div class="figure">
-        <p class="fig-title">What 100 transferred points are worth the next season</p>
-        <div class="legend">
-          <span><i style="background:var(--power)"></i>At a power program</span>
-          <span><i style="background:var(--mid)"></i>At a mid-major</span>
-          <span><i class="line" style="background:var(--down)"></i>95% interval</span>
-        </div>
+        <p class="fig-title">Per 100 points called up, the mid-major loses more than the power program gains</p>
         <div class="chart" id="worth" role="img"></div>
       </div>
       <div class="prose">
@@ -476,10 +456,6 @@
     <h2>The gap stepped up in 2022–23; transfers explain little of it</h2>
     <div class="figure">
       <p class="fig-title">With blowouts capped, the step is smaller and has eased since</p>
-      <div class="legend">
-        <span><i class="line" style="background:var(--ink)"></i>Average power team minus average mid-major</span>
-        <span><i class="line" style="background:var(--down)"></i>Same, with margins capped at 25</span>
-      </div>
       <div class="chart" id="gap-line" role="img" aria-label="Line chart: rating gap between power and mid-major teams, 2005–06 to 2025–26. It stays between 18 and 22.5 points for 17 seasons, then rises to about 24 from 2022–23 on. With margins capped at 25, it rises from about 15 to 17.1 in 2022–23, then eases to 15.9 by 2025–26."></div>
       <p class="note">Gap in rating, points per game. Ratings average zero across D1 each season, so only the gap between the tiers is meaningful.</p>
     </div>
@@ -533,11 +509,6 @@
     </div>
     <div class="figure">
       <p class="fig-title">March results match the ratings: 5 wins in 82 games, 2024–2026 tournaments</p>
-      <div class="legend">
-        <span><i style="background:var(--mid)"></i>Mid-majors' win rate against power programs</span>
-        <span><i class="line" style="background:var(--ink)"></i>Win rate expected from regular-season ratings</span>
-        <span><i style="background:var(--ink)"></i>Mid-major teams in the Sweet 16</span>
-      </div>
       <div class="chart" id="tourney" role="img" aria-label="Column chart: mid-majors' win rate against power teams in the NCAA tournament, 2008 to 2026. It averages 15% from 2008 to 2019, then falls to 7% in 2024, 10% in 2025 and 0% (0–25) in 2026. Mid-majors put about 1.6 teams a year into the Sweet 16 from 2008 to 2019 and once in the last four tournaments."></div>
       <p class="note">NCAA tournament games between a mid-major and a power-conference team, excluding the First Four. Tournaments are labelled by year (2026 is the 2025–26 season); those from 2022 on, after the rule changes, are drawn darker. Sweet 16 means at least two wins in the main bracket. No tournament was held in 2020.</p>
     </div>
@@ -559,7 +530,7 @@
       <p><b>The power programs</b> may gain slightly, but the data can't confirm it, and no single program visibly gains from one import.</p>
       <p><b>Purdue</b> got its best portal returns from proven mid-major scorers and power-program transfers, and twice lost its leading scorer to another power program. On 15 players in and 10 out, that's a lead, not proof.</p>
       <p><b>Fans</b> should expect few mid-major Sweet 16 runs while the gap at the top holds.</p>
-      <p><b>What to watch:</b> 2025–26 was the first season schools could pay players directly (revenue sharing under the House v. NCAA settlement), and it brought the most call-ups yet. 2026–27 is the first real test of whether pay speeds them up.</p>
+      <p class="watch"><b>What to watch:</b> 2025–26 was the first season schools could pay players directly (revenue sharing under the House v. NCAA settlement), and it brought the most call-ups yet. 2026–27 is the first real test of whether pay speeds them up.</p>
     </div>
   </div>
 </section>
@@ -738,31 +709,35 @@
 
   // ---------- 1b. Exodus line ----------
   function drawExodusLine() {
-    const f = frame("#exodus-line", 250, { t: 28, r: 14, b: 30, l: 40 });
+    const nl = tight("#exodus-line");
+    const f = frame("#exodus-line", narrow() ? 262 : 250, { t: narrow() ? 40 : 28, r: 104, b: 30, l: 40 });
     const power = D.exodus.filter(d => d.tier === "power");
     const x = d3.scaleLinear().domain([2018, 2026]).range([0, f.w]);
     const y = d3.scaleLinear().domain([0, 30]).range([f.h, 0]);
     f.g.append("g").attr("class", "grid").call(d3.axisLeft(y).ticks(4).tickSize(-f.w).tickFormat(""));
     f.g.append("g").attr("class", "axis").call(d3.axisLeft(y).ticks(4).tickFormat(d => d + "%"));
-    f.g.append("text").attr("class", "anno").attr("x", -36).attr("y", -14).text("Share of stars");
+    f.g.append("text").attr("class", "anno").attr("x", -36).attr("y", narrow() ? -28 : -14).text("Share of stars");
     f.g.append("g").attr("class", "axis").attr("transform", `translate(0,${f.h})`)
-      .call(d3.axisBottom(x).ticks(narrow() ? 4 : 9).tickFormat(d => narrow() ? seasonLabel(d).slice(2) : seasonLabel(d)));
-    const nl = tight("#exodus-line");
+      .call(d3.axisBottom(x).tickValues(nl ? [2018, 2020, 2022, 2024, 2026] : d3.range(2018, 2027)).tickFormat(d => narrow() ? seasonLabel(d).slice(2) : seasonLabel(d)));
     [[2021, nl ? "Waiver" : "Transfer waiver"], [2022, nl ? "Rule + NIL" : "One-time rule + NIL"]].forEach(([s, t]) => {
       f.g.append("line").attr("x1", x(s)).attr("x2", x(s)).attr("y1", -8).attr("y2", f.h).attr("stroke", C.muted).attr("stroke-dasharray", "3 3");
       const left = nl && s === 2021;
       f.g.append("text").attr("class", "anno").attr("x", left ? x(s) - 4 : x(s) + 4).attr("y", -12).attr("text-anchor", left ? "end" : "start").text(t);
     });
+    // Direct labels at each line's right end replace the legend; the power-program line is a thin dashed comparison.
     const series = [
-      { data: midExodus, key: "pct_moved_of_all", color: C.mid, name: "Mid-major stars who changed teams" },
-      { data: midExodus, key: "pct_up_of_all", color: C.power, name: "Mid-major stars called up" },
-      { data: power, key: "pct_moved_of_all", color: C.down, name: "Power stars who changed teams" },
+      { data: power, key: "pct_moved_of_all", color: C.down, name: "Power stars who changed teams", end: ["Power-program", "stars"], text: C.muted, w: 2, dash: "5 4", r: 3 },
+      { data: midExodus, key: "pct_moved_of_all", color: C.mid, name: "Mid-major stars who changed teams", end: ["All mid-major", "stars"], text: C.mid, w: 3, r: 4.5 },
+      { data: midExodus, key: "pct_up_of_all", color: C.power, name: "Mid-major stars called up", end: ["Called up to", "power programs"], text: C["power-ink"], w: 3, r: 4.5 },
     ];
     const line = k => d3.line().x(d => x(d.season)).y(d => y(d[k]));
     series.forEach(s => {
-      f.g.append("path").datum(s.data).attr("fill", "none").attr("stroke", s.color).attr("stroke-width", 3).attr("d", line(s.key));
+      f.g.append("path").datum(s.data).attr("fill", "none").attr("stroke", s.color).attr("stroke-width", s.w).attr("stroke-dasharray", s.dash || null).attr("d", line(s.key));
+      const lastPt = s.data[s.data.length - 1];
+      f.g.append("text").attr("class", "anno-strong").style("fill", s.text).attr("x", x(lastPt.season) + 9).attr("y", y(lastPt[s.key]) - 3)
+        .selectAll("tspan").data(s.end).join("tspan").attr("x", x(lastPt.season) + 9).attr("dy", (t, i) => i ? 14 : 0).text(t => t);
       f.g.selectAll(null).data(s.data).join("circle").attr("cx", d => x(d.season)).attr("cy", d => y(d[s.key]))
-        .attr("r", 4.5).attr("fill", s.color).attr("stroke", "#fff").attr("stroke-width", 1.5)
+        .attr("r", s.r).attr("fill", s.color).attr("stroke", "#fff").attr("stroke-width", 1.5)
         .on("mousemove", (e, d) => showTip(e, `<b>${s.name}</b><br>${seasonLabel(d.season)}: ${d[s.key]}% (${s.key === "pct_up_of_all" ? d.moved_up : d.moved} of ${d.stars} stars)`))
         .on("mouseleave", hideTip);
     });
@@ -811,12 +786,12 @@
 
   // ---------- 2b. Gap line ----------
   function drawGapLine() {
-    const f = frame("#gap-line", 240, { t: 16, r: 14, b: 30, l: 40 });
+    const f = frame("#gap-line", 240, { t: 16, r: 86, b: 30, l: 40 });
     const rows = D.gap;
     const x = d3.scaleLinear().domain(d3.extent(rows, d => d.season)).range([0, f.w]);
     const y = d3.scaleLinear().domain([0, 28]).range([f.h, 0]);
     f.g.append("rect").attr("x", x(2022.5)).attr("width", x(2026) - x(2022.5)).attr("y", 0).attr("height", f.h).attr("fill", C.down).attr("opacity", 0.14);
-    f.g.append("text").attr("class", "anno").attr("x", narrow() ? x(2026) - 4 : x(2022.5) + 6).attr("y", 12).attr("text-anchor", narrow() ? "end" : "start").text("2022–23 on");
+    f.g.append("text").attr("class", "anno").attr("x", narrow() ? x(2026) - 3 : x(2022.5) + 6).attr("y", narrow() ? f.h - 6 : 12).attr("text-anchor", narrow() ? "end" : "start").text("2022–23 on");
     const base = rows.filter(d => d.season <= 2022);
     [["gap", d3.min(base, d => d.gap), d3.max(base, d => d.gap)]].forEach(([k, lo, hi]) => {
       f.g.append("rect").attr("x", 0).attr("width", x(2022)).attr("y", y(hi)).attr("height", y(lo) - y(hi)).attr("fill", C.ink).attr("opacity", 0.05);
@@ -826,9 +801,20 @@
     f.g.append("g").attr("class", "axis").call(d3.axisLeft(y).ticks(4));
     f.g.append("g").attr("class", "axis").attr("transform", `translate(0,${f.h})`)
       .call(d3.axisBottom(x).tickValues(narrow() ? [2006, 2016, 2026] : [2006, 2010, 2014, 2018, 2022, 2026]).tickFormat(seasonLabel));
-    [["gap", C.ink, "Gap"], ["gap_capped", C.down, "Gap, margins capped at 25"]].forEach(([k, c, n]) => {
+    // The 2022–23 step, uncapped and capped.
+    const s22 = rows.find(d => d.season === 2022), s23 = rows.find(d => d.season === 2023);
+    const bx = x(2023) + 9;
+    f.g.append("line").attr("x1", x(2022)).attr("x2", bx).attr("y1", y(s22.gap)).attr("y2", y(s22.gap)).attr("stroke", C.muted).attr("stroke-dasharray", "2 3");
+    f.g.append("path").attr("fill", "none").attr("stroke", C.ink).attr("stroke-width", 1.5).attr("d", `M${bx - 4},${y(s22.gap)}H${bx}V${y(s23.gap)}H${bx - 4}`);
+    const stepT = [signed(s23.gap - s22.gap), `(capped ${signed(s23.gap_capped - s22.gap_capped)})`];
+    const sy = y((s22.gap + s23.gap) / 2);
+    if (narrow()) stepT.forEach((t, i) => f.g.append("text").attr("class", "anno-strong halo").attr("x", bx + 5).attr("y", sy - 2 + i * 14).text(t));
+    else f.g.append("text").attr("class", "anno-strong halo").attr("x", bx + 6).attr("y", sy + 4).text(stepT.join(" "));
+    [["gap", C.ink, "Gap", "All margins", C.ink], ["gap_capped", C.down, "Gap, margins capped at 25", "Capped at 25", C.muted]].forEach(([k, c, n, end, tc]) => {
       f.g.append("path").datum(rows).attr("fill", "none").attr("stroke", c).attr("stroke-width", 3)
         .attr("d", d3.line().x(d => x(d.season)).y(d => y(d[k])));
+      const lastR = rows[rows.length - 1];
+      f.g.append("text").attr("class", "anno-strong").style("fill", tc).attr("x", x(lastR.season) + 9).attr("y", y(lastR[k]) + 4).text(end);
       f.g.selectAll(null).data(rows).join("circle").attr("cx", d => x(d.season)).attr("cy", d => y(d[k])).attr("r", narrow() ? 2.5 : 3.5)
         .attr("fill", c).attr("stroke", "#fff").attr("stroke-width", 1.5)
         .on("mousemove", (e, d) => showTip(e, `<b>${n}</b><br>${seasonLabel(d.season)}: ${d[k].toFixed(1)} points`))
@@ -839,7 +825,7 @@
   // ---------- 2c. NCAA tournament ----------
   function drawTourney() {
     const n = narrow();
-    const f = frame("#tourney", 250, { t: 30, r: 10, b: 30, l: 40 });
+    const f = frame("#tourney", n ? 300 : 282, { t: n ? 46 : 30, r: 10, b: n ? 66 : 62, l: 40 });
     const ex = new Map(D.tourney_expected.map(d => [d.season, d]));
     const rows = D.tournament.map(d => ({ ...d, pct: d.mid_wins_vs_power / d.mid_games_vs_power, ex: ex.get(d.season) }));
     const seasons = d3.range(d3.min(rows, d => d.season), 2027);
@@ -852,7 +838,8 @@
     const early = rows.filter(d => d.season <= 2019);
     const avg = d3.sum(early, d => d.mid_wins_vs_power) / d3.sum(early, d => d.mid_games_vs_power);
     f.g.append("line").attr("x1", x(2008)).attr("x2", x(2019) + x.bandwidth()).attr("y1", y(avg)).attr("y2", y(avg)).attr("stroke", C.ink).attr("stroke-dasharray", "4 3");
-    f.g.append("text").attr("class", "anno-strong").attr("x", 0).attr("y", -14).text(`Dashed line: 2008–2019 average, ${Math.round(avg * 100)}%`);
+    f.g.append("text").attr("class", "anno-strong").attr("x", -36).attr("y", n ? -30 : -14).text("Mid-majors' win rate against power programs");
+    f.g.append("text").attr("class", "anno").attr("x", n ? -36 : f.w).attr("y", -14).attr("text-anchor", n ? "start" : "end").text(`Dashed line: 2008–2019 average, ${Math.round(avg * 100)}%`);
     f.g.append("text").attr("class", "anno").attr("x", x(2020) + x.bandwidth() / 2).attr("y", f.h - 6).attr("text-anchor", "middle").text(n ? "" : "none");
     f.g.selectAll("rect").data(rows).join("rect")
       .attr("x", d => x(d.season)).attr("width", x.bandwidth())
@@ -864,9 +851,21 @@
       .attr("x1", d => x(d.season) - 2).attr("x2", d => x(d.season) + x.bandwidth() + 2)
       .attr("y1", d => y(d.ex.expected_wins / d.ex.games)).attr("y2", d => y(d.ex.expected_wins / d.ex.games))
       .attr("stroke", C.ink).attr("stroke-width", 2.5);
-    // Sweet 16 mid-majors as gold dots above each column.
+    // Label the expected tick once, on a season where it sits clear above its column.
+    const lab = rows.find(d => d.season === 2013);
+    if (lab) {
+      const ly = y(lab.ex.expected_wins / lab.ex.games), lx = x(2013) + x.bandwidth() / 2;
+      if (n) f.g.append("line").attr("x1", lx).attr("x2", lx).attr("y1", ly - 3).attr("y2", ly - 12).attr("stroke", C.muted);
+      f.g.append("text").attr("class", "anno halo").attr("text-anchor", "middle").attr("x", lx).attr("y", ly - (n ? 16 : 7)).text("expected");
+    }
+    // Sweet 16: a thin row of marks under the axis, one dot per mid-major team.
+    const sy = f.h + 46;
+    f.g.append("text").attr("class", "anno").attr("x", -36).attr("y", sy - 12).text("Mid-major teams in the Sweet 16");
+    f.g.append("line").attr("x1", 0).attr("x2", f.w).attr("y1", sy + (n ? 12 : 7)).attr("y2", sy + (n ? 12 : 7)).attr("stroke", C.rule);
+    // Side by side on desktop; stacked on phones, where the columns are too narrow for three dots.
+    const sr = n ? 2.3 : 3.5, sgap = n ? 5.5 : 9;
     rows.forEach(d => d3.range(d.mid_sweet16).forEach(i => f.g.append("circle")
-      .attr("cx", x(d.season) + x.bandwidth() / 2).attr("cy", y(d.pct) - 7 - i * 10).attr("r", n ? 3 : 4).attr("fill", C.ink).attr("pointer-events", "none")));
+      .attr("cx", x(d.season) + x.bandwidth() / 2 + (n ? 0 : (i - (d.mid_sweet16 - 1) / 2) * sgap)).attr("cy", n ? sy - 3 + i * sgap : sy).attr("r", sr).attr("fill", C.ink).attr("pointer-events", "none")));
     const last = rows.find(d => d.season === 2026);
     if (last && !n) f.g.append("text").attr("class", "anno-strong").attr("x", x(2026) + x.bandwidth() / 2).attr("y", y(last.ex.expected_wins / last.ex.games) - 8).attr("text-anchor", "middle").text(`${last.mid_wins_vs_power}–${last.mid_games_vs_power}`);
     if (last && n) {
@@ -880,24 +879,30 @@
   function drawExchange() {
     const n = narrow();
     const rows = D.exchange;
-    const f = frame("#exchange", 250, { t: 34, r: 10, b: 30, l: 50 });
-    const x = d3.scaleBand().domain(rows.map(d => d.season)).range([0, f.w]).padding(0.2);
-    const xi = d3.scaleBand().domain(["up", "back"]).range([0, x.bandwidth()]).padding(0.08);
-    const y = d3.scaleLinear().domain([0, d3.max(rows, d => d.ppg_sent_up) * 1.05]).nice().range([f.h, 0]);
-    f.g.append("g").attr("class", "grid").call(d3.axisLeft(y).ticks(4).tickSize(-f.w).tickFormat(""));
-    f.g.append("g").attr("class", "axis").call(d3.axisLeft(y).ticks(4).tickFormat(d3.format(",")));
+    const f = frame("#exchange", 250, { t: 34, r: n ? 14 : 24, b: 30, l: 40 });
+    const x = d3.scalePoint().domain(rows.map(d => d.season)).range([0, f.w]).padding(0.3);
+    const y = d3.scaleLinear().domain([0, 1.75]).range([f.h, 0]);
+    f.g.append("g").attr("class", "grid").call(d3.axisLeft(y).tickValues([0, 0.5, 1, 1.5]).tickSize(-f.w).tickFormat(""));
+    f.g.append("g").attr("class", "axis").call(d3.axisLeft(y).tickValues([0, 0.5, 1, 1.5]).tickFormat(d3.format(".1f")));
     f.g.append("g").attr("class", "axis").attr("transform", `translate(0,${f.h})`)
       .call(d3.axisBottom(x).tickFormat(d => n ? "'" + String(d).slice(2) : seasonLabel(d)));
-    if (!n) f.g.append("text").attr("class", "anno").attr("x", -46).attr("y", -20).text("Combined points a game (sum over players)");
-    const g = f.g.selectAll("g.s").data(rows).join("g").attr("class", "s").attr("transform", d => `translate(${x(d.season)},0)`);
-    [["up", "ppg_sent_up", C.power], ["back", "ppg_got_back", C.mid]].forEach(([k, key, c]) =>
-      g.append("rect").attr("x", xi(k)).attr("width", xi.bandwidth()).attr("y", d => y(d[key])).attr("height", d => f.h - y(d[key])).attr("fill", c));
-    g.append("rect").attr("width", x.bandwidth()).attr("y", 0).attr("height", f.h).attr("fill", "transparent")
+    f.g.append("text").attr("class", "anno").attr("x", -36).attr("y", -20).text("Points got back per point sent up");
+    // Even trade: as many points come back as go up.
+    f.g.append("line").attr("x1", 0).attr("x2", f.w).attr("y1", y(1)).attr("y2", y(1)).attr("stroke", C.ink).attr("stroke-dasharray", "5 4");
+    f.g.append("text").attr("class", "anno-strong halo").attr("x", f.w).attr("y", y(1) - 6).attr("text-anchor", "end").text("Even trade");
+    // Before 2021–22 only a few dozen players crossed each year, so those points are muted.
+    const early = rows.filter(d => d.season <= 2022), late = rows.filter(d => d.season >= 2022);
+    const line = d3.line().x(d => x(d.season)).y(d => y(d.got_back_per_ppg_sent));
+    f.g.append("path").datum(early).attr("fill", "none").attr("stroke", C.down).attr("stroke-width", 2).attr("d", line);
+    f.g.append("path").datum(late).attr("fill", "none").attr("stroke", C.mid).attr("stroke-width", 3).attr("d", line);
+    f.g.selectAll("circle.r").data(rows).join("circle").attr("class", "r").attr("cx", d => x(d.season)).attr("cy", d => y(d.got_back_per_ppg_sent))
+      .attr("r", d => d.season >= 2022 ? 5 : 3.5).attr("fill", d => d.season >= 2022 ? C.mid : "#fff").attr("stroke", d => d.season >= 2022 ? "#fff" : C.down).attr("stroke-width", 2);
+    f.g.selectAll("text.v").data(late).join("text").attr("class", "anno-strong halo").attr("text-anchor", "middle")
+      .attr("x", d => x(d.season)).attr("y", d => y(d.got_back_per_ppg_sent) + (d.season === 2022 ? -12 : 20)).text(d => d.got_back_per_ppg_sent.toFixed(2));
+    f.g.selectAll("rect.hit").data(rows).join("rect").attr("class", "hit").attr("x", d => x(d.season) - x.step() / 2).attr("width", x.step())
+      .attr("y", 0).attr("height", f.h).attr("fill", "transparent")
       .on("mousemove", (e, d) => showTip(e, `<b>${seasonLabel(d.season)}</b><br>Sent up: ${d3.format(",.0f")(d.ppg_sent_up)} points a game (${d.players_up} players)<br>Got back: ${d3.format(",.0f")(d.ppg_got_back)} points a game (${d.players_down} players)<br>${d.got_back_per_ppg_sent.toFixed(2)} points back per point sent<br>Season totals: ${d3.format(",")(d.points_sent_up)} sent, ${d3.format(",")(d.points_got_back)} back`))
       .on("mouseleave", hideTip);
-    g.filter(d => d.season >= 2022).append("text").attr("class", "anno-strong").attr("x", x.bandwidth() / 2).attr("text-anchor", "middle")
-      .attr("y", d => y(Math.max(d.ppg_sent_up, d.ppg_got_back)) - 8).style("font-size", n ? "10.5px" : null).text(d => n ? d.got_back_per_ppg_sent.toFixed(2) : `${d.got_back_per_ppg_sent.toFixed(2)}×`);
-    f.g.append("text").attr("class", "anno").attr("x", f.w).attr("y", -20).attr("text-anchor", "end").text("Labels: points got back per point sent up");
   }
 
   // ---------- 3. Slope chart ----------
@@ -907,19 +912,25 @@
   function drawSlope() {
     const n = narrow();
     const m = { t: 40, r: n ? 62 : 120, b: 16, l: n ? 62 : 120 };
-    const f = frame("#slope", n ? 380 : 400, m);
+    const f = frame("#slope", 320, m);
     const y = d3.scaleLinear().domain([0, Math.ceil(d3.max(movers, d => Math.max(d.ppg_before, d.ppg_after)) / 5) * 5]).range([f.h, 0]);
     const xL = 0, xR = f.w;
     f.g.append("g").attr("class", "axis").call(d3.axisLeft(y).ticks(6));
     f.g.append("g").attr("class", "axis").attr("transform", `translate(${f.w},0)`).call(d3.axisRight(y).ticks(6));
-    f.g.append("text").attr("class", "anno-strong").attr("x", xL).attr("y", -22).text(n ? "Before" : "Last season at mid-major");
-    f.g.append("text").attr("class", "anno-strong").attr("x", xR).attr("y", -22).attr("text-anchor", "end").text(n ? "After" : "First season at power program");
+    const sh = n || f.w < 560; // short column heads when the plot is narrow (phones, tablets)
+    f.g.append("text").attr("class", "anno-strong").attr("x", xL).attr("y", -22).text(sh ? "Before" : "Last season at mid-major");
+    f.g.append("text").attr("class", "anno-strong").attr("x", xR).attr("y", -22).attr("text-anchor", "end").text(sh ? "After" : "First season at power program");
     f.g.append("text").attr("class", "anno").attr("x", f.w / 2).attr("y", -22).attr("text-anchor", "middle").text("points per game");
-    const color = d => d.ppg_after >= d.ppg_before ? C.ink : C.down;
-    f.g.append("g").selectAll("line").data(movers).join("line")
+    const rose = d => d.ppg_after >= d.ppg_before;
+    const color = d => rose(d) ? C.ink : C.down;
+    const sw = d => rose(d) ? 1.5 : 1.2, so = d => rose(d) ? 1 : 0.5;
+    // Falling lines first, so the few rising (ink) lines sit on top.
+    f.g.append("g").selectAll("line").data([...movers].sort((a, b) => rose(a) - rose(b))).join("line")
       .attr("class", "mover")
       .attr("x1", xL).attr("x2", xR).attr("y1", d => y(d.ppg_before)).attr("y2", d => y(d.ppg_after))
-      .attr("stroke", color).attr("stroke-width", 1.4).attr("stroke-opacity", 0.55);
+      .attr("stroke", color).attr("stroke-width", sw).attr("stroke-opacity", so);
+    f.g.append("text").attr("class", "anno-strong halo").attr("x", xR - 8).attr("y", y(26)).attr("text-anchor", "end").text(`${up} scored more`);
+    f.g.append("text").attr("class", "anno halo").attr("x", f.w / 2).attr("y", y(0) - 6).attr("text-anchor", "middle").style("font-weight", 600).text(`${movers.length - up} scored less`);
     const medB = d3.median(movers, d => d.ppg_before), medA = d3.median(movers, d => d.ppg_after);
     f.g.append("line").attr("x1", xL).attr("x2", xR).attr("y1", y(medB)).attr("y2", y(medA)).attr("stroke", C.ink).attr("stroke-width", 4);
     f.g.append("text").attr("class", "anno-strong").attr("x", xL - 30).attr("y", y(medB) + 4).attr("text-anchor", "end").text(n ? medB.toFixed(1) : `Median ${medB.toFixed(1)}`);
@@ -935,7 +946,7 @@
 
     function highlight(name) {
       f.g.selectAll("line.mover").attr("stroke", d => d.name === name ? C.ink : color(d))
-        .attr("stroke-width", d => d.name === name ? 3 : 1.4).attr("stroke-opacity", d => !name || d.name === name ? 0.55 : 0.25);
+        .attr("stroke-width", d => d.name === name ? 3 : sw(d)).attr("stroke-opacity", d => !name || d.name === name ? so(d) : 0.25);
       const hl = f.g.select("g.hl"); hl.selectAll("*").remove();
       const d = movers.find(p => p.name === name);
       if (!d) return;
@@ -958,56 +969,144 @@
 
   const order = ["stayed", "moved to another mid-major", "moved up to power"];
   const names = { "stayed": "Stayed", "moved to another mid-major": "Moved to another mid-major", "moved up to power": "Called up to a power program" };
-  d3.select("#outcome-cards").selectAll("div").data(order.map(k => D.outcomes.find(o => o.path === k))).join("div").attr("class", "card")
-    .html(d => `<div class="t">${names[d.path]} (${d.players} players)</div><div class="v">${d.ppg_before.toFixed(1)} → ${d.ppg_after.toFixed(1)}</div><div class="s">average points a game · ${signed(d.change_pts_per_40)} points per 40 minutes · ${d.pct_kept_80pct_scoring}% kept at least 80% of their scoring</div>`);
+  // Wrap an SVG text element into tspans no wider than w (measured), returns the number of lines.
+  function wrapText(t, w, lh = 15) {
+    const words = t.text().split(" "); t.text(null);
+    const x = t.attr("x") || 0;
+    let tspan = t.append("tspan").attr("x", x), line = [], lines = 1;
+    words.forEach(word => {
+      line.push(word); tspan.text(line.join(" "));
+      if (tspan.node().getComputedTextLength() > w && line.length > 1) {
+        line.pop(); tspan.text(line.join(" ")); line = [word];
+        tspan = t.append("tspan").attr("x", x).attr("dy", lh).text(word); lines++;
+      }
+    });
+    return lines;
+  }
+  // Before -> after dumbbells on a shared points axis. rows: {label, before, after, color, edge, lines[], side[]}.
+  function drawDumbbells(id, rows, opts) {
+    const n = tight(id);
+    const sideW = !n && opts.side ? 196 : 0;
+    const el = d3.select(id); el.selectAll("svg").remove();
+    const W = el.node().clientWidth;
+    const svg = el.append("svg").attr("width", W);
+    const m = { t: 26, r: 14 + sideW, l: 10 };
+    const w = W - m.l - m.r;
+    const g = svg.append("g").attr("transform", `translate(${m.l},${m.t})`);
+    const x = d3.scaleLinear().domain(opts.domain).range([0, w]);
+    // Key: hollow = season before, filled = the season after.
+    const key = g.append("g").attr("transform", "translate(0,-14)");
+    key.append("circle").attr("cx", 5).attr("r", 5).attr("fill", "#fff").attr("stroke", C.muted).attr("stroke-width", 2);
+    const k1 = key.append("text").attr("class", "anno").attr("x", 15).attr("y", 4).text(opts.keyBefore);
+    const kx = 15 + k1.node().getComputedTextLength() + 18;
+    key.append("circle").attr("cx", kx + 5).attr("r", 5).attr("fill", C.ink);
+    key.append("text").attr("class", "anno").attr("x", kx + 15).attr("y", 4).text(opts.keyAfter);
+    let yy = 14;
+    const rg = g.append("g");
+    rows.forEach(d => {
+      const r = rg.append("g");
+      const lab = r.append("text").attr("x", 0).attr("y", 0).style("font", "600 13.5px var(--sans)").style("fill", C.ink).text(d.label);
+      const cy = 22 + (wrapText(lab, W - m.l - 8, 17) - 1) * 17;
+      r.selectAll("line.gt").data(x.ticks(4)).join("line").attr("x1", t => x(t)).attr("x2", t => x(t)).attr("y1", cy - 9).attr("y2", cy + 9).attr("stroke", C.rule);
+      const lo = Math.min(d.before, d.after), hi = Math.max(d.before, d.after);
+      r.append("line").attr("x1", x(d.before)).attr("x2", x(d.after)).attr("y1", cy).attr("y2", cy).attr("stroke", d.color).attr("stroke-width", 4).attr("opacity", d.lineOpacity || 0.6);
+      r.append("circle").attr("cx", x(d.before)).attr("cy", cy).attr("r", 6).attr("fill", "#fff").attr("stroke", d.edge || d.color).attr("stroke-width", 2);
+      r.append("circle").attr("cx", x(d.after)).attr("cy", cy).attr("r", 6.5).attr("fill", d.color).attr("stroke", d.edge && d.edge !== d.color ? d.edge : "#fff").attr("stroke-width", 1.5);
+      [[lo, "end", -10], [hi, "start", 10]].forEach(([v, anchor, dx]) => r.append("text").attr("class", "anno-strong").attr("x", x(v) + dx).attr("y", cy + 4.5)
+        .attr("text-anchor", anchor).style("font-size", "13px").text(v.toFixed(1)));
+      let ly = cy + 26;
+      const extra = n && opts.side ? [d.side.join(" · "), ...d.lines] : d.lines;
+      extra.forEach((t, i) => {
+        const tx = r.append("text").attr("class", "anno").attr("x", 0).attr("y", ly).style("fill", i === 0 && n && opts.side ? C.ink : null).text(t);
+        ly += wrapText(tx, w + sideW) * 15;
+      });
+      if (!n && opts.side) d.side.forEach((t, i) => r.append("text").attr("class", i ? "anno" : "anno-strong").attr("x", w + 22).attr("y", cy - 2 + i * 16).text(t));
+      r.attr("transform", `translate(0,${yy})`);
+      // Hit target over the whole row, on top, so touch taps reach it too.
+      r.append("rect").attr("x", -m.l).attr("y", -14).attr("width", W).attr("height", ly - 2).attr("fill", "transparent")
+        .on("mousemove", e => showTip(e, d.tip)).on("mouseleave", hideTip);
+      yy += ly + 8;
+    });
+    const axY = yy - 4;
+    g.append("g").attr("class", "axis").attr("transform", `translate(0,${axY})`).call(d3.axisBottom(x).ticks(4));
+    g.append("text").attr("class", "anno").attr("x", w).attr("y", axY + 32).attr("text-anchor", "end").text(opts.axis);
+    svg.attr("height", m.t + axY + 40);
+  }
+  function drawOutcomes() {
+    const rows = order.map(k => D.outcomes.find(o => o.path === k)).map(d => ({
+      label: `${names[d.path]} (${d.players} players)`, before: d.ppg_before, after: d.ppg_after,
+      color: C.ink, edge: C.muted, lineOpacity: 0.35,
+      lines: [`${signed(d.change_pts_per_40)} points per 40 minutes · ${d.pct_kept_80pct_scoring}% kept at least 80% of their scoring`],
+      tip: `<b>${names[d.path]}</b><br>${d.players} players<br>${d.ppg_before.toFixed(1)} → ${d.ppg_after.toFixed(1)} average points a game<br>${signed(d.change_pts_per_40)} points per 40 minutes`,
+    }));
+    drawDumbbells("#outcome-cards", rows, { domain: [0, 20], keyBefore: "Season before", keyAfter: "Next season", axis: "Average points a game" });
+    d3.select("#outcome-cards").attr("aria-label", "Dumbbell chart of average points a game, the season before and the next season: " +
+      rows.map(r => `${r.label}, ${r.before.toFixed(1)} to ${r.after.toFixed(1)}`).join("; ") + ".");
+  }
 
   // ---------- 4. Dot and whisker ----------
   function drawWhisker() {
     const adj = k => { const d = D.adjusted.find(a => a.group === k); return { v: d.adjusted_change, se: d.se, n: d.teams }; };
     const rows = [
-      { label: "Mid-major kept its star", ...adj("kept star"), color: C.mid },
-      { label: "Star left D1 (graduated or other)", ...adj("star left D1 (graduated or turned pro)"), color: C.mid },
-      { label: "Star moved to another mid-major", ...adj("lost star to another mid-major"), color: C.mid },
-      { label: "Star called up to a power program", ...adj("lost star to a power team"), color: C.mid },
-      { label: "Power program didn't import a star", ...adj("power team did not import a star"), color: C.power },
-      { label: "Power program imported a star", ...adj("power team imported a star"), color: C.power },
+      { grp: "Mid-majors", label: "Mid-major kept its star", ...adj("kept star"), color: C.mid },
+      { grp: "Mid-majors", label: "Star left D1 (graduated or other)", ...adj("star left D1 (graduated or turned pro)"), color: C.mid, lost: true },
+      { grp: "Mid-majors", label: "Star moved to another mid-major", ...adj("lost star to another mid-major"), color: C.mid, lost: true },
+      { grp: "Mid-majors", label: "Star called up to a power program", ...adj("lost star to a power team"), color: C.mid, lost: true },
+      { grp: "Power programs", label: "Power program didn't import a star", ...adj("power team did not import a star"), color: C.power, stroke: C["power-ink"] },
+      { grp: "Power programs", label: "Power program imported a star", ...adj("power team imported a star"), color: C.power, stroke: C["power-ink"] },
     ];
     const n = narrow();
-    const m = { t: 30, r: 16, b: 40, l: n ? 8 : 260 };
-    const f = frame("#whisker", n ? 420 : 300, m);
+    const rowH = n ? 50 : 30, grpH = n ? 26 : 26;
+    let yy = 0, lastG = null; const heads = [];
+    rows.forEach(d => { if (d.grp !== lastG) { heads.push({ text: d.grp, y: yy + 16 }); yy += grpH; lastG = d.grp; } d.y = yy + rowH / 2 + (n ? 8 : 0); yy += rowH; });
+    const plotH = yy + 4;
+    const m = { t: 22, r: 16, b: 40, l: n ? 8 : 250 };
+    const f = frame("#whisker", plotH + m.t + m.b, m);
     const x = d3.scaleLinear().domain([-4.5, 4.5]).range([0, f.w]);
-    const y = d3.scaleBand().domain(rows.map(d => d.label)).range([0, f.h]).padding(0.4);
-    if (!n) f.g.append("g").attr("class", "grid").attr("transform", `translate(0,${f.h})`).call(d3.axisBottom(x).ticks(9).tickSize(-f.h).tickFormat(""));
-    f.g.append("g").attr("class", "axis").attr("transform", `translate(0,${f.h})`).call(d3.axisBottom(x).ticks(n ? 5 : 9).tickFormat(tickSigned));
-    f.g.append("text").attr("class", "anno").attr("x", f.w).attr("y", f.h + 34).attr("text-anchor", "end").text("Change in margin (points per game)");
-    if (!n) f.g.append("line").attr("x1", x(0)).attr("x2", x(0)).attr("y1", -6).attr("y2", f.h).attr("stroke", C.ink);
-    f.g.append("text").attr("class", "anno").attr("x", x(0)).attr("y", -12).attr("text-anchor", "middle").text("No change");
-    const sep = (y(rows[3].label) + y.bandwidth() + y(rows[4].label)) / 2;
-    f.g.append("line").attr("x1", -m.l + 4).attr("x2", f.w).attr("y1", sep).attr("y2", sep).attr("stroke", C.rule);
-    const row = f.g.selectAll("g.row").data(rows).join("g").attr("class", "row").attr("transform", d => `translate(0,${y(d.label) + y.bandwidth() / 2})`);
+    if (!n) f.g.append("g").attr("class", "grid").attr("transform", `translate(0,${plotH})`).call(d3.axisBottom(x).ticks(9).tickSize(-plotH).tickFormat(""));
+    f.g.append("g").attr("class", "axis").attr("transform", `translate(0,${plotH})`).call(d3.axisBottom(x).ticks(n ? 5 : 9).tickFormat(tickSigned));
+    f.g.append("text").attr("class", "anno").attr("x", f.w).attr("y", plotH + 34).attr("text-anchor", "end").text("Change in margin (points per game)");
+    if (!n) f.g.append("line").attr("x1", x(0)).attr("x2", x(0)).attr("y1", -6).attr("y2", plotH).attr("stroke", C.ink);
+    f.g.append("text").attr("class", "anno").attr("x", x(0)).attr("y", -10).attr("text-anchor", "middle").text("No change");
+    heads.forEach((h, i) => {
+      if (i) f.g.append("line").attr("x1", -m.l + 4).attr("x2", f.w).attr("y1", h.y - 16).attr("y2", h.y - 16).attr("stroke", C.rule);
+      f.g.append("text").attr("class", "halo").attr("x", n ? 0 : -m.l + 4).attr("y", h.y).style("font", "700 12px var(--sans)").style("letter-spacing", ".08em").style("fill", C.ink).text(h.text.toUpperCase());
+    });
+    const row = f.g.selectAll("g.row").data(rows).join("g").attr("class", "row").attr("transform", d => `translate(0,${d.y})`);
     if (n) row.selectAll("line.gt").data(x.ticks(9)).join("line").attr("x1", t => x(t)).attr("x2", t => x(t)).attr("y1", -9).attr("y2", 9).attr("stroke", t => t === 0 ? C.ink : C.rule);
     row.append("text").attr("x", n ? 0 : -12).attr("y", n ? -15 : 4).attr("text-anchor", n ? "start" : "end").style("font", `${n ? 13 : 14}px var(--sans)`).style("fill", C.ink).text(d => d.label);
-    row.append("line").attr("x1", d => x(d.v - 1.96 * d.se)).attr("x2", d => x(d.v + 1.96 * d.se)).attr("stroke", d => d.color).attr("stroke-width", 4).attr("stroke-linecap", "round").attr("opacity", 0.45);
+    // 95% intervals: full-strength strokes with end caps (non-text contrast of at least 3:1).
+    row.append("line").attr("x1", d => x(d.v - 1.96 * d.se)).attr("x2", d => x(d.v + 1.96 * d.se)).attr("stroke", d => d.stroke || d.color).attr("stroke-width", 2.5);
+    [-1, 1].forEach(sg => row.append("line").attr("x1", d => x(d.v + sg * 1.96 * d.se)).attr("x2", d => x(d.v + sg * 1.96 * d.se)).attr("y1", -6).attr("y2", 6).attr("stroke", d => d.stroke || d.color).attr("stroke-width", 2));
     row.append("circle").attr("cx", d => x(d.v)).attr("r", 7).attr("fill", d => d.color).attr("stroke", "#fff").attr("stroke-width", 2)
       .on("mousemove", (e, d) => showTip(e, `<b>${d.label}</b><br>${signed(d.v)} points (95% interval ${signed(d.v - 1.96 * d.se)} to ${signed(d.v + 1.96 * d.se)})<br>${d.n} team-seasons`))
       .on("mouseleave", hideTip);
     row.append("text").attr("class", "anno-strong halo").attr("x", d => n ? x(d.v + 1.96 * d.se) + 8 : x(d.v)).attr("y", n ? 4 : -11).attr("text-anchor", n ? "start" : "middle").text(d => signed(d.v));
+    // Bracket over the three "lost her" rows.
+    const lost = rows.filter(d => d.lost);
+    const vals = lost.map(d => d.v);
+    const bx = n ? x(0.9) : x(0.5), y0 = lost[0].y - 8, y1b = lost[lost.length - 1].y + 8;
+    f.g.append("path").attr("fill", "none").attr("stroke", C.ink).attr("stroke-width", 1.5)
+      .attr("d", `M${bx - 6},${y0}H${bx}V${y1b}H${bx - 6}`);
+    const bl = [`${signed(d3.max(vals))} to ${signed(d3.min(vals))},`, "however she left"];
+    bl.forEach((t, i) => f.g.append("text").attr("class", "anno-strong halo").attr("x", bx + 8).attr("y", n ? lost[i].y + 4 : lost[1].y - 3 + i * 15).text(t));
   }
 
   // ---------- 4c. What a transferred point is worth; push on the gap ----------
   const co = D.push.coefficients_per_100_points.uncapped;
   // What 100 transferred points are worth: dot = estimate, bar = 95% interval, colour = the tier of the team whose rating changes.
   function drawWorth() {
+    // The called-up pair on top (the same 100 points, seen from both sides), then two comparison rows, muted.
     const rows = [
-      { grp: "At a power program", label: "Imported from a mid-major", short: "From a mid-major", c: co.power.in_mid, color: C.power },
-      { grp: "At a power program", label: "Imported from another power program", short: "From another power program", c: co.power.in_power, color: C.power },
-      { grp: "At a mid-major", label: "Lost to a power program", short: "Lost to a power program", c: co.mid.out_power, color: C.mid },
-      { grp: "At a mid-major", label: "Imported from a power program", short: "From a power program", c: co.mid.in_power, color: C.mid },
+      { grp: "100 points called up", label: "Lost by the mid-major", short: "Lost by the mid-major", c: co.mid.out_power, color: C.mid, tip: "At a mid-major: 100 points lost to a power program" },
+      { grp: "100 points called up", label: "Gained by the power program", short: "Gained by the power program", c: co.power.in_mid, color: C.power, tip: "At a power program: 100 points imported from a mid-major" },
+      { grp: "For comparison", label: "Power program, from another power program", short: "Power, from another power", c: co.power.in_power, color: C.power, muted: true, tip: "At a power program: 100 points imported from another power program" },
+      { grp: "For comparison", label: "Mid-major, from a power program", short: "Mid-major, from a power program", c: co.mid.in_power, color: C.mid, muted: true, tip: "At a mid-major: 100 points imported from a power program" },
     ].map(d => ({ ...d, v: d.c[0], lo: d.c[0] - 1.96 * d.c[1], hi: d.c[0] + 1.96 * d.c[1], pm: 1.96 * d.c[1] }));
     const n = tight("#worth");
     const rowH = n ? 54 : 40, grpH = 28;
     let yy = 0, last = null; const heads = [];
-    rows.forEach(d => { if (d.grp !== last) { heads.push({ text: d.grp, y: yy + 20 }); yy += grpH; last = d.grp; } d.y = yy + rowH / 2 + (n ? 10 : 0); yy += rowH; });
+    rows.forEach(d => { if (d.grp !== last) { heads.push({ text: d.grp, y: yy + 20, muted: d.muted }); yy += grpH; last = d.grp; } d.y = yy + rowH / 2 + (n ? 10 : 0); yy += rowH; });
     const plotH = yy;
     const m = { t: 6, r: n ? 8 : 120, b: 40, l: n ? 4 : 290 };
     const f = frame("#worth", plotH + m.t + m.b, m);
@@ -1018,23 +1117,27 @@
     }
     f.g.append("g").attr("class", "axis").attr("transform", `translate(0,${plotH})`).call(d3.axisBottom(x).ticks(6).tickFormat(v => signed(v, 1)));
     f.g.append("text").attr("class", "anno").attr("x", f.w).attr("y", plotH + 34).attr("text-anchor", "end").text("Points of rating the next season, per 100 points");
-    heads.forEach(h => f.g.append("text").attr("x", n ? 0 : -m.l + 4).attr("y", h.y).style("font", "700 13px var(--sans)").style("letter-spacing", ".06em").style("fill", C.ink).text(h.text.toUpperCase()));
+    heads.forEach((h, i) => {
+      if (i) f.g.append("line").attr("x1", n ? 0 : -m.l + 4).attr("x2", f.w).attr("y1", h.y - 20).attr("y2", h.y - 20).attr("stroke", C.rule);
+      f.g.append("text").attr("x", n ? 0 : -m.l + 4).attr("y", h.y).style("font", "700 13px var(--sans)").style("letter-spacing", ".06em").style("fill", h.muted ? C.muted : C.ink).text(h.text.toUpperCase());
+    });
     const g = f.g.selectAll("g.wr").data(rows).join("g").attr("class", "wr").attr("transform", d => `translate(0,${d.y})`);
+    const mo = (d, o = 1) => (d.muted ? 0.5 : 1) * o; // comparison rows: muted marks, labels in --muted
     if (n) g.selectAll("line.gt").data(x.ticks(6)).join("line").attr("x1", t => x(t)).attr("x2", t => x(t)).attr("y1", -10).attr("y2", 10).attr("stroke", t => t === 0 ? C.ink : C.rule);
-    g.append("line").attr("x1", d => x(d.lo)).attr("x2", d => x(d.hi)).attr("stroke", d => d.color).attr("stroke-width", 6).attr("stroke-linecap", "round").attr("opacity", .35);
-    [d => d.lo, d => d.hi].forEach(k => g.append("line").attr("x1", d => x(k(d))).attr("x2", d => x(k(d))).attr("y1", -7).attr("y2", 7).attr("stroke", d => d.color).attr("stroke-width", 2));
-    g.append("circle").attr("cx", d => x(d.v)).attr("r", 8).attr("fill", d => d.color).attr("stroke", "#fff").attr("stroke-width", 2)
-      .on("mousemove", (e, d) => showTip(e, `<b>${d.grp}: 100 points ${d.label.toLowerCase()}</b><br>${signed(d.v, 2)} points of rating the next season (95% interval ${signed(d.lo, 2)} to ${signed(d.hi, 2)})`))
+    g.append("line").attr("x1", d => x(d.lo)).attr("x2", d => x(d.hi)).attr("stroke", d => d.color).attr("stroke-width", 6).attr("stroke-linecap", "round").attr("opacity", d => mo(d, .35));
+    [d => d.lo, d => d.hi].forEach(k => g.append("line").attr("x1", d => x(k(d))).attr("x2", d => x(k(d))).attr("y1", -7).attr("y2", 7).attr("stroke", d => d.color).attr("stroke-width", 2).attr("opacity", d => mo(d)));
+    g.append("circle").attr("cx", d => x(d.v)).attr("r", 8).attr("fill", d => d.color).attr("fill-opacity", d => mo(d)).attr("stroke", "#fff").attr("stroke-width", 2)
+      .on("mousemove", (e, d) => showTip(e, `<b>${d.tip}</b><br>${signed(d.v, 2)} points of rating the next season (95% interval ${signed(d.lo, 2)} to ${signed(d.hi, 2)})`))
       .on("mouseleave", hideTip);
     if (n) {
-      g.append("text").attr("x", 0).attr("y", -16).style("font", "14px var(--sans)").style("fill", C.ink)
+      g.append("text").attr("x", 0).attr("y", -16).style("font", "14px var(--sans)").style("fill", d => d.muted ? C.muted : C.ink)
         .text(d => d.short + " · ").append("tspan").style("font-weight", 700).text(d => `${signed(d.v, 2)} ± ${d.pm.toFixed(2)}`);
     } else {
-      g.append("text").attr("x", -16).attr("y", 5).attr("text-anchor", "end").style("font", "15px var(--sans)").style("fill", C.ink).text(d => d.label);
-      g.append("text").attr("x", f.w + 14).attr("y", 6).style("font", "700 17px var(--serif)").style("fill", C.ink).text(d => signed(d.v, 2))
+      g.append("text").attr("x", -16).attr("y", 5).attr("text-anchor", "end").style("font", "15px var(--sans)").style("fill", d => d.muted ? C.muted : C.ink).text(d => d.label);
+      g.append("text").attr("x", f.w + 14).attr("y", 6).style("font", "700 17px var(--serif)").style("fill", d => d.muted ? C.muted : C.ink).text(d => signed(d.v, 2))
         .append("tspan").style("font", "400 13px var(--sans)").style("fill", C.muted).text(d => `  ± ${d.pm.toFixed(2)}`);
     }
-    d3.select("#worth").attr("aria-label", `Interval chart of the rating change the next season per 100 transferred points. At a power program: ${signed(rows[0].v, 2)} for points imported from a mid-major and ${signed(rows[1].v, 2)} for points imported from another power program. At a mid-major: ${signed(rows[2].v, 2)} for points lost to a power program and ${signed(rows[3].v, 2)} for points imported from a power program. Bars show 95% intervals.`);
+    d3.select("#worth").attr("aria-label", `Interval chart of the rating change the next season per 100 transferred points. For 100 points called up from a mid-major to a power program, the mid-major loses ${signed(rows[0].v, 2)} and the power program gains ${signed(rows[1].v, 2)}. For comparison, from a power program: ${signed(rows[2].v, 2)} at another power program and ${signed(rows[3].v, 2)} at a mid-major. Bars show 95% intervals.`);
   }
   d3.select("#worth-note").text(`Points are what the players scored the season before, at their old school. Estimated separately for power programs (${co.power.team_seasons} team-seasons) and mid-majors (${co.mid.team_seasons}), 2017–18 to 2025–26, controlling for each team's rating the season before and for points lost to players leaving D1. ± shows the 95% interval.`);
   const pu = D.push.push_on_gap_by_season.uncapped, pr = D.push.push_running_total.uncapped;
@@ -1073,7 +1176,8 @@
   function drawPurdueTimeline() {
     const rows = D.purdue, n = narrow();
     const V = k => css.getPropertyValue("--" + k).trim();
-    const f = frame("#purdue-timeline", n ? 440 : 410, { t: n ? 44 : 28, r: n ? 6 : 150, b: 30, l: n ? 34 : 44 });
+    const f = frame("#purdue-timeline", n ? 440 : 410, { t: n ? 44 : 28, r: n ? 6 : 176, b: 30, l: n ? 34 : 44 });
+    const early = d => d.season <= 2020 ? 0.72 : 1; // 2016–17 to 2019–20, before the portal era, slightly muted
     const h1 = f.h * 0.42, gap = 46, h2 = f.h - h1 - gap;
     const x = d3.scaleBand().domain(rows.map(d => d.season)).range([0, f.w]).padding(n ? 0.18 : 0.26);
     const y1 = d3.scaleLinear().domain([-14, 10]).range([h1, 0]);
@@ -1087,17 +1191,35 @@
     f.g.selectAll("rect.m").data(rows).join("rect").attr("class", "m")
       .attr("x", d => x(d.season)).attr("width", x.bandwidth())
       .attr("y", d => y1(Math.max(0, d.margin))).attr("height", d => Math.abs(y1(d.margin) - y1(0)))
-      .attr("fill", d => d.margin >= 0 ? "#e8e6e1" : "#7d8794");
+      .attr("fill", d => d.margin >= 0 ? "#e8e6e1" : "#7d8794").attr("opacity", early);
+    // Big Ten expectation: a light dashed tick on a dark underlay, so it reads on both the light and the dark bars. Not gold (gold = power).
     const ex = rows.filter(d => d.expected_margin != null);
-    f.g.selectAll("line.ex").data(ex).join("line").attr("class", "ex").attr("pointer-events", "none")
+    const exTick = sel => sel.attr("pointer-events", "none")
       .attr("x1", d => x(d.season) - 4).attr("x2", d => x(d.season) + x.bandwidth() + 4)
-      .attr("y1", d => y1(d.expected_margin)).attr("y2", d => y1(d.expected_margin))
-      .attr("stroke", V("boiler-gold")).attr("stroke-width", 2.5).attr("stroke-dasharray", "5 3");
+      .attr("y1", d => y1(d.expected_margin)).attr("y2", d => y1(d.expected_margin));
+    f.g.selectAll("line.exu").data(ex).join("line").attr("class", "exu").call(exTick).attr("stroke", V("black")).attr("stroke-width", 5);
+    f.g.selectAll("line.ex").data(ex).join("line").attr("class", "ex").call(exTick).attr("stroke", "#fff").attr("stroke-width", 2.5).attr("stroke-dasharray", "5 3");
     const exLabel = f.g.append("g").attr("transform", n ? `translate(-30,-12)` : `translate(${f.w + 10},${y1(ex[ex.length - 1].expected_margin)})`);
-    exLabel.append("line").attr("x1", 0).attr("x2", 16).attr("stroke", V("boiler-gold")).attr("stroke-width", 2.5).attr("stroke-dasharray", "5 3");
-    exLabel.append("text").attr("class", "anno-d").attr("x", 21).attr("y", 4).style("fill", V("boiler-gold")).text("Big Ten expectation");
-    f.g.selectAll("text.m").data(n ? rows.filter(d => d.season === 2025) : rows).join("text").attr("class", "anno-d").attr("text-anchor", "middle")
+    exLabel.append("line").attr("x1", 0).attr("x2", 16).attr("stroke", "#fff").attr("stroke-width", 2.5).attr("stroke-dasharray", "5 3");
+    exLabel.append("text").attr("class", "anno-d").attr("x", 21).attr("y", 4).style("fill", "#dfe3e8").text("Big Ten expectation");
+    // Win–loss labels; 2024–25 and 2025–26 get fuller annotations instead.
+    const annotated = [2025, 2026];
+    f.g.selectAll("text.m").data(n ? [] : rows.filter(d => !annotated.includes(d.season))).join("text").attr("class", "anno-d").attr("text-anchor", "middle").attr("opacity", early)
       .attr("x", d => x(d.season) + x.bandwidth() / 2).attr("y", d => d.margin >= 0 ? y1(d.margin) - 5 : y1(d.margin) + 14).text(d => `${d.wins}–${d.losses}`);
+    const low = rows.find(d => d.season === 2025), reb = rows.find(d => d.season === 2026);
+    const annoLines = (lines, ax, ay, anchor) => {
+      const t = f.g.append("text").attr("text-anchor", anchor).attr("pointer-events", "none");
+      lines.forEach((l, i) => t.append("tspan").attr("x", ax).attr("y", ay + i * 15).attr("class", i ? "anno-d" : "anno-ds").style("fill", i ? "#dfe3e8" : null).text(l));
+    };
+    if (low) {
+      const l1 = `${low.wins}–${low.losses} · last in Big Ten`, l2 = `${Math.abs(low.vs_expected).toFixed(1)} below expectation`;
+      annoLines(n ? [l1, l2] : [`${l1} · ${l2}`], x(low.season) - 6, y1(low.margin) + (n ? -16 : 0) + 4, "end");
+    }
+    if (reb) {
+      const l1 = `${reb.wins}–${reb.losses}`, l2 = `about ${Math.round(reb.vs_expected)} above expectation`;
+      if (n) annoLines([`${l1} · about ${Math.round(reb.vs_expected)}`, "above expectation"], x(reb.season) + x.bandwidth(), y1(9.5), "end");
+      else annoLines([l1, l2], f.w + 10, y1(0) - 6, "start");
+    }
     // Bottom panel: where the minutes came from, 100% stacked.
     f.g.append("text").attr("class", "anno-ds").attr("x", n ? -30 : -40).attr("y", h1 + gap - 12).text("Where its minutes came from");
     f.g.append("g").attr("class", "axis").call(d3.axisLeft(y2).ticks(n ? 2 : 4).tickFormat(d3.format(".0%")));
@@ -1108,19 +1230,20 @@
       keys.forEach(([k, c]) => {
         const val = d[k] || 0; if (val <= 0) return;
         const y0 = y2(acc), yA = y2(acc + val);
-        f.g.append("rect").attr("x", x(d.season)).attr("width", x.bandwidth()).attr("y", yA).attr("height", Math.max(0, y0 - yA - 1.5)).attr("fill", V(c)).attr("pointer-events", "none");
+        f.g.append("rect").attr("x", x(d.season)).attr("width", x.bandwidth()).attr("y", yA).attr("height", Math.max(0, y0 - yA - 1.5)).attr("fill", V(c)).attr("opacity", early(d)).attr("pointer-events", "none");
         if (!n && y0 - yA >= 18) f.g.append("text").attr("x", x(d.season) + x.bandwidth() / 2).attr("y", (y0 + yA) / 2 + 4).attr("text-anchor", "middle").attr("pointer-events", "none")
-          .style("font", "600 11.5px var(--sans)").style("fill", c === "new-on-black" || c === "power" ? "#101214" : "#fff").text(Math.round(val * 100) + "%");
+          .style("font", "600 11.5px var(--sans)").style("fill", c === "new-on-black" || c === "power" ? "#101214" : "#fff").attr("opacity", early(d)).text(Math.round(val * 100) + "%");
         acc += val;
       });
     });
     if (!n) {
       const lastRow = tr[tr.length - 1]; let acc = 0;
+      // Desktop: these right-side labels name each series, so the legend is shown on phones only.
       keys.forEach(([k, , lab]) => { const val = lastRow[k] || 0; const mid = y2(acc + val / 2); acc += val;
-        f.g.append("text").attr("class", "anno-d").attr("x", f.w + 10).attr("y", mid + 4).style("fill", "#dfe3e8").text(lab); });
+        f.g.append("text").attr("class", "anno-d").attr("x", f.w + 10).attr("y", mid + 4).style("fill", "#dfe3e8").text(lab === "New to D1" ? "New to D1 (mostly freshmen)" : lab); });
     }
     f.g.append("g").attr("class", "axis").attr("transform", `translate(0,${h1 + gap + h2})`)
-      .call(d3.axisBottom(x).tickSize(0).tickPadding(8).tickFormat(d => n ? "'" + String(d).slice(2) : seasonLabel(d))).select(".domain").remove();
+      .call(d3.axisBottom(x).tickSize(0).tickPadding(8).tickFormat(d => n || x.step() < 60 ? "'" + String(d).slice(2) : seasonLabel(d))).select(".domain").remove();
     // One hit target per season for the tooltip.
     f.g.selectAll("rect.hit").data(rows).join("rect").attr("class", "hit")
       .attr("x", d => x(d.season) - x.step() * x.padding() / 2).attr("width", x.step()).attr("y", 0).attr("height", h1 + gap + h2).attr("fill", "transparent")
@@ -1168,18 +1291,21 @@
       ["Transfers from power programs", d => d.direction === "in" && d.other_tier === "power", C.power, "in"],
       ["Lost to other power programs", d => d.direction === "out" && d.other_tier === "power", C.ink, "out"],
     ];
-    d3.select("#purdue-scorecard").html(groups.map(([t, f, c, dir]) => {
+    const rows = groups.map(([t, f, c, dir]) => {
       const r = T.filter(f).sort((a, b) => b.ppg_after - a.ppg_after);
       const before = d3.mean(r, d => d.ppg_before), after = d3.mean(r, d => d.ppg_after);
       const rot = r.filter(d => d.mpg_after >= 20).length;
+      const more = r.filter(d => d.ppg_after > d.ppg_before).length;
       const last = d => d.name.split(" ").slice(-1)[0];
-      const s = dir === "in"
-        ? `average points a game, before → at Purdue · ${rot} of ${r.length} played 20+ minutes`
-        : `average points a game, for Purdue → at the new school · ${rot} of ${r.length} played 20+ minutes there`;
-      return `<div class="card" style="border-top:4px solid ${c}"><div class="t">${t} · ${r.length} players</div>` +
-        `<div class="v">${before.toFixed(1)} → ${after.toFixed(1)}</div><div class="s">${s}</div>` +
-        `<div class="names">${r.map(last).join(", ")}</div></div>`;
-    }).join(""));
+      const side = [`${rot} of ${r.length} played 20+ min${dir === "out" ? " there" : ""}`];
+      if (c === C.power) side.push(`${more} of ${r.length} scored more`);
+      return { label: `${t} · ${r.length} players`, before, after, color: c, edge: c === C["mid-light"] ? C.mid : c,
+        lineOpacity: c === C["mid-light"] ? 1 : 0.5, side, lines: [r.map(last).join(", ")],
+        tip: `<b>${t}</b><br>average points a game, ${dir === "in" ? "before → at Purdue" : "for Purdue → at the new school"}: ${before.toFixed(1)} → ${after.toFixed(1)}<br>${side.join("<br>")}` };
+    });
+    drawDumbbells("#purdue-scorecard", rows, { domain: [0, 20], side: true, keyBefore: "Season before", keyAfter: "First season at the new school", axis: "Average points a game" });
+    d3.select("#purdue-scorecard").attr("aria-label", "Dumbbell chart of Purdue's transfers, average points a game the season before and in the first season at the new school: " +
+      rows.map(r => `${r.label}, ${r.before.toFixed(1)} to ${r.after.toFixed(1)}, ${r.side.join(", ")}`).join("; ") + ".");
   }
 
   // ---------- Hero: stars crossing between tiers ----------
@@ -1205,6 +1331,10 @@
       .attr("x", d => x(d.season) + x.bandwidth() / 2).attr("y", d => y(d.up) - 6).style("font-size", n ? "12px" : "14px").text(d => d.up);
     f.g.selectAll("text.d").data(rows.filter(d => d.down > 0)).join("text").attr("class", "anno").attr("text-anchor", "middle")
       .attr("x", d => x(d.season) + x.bandwidth() / 2).attr("y", d => y(-Math.max(d.down, 0)) + 14).text(d => d.down);
+    // Direct label for the blue sliver (replaces the legend; the 33 / 0 callout carries the colours).
+    const firstDown = rows.find(d => d.down > 0);
+    if (firstDown) f.g.append("text").attr("class", "anno-strong").attr("text-anchor", "end").style("fill", C.mid)
+      .attr("x", x(firstDown.season) - 5).attr("y", y(0) + 14).text("Sent down");
     f.g.selectAll("text.s").data(rows).join("text").attr("class", "anno").attr("text-anchor", "middle")
       .attr("x", d => x(d.season) + x.bandwidth() / 2).attr("y", f.h + 26).text(d => n ? "'" + String(d.season).slice(2) : seasonLabel(d.season));
     f.g.selectAll("rect.hit").data(rows).join("rect").attr("class", "hit")
@@ -1239,7 +1369,7 @@
     // Charts inside closed <details> have no width yet: draw them when opened.
     const shown = id => document.querySelector(id).clientWidth > 0;
     drawHero(); drawExodusLine(); drawGapLine(); drawTourney(); drawSlope(); drawWhisker(); drawExchange(); drawWorth();
-    drawPurdueTimeline(); drawPurdueScorecard();
+    drawPurdueTimeline(); drawPurdueScorecard(); drawOutcomes();
     if (shown("#waffle")) drawWaffle();
     if (shown("#strip")) drawStrip();
     if (shown("#purdue-imports")) drawPurdueImports();
