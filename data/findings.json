@@ -514,6 +514,51 @@
       }
     }
   },
+  "trade_test": {
+    "mid_major_teams": 1290,
+    "called_up_teams": 132,
+    "kept_teams": 563,
+    "power_team_seasons": 390,
+    "importer_team_seasons": 111,
+    "mid_major_loss_vs_keeping": 3.72,
+    "mid_major_loss_ci95": [
+      2.58,
+      4.81
+    ],
+    "power_gain_from_import": 0.51,
+    "power_gain_ci95": [
+      -0.95,
+      2.0
+    ],
+    "loss_minus_gain": 3.21,
+    "loss_minus_gain_ci95": [
+      1.36,
+      5.09
+    ],
+    "share_of_resamples_loss_over_twice_gain": 0.949,
+    "bootstrap_resamples": 5000
+  },
+  "called_up_eligibility": {
+    "called_up_stars": 132,
+    "with_full_history": 129,
+    "pct_likely_final_season": 55.8,
+    "pct_with_season_left": 44.2,
+    "prior_seasons": {
+      "1": 13,
+      "2": 28,
+      "3": 40,
+      "4": 47,
+      "6": 1
+    },
+    "check_with_season_left_played_again": [
+      36,
+      40
+    ],
+    "check_final_season_played_again": [
+      6,
+      56
+    ]
+  },
   "definitions": {
     "power_conference_ids": [
       2,

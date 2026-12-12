@@ -760,6 +760,112 @@ def transfer_push(con) -> dict:
     return out
 
 
+def trade_test(con, n_boot: int = 5000) -> dict:
+    """Who wins the trade, both sides in the same unit (next-season margin).
+
+    Mid-major side: adjusted change for teams whose star was kept minus teams
+    whose star was called up (shared slope on last season's margin, as in
+    paradox()). A called-up star played the next season, so she had a season
+    left; "kept" is the natural counterfactual. Power side: importers vs
+    non-importers, controlling for last season's margin. Team-seasons are
+    resampled with replacement (fixed seed) for 95% intervals.
+    """
+    fate = con.execute(f"""
+        with fate as (
+            select s.season, s.team_id,
+                   case when m.athlete_id is null then 'left' when not m.moved then 'kept'
+                        when m.to_tier = 'power' then 'up' else 'side' end as fate
+            from player_season s
+            left join moves m on m.athlete_id = s.athlete_id and m.season = s.season + 1
+            where s.tier = 'mid' and s.scoring_rank = 1 and s.points >= {STAR_MIN_POINTS}
+              and s.season between {ERA_START - 1} and (select max(season) - 1 from player_season))
+        select fate, r0.margin as mb, r1.margin as ma from fate
+        join team_results r0 on r0.team_id = fate.team_id and r0.season = fate.season
+        join team_results r1 on r1.team_id = fate.team_id and r1.season = fate.season + 1
+        order by fate.season, fate.team_id
+    """).df()
+    imp = con.execute(f"""
+        with imports as (
+            select season, to_team as team_id, count(*) as n from moves
+            where moved and from_tier = 'mid' and to_tier = 'power'
+              and from_rank = 1 and from_points >= {STAR_MIN_POINTS}
+            group by all)
+        select t.season, t.team_id, coalesce(i.n, 0) > 0 as imported, r0.margin as mb, r1.margin as ma
+        from tier t
+        left join imports i using (season, team_id)
+        join team_results r1 on r1.team_id = t.team_id and r1.season = t.season
+        join team_results r0 on r0.team_id = t.team_id and r0.season = t.season - 1
+        where t.tier = 'power' and t.season >= {ERA_START}
+        order by t.season, t.team_id
+    """).df()
+    groups = ["kept", "up", "side", "left"]
+
+    def loss(df: pd.DataFrame) -> float:
+        D = np.column_stack([(df.fate == g).astype(float) for g in groups])
+        X = np.column_stack([D, df.mb - df.mb.mean()])
+        c = np.linalg.lstsq(X, (df.ma - df.mb).values, rcond=None)[0]
+        return float(c[0] - c[1])
+
+    def gain(df: pd.DataFrame) -> float:
+        X = np.column_stack([np.ones(len(df)), df.imported.astype(float), df.mb])
+        return float(np.linalg.lstsq(X, df.ma.values, rcond=None)[0][1])
+
+    rng = np.random.default_rng(2026)
+    ls, gs = [], []
+    for _ in range(n_boot):
+        ls.append(loss(fate.iloc[rng.integers(0, len(fate), len(fate))]))
+        gs.append(gain(imp.iloc[rng.integers(0, len(imp), len(imp))]))
+    ls, gs = np.array(ls), np.array(gs)
+    ci = lambda a: [round(float(v), 2) for v in np.percentile(a, [2.5, 97.5])]
+    l0, g0 = loss(fate), gain(imp)
+    return {
+        "mid_major_teams": len(fate), "called_up_teams": int((fate.fate == "up").sum()),
+        "kept_teams": int((fate.fate == "kept").sum()),
+        "power_team_seasons": len(imp), "importer_team_seasons": int(imp.imported.sum()),
+        "mid_major_loss_vs_keeping": round(l0, 2), "mid_major_loss_ci95": ci(ls),
+        "power_gain_from_import": round(g0, 2), "power_gain_ci95": ci(gs),
+        "loss_minus_gain": round(l0 - g0, 2), "loss_minus_gain_ci95": ci(ls - gs),
+        "share_of_resamples_loss_over_twice_gain": round(float(np.mean(ls > 2 * gs)), 3),
+        "bootstrap_resamples": n_boot,
+    }
+
+
+def called_up_eligibility(con) -> dict:
+    """How much eligibility called-up stars had left (proxy from seasons played).
+
+    No class years in the data, so: seasons a player appeared in D1 before the
+    move, against 4 seasons plus the COVID-19 extra year for anyone who played
+    in 2020-21. Players first seen in 2016-17 may have earlier seasons, so they
+    are left out. Redshirt and junior-college years are not visible.
+    """
+    df = con.execute(f"""
+        with up as (
+            select athlete_id, season from moves
+            where moved and from_tier = 'mid' and to_tier = 'power'
+              and from_rank = 1 and from_points >= {STAR_MIN_POINTS} and season >= {ERA_START})
+        select u.athlete_id, u.season,
+               count(*) filter (where p.season < u.season) as prior,
+               min(p.season) as first_seen,
+               bool_or(p.season = 2021) as played_2021,
+               count(*) filter (where p.season > u.season) as seasons_after
+        from up u join player_season p on p.athlete_id = u.athlete_id
+        group by all
+    """).df()
+    known = df[df.first_seen > FIRST_PLAYER_SEASON].copy()
+    known["left_after"] = 4 + known.played_2021.astype(int) - known.prior - 1
+    final = known.left_after <= 0
+    check = known[known.season < known.season.max()]
+    more = check.left_after >= 1
+    return {
+        "called_up_stars": len(df), "with_full_history": len(known),
+        "pct_likely_final_season": round(100 * float(final.mean()), 1),
+        "pct_with_season_left": round(100 * float((~final).mean()), 1),
+        "prior_seasons": {int(k): int(v) for k, v in known.prior.value_counts().sort_index().items()},
+        "check_with_season_left_played_again": [int((more & (check.seasons_after > 0)).sum()), int(more.sum())],
+        "check_final_season_played_again": [int((~more & (check.seasons_after > 0)).sum()), int((~more).sum())],
+    }
+
+
 def main() -> None:
     OUT.mkdir(exist_ok=True)
     con = connect()
@@ -794,6 +900,8 @@ def main() -> None:
     findings["robustness"] = robustness(con, ratings)
     findings["transfer_push"] = transfer_push(con)
     findings["page_checks"] = page_checks(con)
+    findings["trade_test"] = trade_test(con)
+    findings["called_up_eligibility"] = called_up_eligibility(con)
     findings["definitions"] = {
         "power_conference_ids": list(POWER_CONF_IDS),
         "first_player_season": FIRST_PLAYER_SEASON,
