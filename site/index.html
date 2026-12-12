@@ -43,7 +43,7 @@
   .prose { max-width: 680px; }
   .wrap.prose { max-width: 980px; }
   .wrap.prose > * { max-width: 680px; }
-  header.hero { padding: 56px 0 44px; border-bottom: 1px solid var(--rule); }
+  header.hero { padding: 44px 0 36px; border-bottom: 1px solid var(--rule); }
   .kicker { font: 600 13px/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--power-ink); margin: 0 0 14px; }
   h1 { font: 700 clamp(48px, 10vw, 104px)/.95 var(--serif); margin: 0 0 18px; letter-spacing: -.02em; }
   .dek { font-size: clamp(19px, 2.4vw, 23px); line-height: 1.45; color: var(--ink); max-width: 760px; margin: 0 0 26px; }
@@ -55,7 +55,7 @@
   .hero-callout .up b { color: var(--power-ink); }
   .hero-callout .down b { color: var(--mid); }
   .hero-callout span { font-size: 13px; color: var(--muted); }
-  .answer-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 32px; margin-top: 34px; align-items: start; }
+  .answer-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 32px; margin-top: 26px; align-items: start; }
   .short-answer h2 { font: 700 13px/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
   .short-answer ol { list-style: none; margin: 0; padding: 0; counter-reset: a; }
   .short-answer li { counter-increment: a; position: relative; padding: 12px 0 12px 44px; border-top: 1px solid var(--rule); font-size: 16.5px; line-height: 1.5; }
@@ -64,11 +64,11 @@
   .stat { display: grid; grid-template-columns: 112px 1fr; gap: 14px; align-items: start; background: var(--panel); border: 1px solid var(--rule); border-left: 4px solid var(--ink); border-radius: 0 10px 10px 0; padding: 12px 14px; }
   .stat b { font: 700 34px/1.05 var(--serif); white-space: nowrap; }
   .stat span { color: var(--muted); font-size: 14px; line-height: 1.45; }
-  section { padding: 56px 0 24px; border-bottom: 1px solid var(--rule); }
+  section { padding: 40px 0 14px; border-bottom: 1px solid var(--rule); }
   .num { display: flex; align-items: center; gap: 10px; font: 600 13px/1 var(--sans); color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin: 0 0 12px; }
   .num .n { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: #fff; font: 700 14px/1 var(--serif); letter-spacing: 0; }
-  h2 { font: 700 clamp(30px, 4.8vw, 46px)/1.1 var(--serif); margin: 0 0 18px; letter-spacing: -.01em; }
-  h3 { font: 700 22px/1.3 var(--serif); margin: 36px 0 8px; }
+  h2 { font: 700 clamp(30px, 4.8vw, 46px)/1.1 var(--serif); margin: 0 0 14px; letter-spacing: -.01em; }
+  h3 { font: 700 22px/1.3 var(--serif); margin: 26px 0 6px; }
   section { scroll-margin-top: 46px; }
   /* Sticky section nav */
   nav.toc { position: sticky; top: 0; z-index: 20; background: rgba(251,250,247,.95); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); border-bottom: 1px solid var(--rule); }
@@ -87,9 +87,9 @@
   /* Pull-stat band between sections */
   .verdict-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-top: 8px; }
   .verdict-grid p { margin: 0; padding: 14px 16px; background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; font-size: 16px; line-height: 1.5; }
-  p { margin: 0 0 16px; }
+  p { margin: 0 0 14px; }
   .note { font-size: 14px; color: var(--muted); line-height: 1.5; }
-  .figure { background: var(--panel); border: 1px solid var(--rule); border-radius: 12px; padding: 18px 18px 12px; margin: 22px 0 26px; }
+  .figure { background: var(--panel); border: 1px solid var(--rule); border-radius: 12px; padding: 16px 16px 10px; margin: 16px 0 20px; }
   .figure .chart { width: 100%; position: relative; }
   .figure svg { display: block; overflow: visible; }
   .controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 14px; }
@@ -97,6 +97,13 @@
   .controls button { font: 500 13px/1 var(--sans); padding: 7px 10px; border-radius: 999px; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); cursor: pointer; }
   .controls button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
   .controls button:focus-visible, input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  /* Phone: season pills scroll sideways in one row instead of wrapping. */
+  @media (max-width: 640px) {
+    .controls.seasons { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; margin-right: -12px; padding: 2px 40px 2px 0;
+      -webkit-mask-image: linear-gradient(to right, #000 90%, transparent); mask-image: linear-gradient(to right, #000 90%, transparent); }
+    .controls.seasons::-webkit-scrollbar { display: none; }
+    .controls.seasons button, .controls.seasons .label { flex: none; }
+  }
   .toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink); cursor: pointer; }
   .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; margin: 0 0 12px; }
   .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
@@ -121,12 +128,16 @@
   @media (max-width: 760px) { .two, .answer-grid { grid-template-columns: 1fr; } .answer-grid { gap: 22px; } }
   .method dt { font-weight: 600; margin-top: 12px; }
   .method dd { margin: 2px 0 0; color: var(--ink); }
-  footer { padding: 32px 0 56px; color: var(--muted); font-size: 14px; }
+  footer { padding: 24px 0 40px; color: var(--muted); font-size: 14px; }
   .hero-fig { margin: 0; border-radius: 14px; padding: 20px 22px 14px; }
   .hint-touch { display: none; }
   @media (hover: none) { .hint-touch { display: inline; } .hint-hover { display: none; } }
   @media (max-width: 640px) {
-    header.hero { padding: 34px 0 32px; }
+    header.hero { padding: 28px 0 26px; }
+    section { padding: 30px 0 10px; }
+    .purdue-band .dateline { margin-bottom: 26px; }
+    .figure { padding: 12px 12px 8px; margin: 12px 0 16px; }
+    .wrap { padding: 0 14px; }
     .hero-fig { padding: 14px 14px 10px; }
     .hero-callout b { font-size: 40px; }
     .stat { grid-template-columns: 84px 1fr; gap: 12px; }
@@ -136,7 +147,7 @@
   }
   .fig-title { font: 600 15px/1.35 var(--sans); margin: 0 0 8px; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  details.more { max-width: 680px; margin: 4px 0 22px; border-top: 1px solid var(--rule); padding-top: 10px; }
+  details.more { max-width: 680px; margin: 2px 0 14px; border-top: 1px solid var(--rule); padding-top: 10px; }
   details.more > summary { font: 600 15px/1.4 var(--sans); color: var(--ink); cursor: pointer; list-style: none; padding: 2px 0; }
   details.more > summary::-webkit-details-marker { display: none; }
   details.more > summary::before { content: "▸"; display: inline-block; width: 1em; color: var(--muted); transition: transform .15s; }
@@ -148,14 +159,37 @@
   details.more .method dd { color: var(--muted); }
   details.more .method dt { color: var(--ink); }
   .figure .cards { margin: 4px 0 8px; }
-  .callout { max-width: 680px; border-left: 4px solid var(--ink); background: var(--panel); border-radius: 0 10px 10px 0; padding: 14px 18px 6px; margin: 8px 0 26px; }
+  /* Details that hold a figure open at full figure width; their text stays at prose width. */
+  details.more.wide { max-width: none; border-top: 0; padding-top: 0; }
+  details.more.wide > summary { max-width: 680px; border-top: 1px solid var(--rule); padding-top: 12px; }
+  .purdue-band details.more.wide > summary { border-top-color: var(--rule-dark); }
+  details.more.wide > p { max-width: 680px; }
+  /* Desktop: a short paragraph beside the figure it explains. Stacks below 760px. */
+  .duo { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 28px; align-items: center; margin: 16px 0 20px; }
+  .duo.text-first { grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); }
+  .duo.callout-pair { align-items: start; }
+  .duo > .figure { margin: 0; }
+  .duo > .prose p:last-child, .duo > .callout { margin-bottom: 0; }
+  .duo > .callout { max-width: none; margin-top: 0; }
+  @media (min-width: 761px) { .duo .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 760px) { .duo { display: block; margin: 0; } .duo > .figure { margin: 12px 0 16px; } .duo > .callout { margin: 6px 0 20px; } }
+  .callout { max-width: 680px; border-left: 4px solid var(--ink); background: var(--panel); border-radius: 0 10px 10px 0; padding: 14px 18px 4px; margin: 6px 0 20px; }
   .callout-title { font: 700 20px/1.3 var(--serif); margin: 0 0 8px; }
   .callout ol { margin: 0 0 12px; padding-left: 22px; }
   .callout li { margin-bottom: 8px; }
   .card .names { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+  /* Phone: compact cards. Label and number share the first row; the note runs full width below. */
+  @media (max-width: 640px) {
+    .cards, .figure .cards { grid-template-columns: 1fr; gap: 8px; }
+    .card { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "t v" "s s" "n n"; column-gap: 12px; align-items: center; padding: 9px 12px; }
+    .card .t { grid-area: t; margin: 0; line-height: 1.35; }
+    .card .v { grid-area: v; font-size: 21px; white-space: nowrap; }
+    .card .s { grid-area: s; margin-top: 4px; line-height: 1.4; }
+    .card .names { grid-area: n; margin-top: 3px; }
+  }
   /* Purdue band: section 3 on Purdue black. White figure cards stay white; the timeline figure is dark. */
   section.purdue-band { background: var(--black); color: #fff; padding-top: 0; border-bottom: 0; }
-  .purdue-band .dateline { background: #000; padding: 14px 0; margin-bottom: 48px; }
+  .purdue-band .dateline { background: #000; padding: 12px 0; margin-bottom: 34px; }
   .purdue-band .dateline .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font: 700 12px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--boiler-gold); }
   .purdue-band .num { color: var(--boiler-gold); }
   .purdue-band .num .n { background: var(--boiler-gold); color: var(--black); }
@@ -177,6 +211,9 @@
   .purdue-band details.more > summary:focus-visible { outline-color: #fff; }
   .purdue-band details.more > :not(summary) { color: var(--on-black-muted); }
   .purdue-band details.more b { color: #fff; }
+  /* A figure inside a details block keeps normal figure type and colours (white panel, ink text), also on the Purdue band. */
+  details.more > .figure { font-size: 17px; line-height: 1.6; color: var(--ink); margin-top: 12px; }
+  .purdue-band details.more > .figure, .purdue-band details.more .figure b { color: var(--ink); }
 </style>
 </head>
 <body>
@@ -243,27 +280,29 @@
   <div class="wrap">
     <p class="num"><span class="n">1</span>The exodus</p>
     <h2>One in four mid-major stars now changes teams</h2>
-    <div class="prose">
-      <p><b>Mid-major</b> means any D1 program outside the six power conferences (ACC, Big East, Big Ten, Big 12, Pac-12, SEC). Through 2019–20, three to seven mid-major stars a year changed teams. Then transfers could play at once (a 2020–21 waiver, permanent from 2021–22). NIL money and an extra COVID-19 year of eligibility arrived at the same time, so the data shows timing, not which change did it.</p>
-    </div>
-    <div class="figure">
-      <p class="fig-title">Mid-major stars changing teams: 1% in 2017–18, 25% in 2025–26</p>
-      <div class="legend">
-        <span><i class="line" style="background:var(--mid)"></i>Mid-major stars who changed teams</span>
-        <span><i class="line" style="background:var(--power)"></i>…who were called up to a power program</span>
-        <span><i class="line" style="background:var(--down)"></i>Power-conference stars who changed teams</span>
+    <div class="duo text-first">
+      <div class="prose">
+        <p><b>Mid-major</b> means any D1 program outside the six power conferences (ACC, Big East, Big Ten, Big 12, Pac-12, SEC). Through 2019–20, three to seven mid-major stars a year changed teams. Then transfers could play at once (a 2020–21 waiver, permanent from 2021–22). NIL money and an extra COVID-19 year of eligibility arrived at the same time, so the data shows timing, not which change did it.</p>
       </div>
-      <div class="chart" id="exodus-line" role="img" aria-label="Line chart: share of the previous season's stars who played for a different D1 team, 2017–18 to 2025–26. Mid-major stars rise from 1% to 25%; those called up to power programs rise from 1% to 12%; power-conference stars rise to about 18%."></div>
-      <p class="note">Share of <em>all</em> of the previous season's stars, including those who left D1.</p>
+      <div class="figure">
+        <p class="fig-title">Mid-major stars changing teams: 1% in 2017–18, 25% in 2025–26</p>
+        <div class="legend">
+          <span><i class="line" style="background:var(--mid)"></i>Mid-major stars who changed teams</span>
+          <span><i class="line" style="background:var(--power)"></i>…who were called up to a power program</span>
+          <span><i class="line" style="background:var(--down)"></i>Power-conference stars who changed teams</span>
+        </div>
+        <div class="chart" id="exodus-line" role="img" aria-label="Line chart: share of the previous season's stars who played for a different D1 team, 2017–18 to 2025–26. Mid-major stars rise from 1% to 25%; those called up to power programs rise from 1% to 12%; power-conference stars rise to about 18%."></div>
+        <p class="note">Share of <em>all</em> of the previous season's stars, including those who left D1.</p>
+      </div>
     </div>
     <div class="prose">
       <p>Most mid-major stars who move still go to another mid-major (37 of 70 in 2025–26), and power-conference stars move sideways. <b>Between the tiers, traffic runs one way:</b> in 2025–26, 33 mid-major stars were called up and no power-conference star went down.</p>
     </div>
-    <details class="more">
+    <details class="more wide">
       <summary>Every star, season by season, and how the count works</summary>
       <div class="figure">
         <p class="fig-title">Where each mid-major star played the next season</p>
-        <div class="controls" id="waffle-seasons" aria-label="Choose a season"><span class="label">Season</span></div>
+        <div class="controls seasons" id="waffle-seasons" aria-label="Choose a season"><span class="label">Season</span></div>
         <div class="legend" id="waffle-legend"></div>
         <div class="chart" id="waffle" role="img"></div>
         <p class="caption" id="waffle-caption"></p>
@@ -291,13 +330,15 @@
       <div class="chart" id="slope" role="img" aria-label="Slope chart of 125 players' points per game before and after moving from a mid-major to a power program. Most lines slope down; the median falls by about half."></div>
       <p class="caption" id="slope-caption"></p>
     </div>
-    <div class="prose">
-      <p><b>It isn't a hot season cooling off.</b> Mid-major stars who stayed had big seasons too, and held their scoring: at every scoring level, called-up stars lost about 7 points a game and stayers changed by 2 or less. Called-up stars play about 9 fewer minutes and score less per minute, and the data can't separate a smaller role from tougher opponents.</p>
-    </div>
-    <div class="figure">
-      <p class="fig-title">Stayers held their scoring; called-up stars lost about half</p>
-      <div class="cards" id="outcome-cards"></div>
-      <p class="note">Mid-major stars, 2021–22 to 2025–26, with at least 10 games the next season. Averages, so the called-up group shows 16.0 → 8.9 where the typical (median) player went 15.8 → 8.3.</p>
+    <div class="duo text-first">
+      <div class="prose">
+        <p><b>It isn't a hot season cooling off.</b> Mid-major stars who stayed had big seasons too, and held their scoring: at every scoring level, called-up stars lost about 7 points a game and stayers changed by 2 or less. Called-up stars play about 9 fewer minutes and score less per minute, and the data can't separate a smaller role from tougher opponents.</p>
+      </div>
+      <div class="figure">
+        <p class="fig-title">Stayers held their scoring; called-up stars lost about half</p>
+        <div class="cards" id="outcome-cards"></div>
+        <p class="note">Mid-major stars, 2021–22 to 2025–26, with at least 10 games the next season. Averages, so the called-up group shows 16.0 → 8.9 where the typical (median) player went 15.8 → 8.3.</p>
+      </div>
     </div>
     <details class="more">
       <summary>How sure is this?</summary>
@@ -340,19 +381,21 @@
       <div class="chart" id="purdue-timeline" role="img" aria-label="Purdue by season, 2016–17 to 2025–26: average scoring margin against D1 teams with the Big Ten expectation, and where its minutes came from. Margin falls from +5.3 in 2022–23 to −12.6 in 2024–25, when returning players played 32% of minutes, players new to D1 39% and mid-major transfers 30%, and recovers to −2.8 in 2025–26, when 27% of minutes came from power-program transfers and 18% from mid-majors."></div>
       <p class="note">Games against D1 opponents only. The 2020–21 season was shortened by COVID-19. Big Ten expectation: the margin a Big Ten team usually has the season after a given margin (2021–22 on). Gold still means power programs: Purdue is one.</p>
     </div>
-    <div class="prose">
-      <p><b>2024–25 was the low point.</b> Returning players played only 32% of minutes; players new to D1 played 39% and mid-major transfers 30%. Purdue went 9–19, last of 18 in the Big Ten by margin and 14.5 points worse than expected. In 2025–26, power-program transfers played 27% of minutes and Purdue went 13–17, about 4 points better than expected.</p>
+    <div class="duo text-first callout-pair">
+      <div class="prose">
+        <p><b>2024–25 was the low point.</b> Returning players played only 32% of minutes; players new to D1 played 39% and mid-major transfers 30%. Purdue went 9–19, last of 18 in the Big Ten by margin and 14.5 points worse than expected. In 2025–26, power-program transfers played 27% of minutes and Purdue went 13–17, about 4 points better than expected.</p>
+      </div>
+      <div class="callout">
+        <p class="callout-title">What Purdue's record suggests</p>
+        <ol>
+          <li><b>From mid-majors, buy scorers and plan for half their points.</b> Mid-major players who averaged 15+ gave Purdue about 9 a game (16.5 → 9.0; nationally the typical called-up star goes 15.8 → 8.3). Role players gave about 4.</li>
+          <li><b>Power-program transfers have been the surest bet.</b> Five players went from 7.2 to 9.5 points a game, four of them in the rotation, and the two seasons with the most power-program minutes (2021–22 and 2025–26) beat the Big Ten expectation by the most. Nationally, though, transfer share shows no detectable link to margin, so this is a lead to test.</li>
+          <li><b>The players Purdue loses keep their scoring; mid-major imports halve theirs.</b> The 10 who left for other power programs scored 73 points a game combined for Purdue and 70 at their new schools, including its leading scorer twice (Kayana Traylor in 2021, Rashunda Jones in 2025). Its 10 mid-major imports went from 120 to 61.</li>
+        </ol>
+        <p class="note">Five seasons, 15 players in and 10 out to power programs: patterns worth testing, not proof. The data has no NIL or revenue-sharing figures, so it can't say what each kind of transfer costs.</p>
+      </div>
     </div>
-    <div class="callout">
-      <p class="callout-title">What Purdue's record suggests</p>
-      <ol>
-        <li><b>From mid-majors, buy scorers and plan for half their points.</b> Mid-major players who averaged 15+ gave Purdue about 9 a game (16.5 → 9.0; nationally the typical called-up star goes 15.8 → 8.3). Role players gave about 4.</li>
-        <li><b>Power-program transfers have been the surest bet.</b> Five players went from 7.2 to 9.5 points a game, four of them in the rotation, and the two seasons with the most power-program minutes (2021–22 and 2025–26) beat the Big Ten expectation by the most. Nationally, though, transfer share shows no detectable link to margin, so this is a lead to test.</li>
-        <li><b>The players Purdue loses keep their scoring; mid-major imports halve theirs.</b> The 10 who left for other power programs scored 73 points a game combined for Purdue and 70 at their new schools, including its leading scorer twice (Kayana Traylor in 2021, Rashunda Jones in 2025). Its 10 mid-major imports went from 120 to 61.</li>
-      </ol>
-      <p class="note">Five seasons, 15 players in and 10 out to power programs: patterns worth testing, not proof. The data has no NIL or revenue-sharing figures, so it can't say what each kind of transfer costs.</p>
-    </div>
-    <details class="more">
+    <details class="more wide">
       <summary>Every Purdue transfer, in and out</summary>
       <div class="figure">
         <p class="fig-title">Every Purdue transfer since 2021–22, in and out</p>
@@ -379,13 +422,15 @@
     <div class="prose">
       <p><b>Margin</b> is a team's average points a game won or lost by. Each dot is a group's change the next season, adjusted for where it started; bars are 95% intervals.</p>
     </div>
-    <div class="figure">
-      <p class="fig-title">A mid-major loses about the same whether its star leaves D1 or transfers</p>
-      <div class="chart" id="whisker" role="img" aria-label="Chart of next-season change in team margin, adjusted for last season's margin. Mid-majors that kept their star improved about 1.8 points. Those that lost her fell about 1.8 to 1.9 points whether she left D1, moved to another mid-major or was called up to a power program. Power programs that imported a mid-major star improved about 1.2 points, against 0.7 for those that didn't; the difference is too small to tell from chance."></div>
-      <p class="note">Mid-major stars and their teams, and power programs, 2021–22 to 2025–26. Each row is that group's average change in margin from one season to the next, adjusted with a shared regression term for the previous season's margin.</p>
-    </div>
-    <div class="prose">
-      <p><b>Teams that lose a star drop about 1.8 points of margin however she leaves;</b> teams that keep her improve by about as much. <b>So the difference is mainly in how often stars are taken.</b> For mid-majors as a group, a sideways move is one team's loss and another's gain; the drain is the 1 in 8 stars called up (33 of 277 in 2025–26).</p>
+    <div class="duo">
+      <div class="figure">
+        <p class="fig-title">A mid-major loses about the same whether its star leaves D1 or transfers</p>
+        <div class="chart" id="whisker" role="img" aria-label="Chart of next-season change in team margin, adjusted for last season's margin. Mid-majors that kept their star improved about 1.8 points. Those that lost her fell about 1.8 to 1.9 points whether she left D1, moved to another mid-major or was called up to a power program. Power programs that imported a mid-major star improved about 1.2 points, against 0.7 for those that didn't; the difference is too small to tell from chance."></div>
+        <p class="note">Mid-major stars and their teams, and power programs, 2021–22 to 2025–26. Each row is that group's average change in margin from one season to the next, adjusted with a shared regression term for the previous season's margin.</p>
+      </div>
+      <div class="prose">
+        <p><b>Teams that lose a star drop about 1.8 points of margin however she leaves;</b> teams that keep her improve by about as much. <b>So the difference is mainly in how often stars are taken.</b> For mid-majors as a group, a sideways move is one team's loss and another's gain; the drain is the 1 in 8 stars called up (33 of 277 in 2025–26).</p>
+      </div>
     </div>
     <details class="more">
       <summary>Does where she goes matter at all? And what is keeping a star worth?</summary>
@@ -414,17 +459,19 @@
       <h3>Why a called-up star barely moves a power program</h3>
       <p>Power programs that imported a mid-major star improved only about 0.5 points more than those that didn't, too little to tell from chance. One explanation is what a point is worth after it moves, measured in <b>rating</b>: margin adjusted for opponents and home court.</p>
     </div>
-    <div class="figure">
-      <p class="fig-title">What 100 transferred points are worth the next season</p>
-      <div class="legend">
-        <span><i style="background:var(--power)"></i>At a power program</span>
-        <span><i style="background:var(--mid)"></i>At a mid-major</span>
-        <span><i class="line" style="background:var(--down)"></i>95% interval</span>
+    <div class="duo">
+      <div class="figure">
+        <p class="fig-title">What 100 transferred points are worth the next season</p>
+        <div class="legend">
+          <span><i style="background:var(--power)"></i>At a power program</span>
+          <span><i style="background:var(--mid)"></i>At a mid-major</span>
+          <span><i class="line" style="background:var(--down)"></i>95% interval</span>
+        </div>
+        <div class="chart" id="worth" role="img"></div>
       </div>
-      <div class="chart" id="worth" role="img"></div>
-    </div>
-    <div class="prose">
-      <p><b>A mid-major point is worth about a third as much at a power program</b> as one imported from another power program. Per 100 points called up, the mid-major loses about 0.9 points of rating and the power program gains about 0.2. <b>Even at the edges of both 95% intervals, the loss (−0.75) is more than twice the gain (+0.34).</b></p>
+      <div class="prose">
+        <p><b>A mid-major point is worth about a third as much at a power program</b> as one imported from another power program. Per 100 points called up, the mid-major loses about 0.9 points of rating and the power program gains about 0.2. <b>Even at the edges of both 95% intervals, the loss (−0.75) is more than twice the gain (+0.34).</b></p>
+      </div>
     </div>
     <details class="more">
       <summary>How the exchange rate is estimated</summary>
@@ -450,11 +497,11 @@
     <div class="prose">
       <p>For 17 seasons the gap held between 18 and 22.5 points; in 2022–23 it stepped up to about 24 and stayed. <b>Part of the step is blowouts:</b> with every game's margin capped at 25 points the jump is smaller (2.5 points instead of 3.7), and by 2025–26 the capped gap was back near its old high. <b>It isn't only weak mid-majors falling behind:</b> the median power team now rates 10 to 11 points better than the 25th-best mid-major, against 4 to 9 before 2022–23.</p>
     </div>
-    <details class="more">
+    <details class="more wide">
       <summary>Every team's rating, season by season</summary>
       <div class="figure">
         <p class="fig-title">Every team's rating, by season</p>
-        <div class="controls" id="strip-seasons"><span class="label">Season</span></div>
+        <div class="controls seasons" id="strip-seasons"><span class="label">Season</span></div>
         <div class="controls">
           <label class="toggle"><input type="checkbox" id="cap-toggle"> Cap every game's margin at 25 points, so blowouts don't count extra</label>
         </div>
@@ -496,17 +543,19 @@
       <h3>How much of the gap do transfers explain? Little of the jump, a growing push since</h3>
       <p>Using the exchange rates from section 4, every cross-tier move nudges the gap, and because about 80% of a team's rating carries over to the next season, the nudges stack.</p>
     </div>
-    <div class="figure">
-      <p class="fig-title">By the model, transfers add a growing push to the gap, but little of the 2022–23 jump</p>
-      <div class="legend">
-        <span><i style="background:var(--power)"></i>That season's push</span>
-        <span><i class="line" style="background:var(--ink)"></i>Running total, with earlier pushes carried over</span>
+    <div class="duo">
+      <div class="figure">
+        <p class="fig-title">By the model, transfers add a growing push to the gap, but little of the 2022–23 jump</p>
+        <div class="legend">
+          <span><i style="background:var(--power)"></i>That season's push</span>
+          <span><i class="line" style="background:var(--ink)"></i>Running total, with earlier pushes carried over</span>
+        </div>
+        <div class="chart" id="push" role="img" aria-label="Column chart with a line, 2017–18 to 2025–26. The model's push on the gap from each season's cross-tier transfers is about zero until 2021–22, then 0.25, 0.65, 0.75 and 1.34 points. The running total reaches about 2.4 points in 2025–26."></div>
+        <p class="note" id="push-note"></p>
       </div>
-      <div class="chart" id="push" role="img" aria-label="Column chart with a line, 2017–18 to 2025–26. The model's push on the gap from each season's cross-tier transfers is about zero until 2021–22, then 0.25, 0.65, 0.75 and 1.34 points. The running total reaches about 2.4 points in 2025–26."></div>
-      <p class="note" id="push-note"></p>
-    </div>
-    <div class="prose">
-      <p><b>Little of the 2022–23 step:</b> by the model, the transfers' push that season was about a quarter of a point, against a jump of 3.7 (2.5 capped). One candidate for the rest is the surge of attention and money that flowed mostly to power programs. <b>A growing push since:</b> about 1.3 points in 2025–26, as more players cross and each move takes more from the mid-major than it adds to the power program. <b>But treat it as an upper bound:</b> the model predicts about 2.3 points of widening from 2022–23 to 2025–26, against an actual 1.1. It is a model estimate, not a measurement.</p>
+      <div class="prose">
+        <p><b>Little of the 2022–23 step:</b> by the model, the transfers' push that season was about a quarter of a point, against a jump of 3.7 (2.5 capped). One candidate for the rest is the surge of attention and money that flowed mostly to power programs. <b>A growing push since:</b> about 1.3 points in 2025–26, as more players cross and each move takes more from the mid-major than it adds to the power program. <b>But treat it as an upper bound:</b> the model predicts about 2.3 points of widening from 2022–23 to 2025–26, against an actual 1.1. It is a model estimate, not a measurement.</p>
+      </div>
     </div>
     <details class="more">
       <summary>How sure is this?</summary>
@@ -611,6 +660,8 @@
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let waffleAnimate = false;
   const narrow = () => window.innerWidth < 640;
+  // Compact layout when the window is narrow or the chart sits in a narrow column (.duo rows on desktop).
+  const tight = id => narrow() || document.querySelector(id).clientWidth < 640;
   const tip = d3.select("#tooltip");
 
   function showTip(event, html) {
@@ -647,6 +698,11 @@
         d3.select(id).selectAll("button").attr("aria-pressed", x => x === d);
         onPick(d);
       });
+  }
+  // Keep the selected season pill visible when the pill row scrolls sideways (phone).
+  function showPressed(id) {
+    const row = document.querySelector(id), b = row && row.querySelector('button[aria-pressed="true"]');
+    if (row && b && row.scrollWidth > row.clientWidth) row.scrollLeft = b.offsetLeft - row.offsetLeft - row.clientWidth + b.offsetWidth + 40;
   }
 
   // Deterministic jitter so dots don't move between redraws.
@@ -697,7 +753,7 @@
 
   // ---------- 1b. Exodus line ----------
   function drawExodusLine() {
-    const f = frame("#exodus-line", 300, { t: 28, r: 14, b: 30, l: 40 });
+    const f = frame("#exodus-line", 250, { t: 28, r: 14, b: 30, l: 40 });
     const power = D.exodus.filter(d => d.tier === "power");
     const x = d3.scaleLinear().domain([2018, 2026]).range([0, f.w]);
     const y = d3.scaleLinear().domain([0, 30]).range([f.h, 0]);
@@ -706,9 +762,10 @@
     f.g.append("text").attr("class", "anno").attr("x", -36).attr("y", -14).text("Share of stars");
     f.g.append("g").attr("class", "axis").attr("transform", `translate(0,${f.h})`)
       .call(d3.axisBottom(x).ticks(narrow() ? 4 : 9).tickFormat(d => narrow() ? seasonLabel(d).slice(2) : seasonLabel(d)));
-    [[2021, narrow() ? "Waiver" : "Transfer waiver"], [2022, narrow() ? "Rule + NIL" : "One-time rule + NIL"]].forEach(([s, t]) => {
+    const nl = tight("#exodus-line");
+    [[2021, nl ? "Waiver" : "Transfer waiver"], [2022, nl ? "Rule + NIL" : "One-time rule + NIL"]].forEach(([s, t]) => {
       f.g.append("line").attr("x1", x(s)).attr("x2", x(s)).attr("y1", -8).attr("y2", f.h).attr("stroke", C.muted).attr("stroke-dasharray", "3 3");
-      const left = narrow() && s === 2021;
+      const left = nl && s === 2021;
       f.g.append("text").attr("class", "anno").attr("x", left ? x(s) - 4 : x(s) + 4).attr("y", -12).attr("text-anchor", left ? "end" : "start").text(t);
     });
     const series = [
@@ -769,7 +826,7 @@
 
   // ---------- 2b. Gap line ----------
   function drawGapLine() {
-    const f = frame("#gap-line", 280, { t: 16, r: 14, b: 30, l: 40 });
+    const f = frame("#gap-line", 240, { t: 16, r: 14, b: 30, l: 40 });
     const rows = D.gap;
     const x = d3.scaleLinear().domain(d3.extent(rows, d => d.season)).range([0, f.w]);
     const y = d3.scaleLinear().domain([0, 28]).range([f.h, 0]);
@@ -797,7 +854,7 @@
   // ---------- 2c. NCAA tournament ----------
   function drawTourney() {
     const n = narrow();
-    const f = frame("#tourney", 300, { t: 30, r: 10, b: 30, l: 40 });
+    const f = frame("#tourney", 250, { t: 30, r: 10, b: 30, l: 40 });
     const ex = new Map(D.tourney_expected.map(d => [d.season, d]));
     const rows = D.tournament.map(d => ({ ...d, pct: d.mid_wins_vs_power / d.mid_games_vs_power, ex: ex.get(d.season) }));
     const seasons = d3.range(d3.min(rows, d => d.season), 2027);
@@ -838,7 +895,7 @@
   function drawExchange() {
     const n = narrow();
     const rows = D.exchange;
-    const f = frame("#exchange", 300, { t: 34, r: 10, b: 30, l: 50 });
+    const f = frame("#exchange", 250, { t: 34, r: 10, b: 30, l: 50 });
     const x = d3.scaleBand().domain(rows.map(d => d.season)).range([0, f.w]).padding(0.2);
     const xi = d3.scaleBand().domain(["up", "back"]).range([0, x.bandwidth()]).padding(0.08);
     const y = d3.scaleLinear().domain([0, d3.max(rows, d => d.ppg_sent_up) * 1.05]).nice().range([f.h, 0]);
@@ -865,7 +922,7 @@
   function drawSlope() {
     const n = narrow();
     const m = { t: 40, r: n ? 62 : 120, b: 16, l: n ? 62 : 120 };
-    const f = frame("#slope", n ? 420 : 480, m);
+    const f = frame("#slope", n ? 380 : 400, m);
     const y = d3.scaleLinear().domain([0, Math.ceil(d3.max(movers, d => Math.max(d.ppg_before, d.ppg_after)) / 5) * 5]).range([f.h, 0]);
     const xL = 0, xR = f.w;
     f.g.append("g").attr("class", "axis").call(d3.axisLeft(y).ticks(6));
@@ -940,7 +997,7 @@
     ];
     const n = narrow();
     const m = { t: 30, r: 16, b: 40, l: n ? 8 : 260 };
-    const f = frame("#whisker", n ? 460 : 340, m);
+    const f = frame("#whisker", n ? 420 : 300, m);
     const x = d3.scaleLinear().domain([-4.5, 4.5]).range([0, f.w]);
     const y = d3.scaleBand().domain(rows.map(d => d.label)).range([0, f.h]).padding(0.4);
     if (!n) f.g.append("g").attr("class", "grid").attr("transform", `translate(0,${f.h})`).call(d3.axisBottom(x).ticks(9).tickSize(-f.h).tickFormat(""));
@@ -957,7 +1014,7 @@
     row.append("circle").attr("cx", d => x(d.v)).attr("r", 7).attr("fill", d => d.color).attr("stroke", "#fff").attr("stroke-width", 2)
       .on("mousemove", (e, d) => showTip(e, `<b>${d.label}</b><br>${signed(d.v)} points (95% interval ${signed(d.v - 1.96 * d.se)} to ${signed(d.v + 1.96 * d.se)})<br>${d.n} team-seasons`))
       .on("mouseleave", hideTip);
-    row.append("text").attr("class", "anno-strong").attr("x", d => n ? x(d.v + 1.96 * d.se) + 8 : x(d.v)).attr("y", n ? 4 : -11).attr("text-anchor", n ? "start" : "middle").text(d => signed(d.v));
+    row.append("text").attr("class", "anno-strong halo").attr("x", d => n ? x(d.v + 1.96 * d.se) + 8 : x(d.v)).attr("y", n ? 4 : -11).attr("text-anchor", n ? "start" : "middle").text(d => signed(d.v));
   }
 
   // ---------- 4c. What a transferred point is worth; push on the gap ----------
@@ -970,8 +1027,8 @@
       { grp: "At a mid-major", label: "Lost to a power program", short: "Lost to a power program", c: co.mid.out_power, color: C.mid },
       { grp: "At a mid-major", label: "Imported from a power program", short: "From a power program", c: co.mid.in_power, color: C.mid },
     ].map(d => ({ ...d, v: d.c[0], lo: d.c[0] - 1.96 * d.c[1], hi: d.c[0] + 1.96 * d.c[1], pm: 1.96 * d.c[1] }));
-    const n = narrow();
-    const rowH = n ? 58 : 46, grpH = 30;
+    const n = tight("#worth");
+    const rowH = n ? 54 : 40, grpH = 28;
     let yy = 0, last = null; const heads = [];
     rows.forEach(d => { if (d.grp !== last) { heads.push({ text: d.grp, y: yy + 20 }); yy += grpH; last = d.grp; } d.y = yy + rowH / 2 + (n ? 10 : 0); yy += rowH; });
     const plotH = yy;
@@ -1007,9 +1064,9 @@
   const pcr = D.push.push_running_total.capped, pc = D.push.push_on_gap_by_season.capped;
   d3.select("#push-note").text(`Predicted effect of cross-tier transfers alone on the power-minus-mid-major gap in ratings, from the exchange rates in section 4. A model estimate, not a measurement. With margins capped at 25 the pattern is the same, slightly smaller: ${signed(pc[2026], 2)} in 2025–26 and a running total of ${signed(pcr[2026], 1)}.`);
   function drawPush() {
-    const n = narrow();
+    const n = tight("#push");
     const rows = Object.keys(pu).map(k => ({ season: +k, push: pu[k], total: pr[k] }));
-    const f = frame("#push", 260, { t: 24, r: n ? 40 : 70, b: 30, l: 40 });
+    const f = frame("#push", 230, { t: 24, r: n ? 40 : 70, b: 30, l: 40 });
     const x = d3.scaleBand().domain(rows.map(d => d.season)).range([0, f.w]).padding(0.3);
     const y = d3.scaleLinear().domain([Math.min(-0.5, d3.min(rows, d => Math.min(d.push, d.total))), Math.max(...rows.map(d => d.total)) * 1.1]).nice().range([f.h, 0]);
     f.g.append("g").attr("class", "grid").call(d3.axisLeft(y).ticks(5).tickSize(-f.w).tickFormat(""));
@@ -1039,7 +1096,7 @@
   function drawPurdueTimeline() {
     const rows = D.purdue, n = narrow();
     const V = k => css.getPropertyValue("--" + k).trim();
-    const f = frame("#purdue-timeline", n ? 486 : 470, { t: n ? 44 : 28, r: n ? 6 : 150, b: 30, l: n ? 34 : 44 });
+    const f = frame("#purdue-timeline", n ? 440 : 410, { t: n ? 44 : 28, r: n ? 6 : 150, b: 30, l: n ? 34 : 44 });
     const h1 = f.h * 0.42, gap = 46, h2 = f.h - h1 - gap;
     const x = d3.scaleBand().domain(rows.map(d => d.season)).range([0, f.w]).padding(n ? 0.18 : 0.26);
     const y1 = d3.scaleLinear().domain([-14, 10]).range([h1, 0]);
@@ -1100,12 +1157,12 @@
     const ordered = [...groups.flatMap(([k, label]) => [{ header: label }, ...rows.filter(d => d.other_tier === k).sort((a, b) => b.ppg_before - a.ppg_before)]),
       { header: "Left Purdue for other power programs" }, ...outs.sort((a, b) => b.ppg_before - a.ppg_before)];
     const n = narrow();
-    const rowH = 26;
-    const f = frame("#purdue-imports", ordered.length * rowH + 40, { t: 10, r: 20, b: 30, l: n ? 150 : 320 });
+    const rowH = n ? 22 : 24;
+    const f = frame("#purdue-imports", ordered.length * rowH + 50, { t: 10, r: 20, b: 40, l: n ? 150 : 320 });
     const x = d3.scaleLinear().domain([0, 20]).range([0, f.w]);
     f.g.append("g").attr("class", "grid").attr("transform", `translate(0,${ordered.length * rowH})`).call(d3.axisBottom(x).ticks(4).tickSize(-ordered.length * rowH).tickFormat(""));
     f.g.append("g").attr("class", "axis").attr("transform", `translate(0,${ordered.length * rowH})`).call(d3.axisBottom(x).ticks(4));
-    f.g.append("text").attr("class", "anno").attr("x", f.w).attr("y", ordered.length * rowH + 28).attr("text-anchor", "end").text("Points per game");
+    f.g.append("text").attr("class", "anno").attr("x", f.w).attr("y", ordered.length * rowH + 38).attr("text-anchor", "end").text("Points per game");
     const g = f.g.selectAll("g.r").data(ordered).join("g").attr("class", "r").attr("transform", (d, i) => `translate(0,${i * rowH + rowH / 2})`);
     g.filter(d => d.header).append("text").attr("class", "halo").attr("x", -f.svg.attr("width") + f.w + 20 + 4).attr("y", 5).style("font", "600 14px var(--sans)").style("fill", C.ink).text(d => d.header);
     const p = g.filter(d => !d.header);
@@ -1212,8 +1269,8 @@
   }
   document.querySelectorAll("details.more").forEach(d => d.addEventListener("toggle", () => {
     if (!d.open) return;
-    if (d.querySelector("#waffle")) { d3.select("#waffle").selectAll("svg").remove(); waffleAnimate = false; drawWaffle(); }
-    if (d.querySelector("#strip")) drawStrip();
+    if (d.querySelector("#waffle")) { d3.select("#waffle").selectAll("svg").remove(); waffleAnimate = false; drawWaffle(); showPressed("#waffle-seasons"); }
+    if (d.querySelector("#strip")) { drawStrip(); showPressed("#strip-seasons"); }
     if (d.querySelector("#purdue-imports")) drawPurdueImports();
   }));
   drawAll();
