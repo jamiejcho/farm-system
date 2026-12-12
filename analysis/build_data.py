@@ -189,7 +189,7 @@ def star_movers(con) -> pd.DataFrame:
         join tier t on t.team_id = m.to_team and t.season = m.season
         where m.moved and m.from_tier = 'mid' and m.to_tier = 'power'
           and m.from_rank = 1 and m.from_points >= {STAR_MIN_POINTS}
-        order by m.season, ppg_before desc
+        order by m.season, ppg_before desc, m.name
     """).df()
 
 
@@ -380,7 +380,12 @@ def paradox(con) -> dict:
 def purdue(con) -> dict[str, pd.DataFrame]:
     seasons = con.execute(f"""
         select r.season, r.wins, r.losses, round(r.margin, 1) as margin,
-               round(m.transfer_share, 3) as transfer_share, round(m.returning_share, 3) as returning_share
+               round(m.transfer_share, 3) as transfer_share, round(m.returning_share, 3) as returning_share,
+               round(m.from_mid_share, 3) as from_mid_share,
+               round(m.transfer_share - m.from_mid_share, 3) as from_power_share,
+               -- Minutes from players with no D1 season the year before: mostly freshmen,
+               -- plus redshirts, players who sat out and arrivals from outside D1.
+               round(1 - m.transfer_share - m.returning_share, 3) as new_to_d1_share
         from team_results r left join roster_mix m using (season, team_id)
         where r.team_id = {PURDUE} order by season
     """).df()
@@ -394,7 +399,7 @@ def purdue(con) -> dict[str, pd.DataFrame]:
         join tier f on f.team_id = m.from_team and f.season = m.season - 1
         join tier t on t.team_id = m.to_team and t.season = m.season
         where m.moved and {PURDUE} in (m.from_team, m.to_team) and m.season >= {ERA_START}
-        order by m.season, direction, m.ppg_before desc
+        order by m.season, direction, m.ppg_before desc, m.name
     """).df()
     big_ten = con.execute(f"""
         select t.team, r.season, r.wins, r.losses, round(r.margin, 1) as margin,
@@ -405,8 +410,19 @@ def purdue(con) -> dict[str, pd.DataFrame]:
         join roster_mix m using (season, team_id)
         left join team_results r0 on r0.team_id = t.team_id and r0.season = t.season - 1
         where t.conf_id = {BIG_TEN} and t.season >= {ERA_START}
-        order by r.season, m.transfer_share desc
+        order by r.season, m.transfer_share desc, t.team
     """).df()
+    # What a Big Ten team's margin "should" be given last season's, fitted on every
+    # Big Ten team-season since 2021-22, so Purdue's seasons can be read against
+    # ordinary bounce-back (regression to the mean).
+    fit = big_ten.dropna(subset=["margin_last_season"])
+    c, _ = ols(fit[["margin_last_season"]].values, fit.margin.values)
+    big_ten["expected_margin"] = (c[0] + c[1] * big_ten.margin_last_season).round(1)
+    big_ten["vs_expected"] = (big_ten.margin - big_ten.expected_margin).round(1)
+    big_ten["margin_rank"] = big_ten.groupby("season").margin.rank(ascending=False, method="min").astype(int)
+    big_ten["teams_in_conf"] = big_ten.groupby("season").team.transform("count")
+    pu = big_ten[big_ten.team == "Purdue"][["season", "expected_margin", "vs_expected", "margin_rank", "teams_in_conf"]]
+    seasons = seasons.merge(pu, on="season", how="left")
     return {"purdue_seasons": seasons, "purdue_transfers": transfers, "big_ten_roster_mix": big_ten}
 
 
@@ -494,6 +510,11 @@ def talent_exchange(con) -> pd.DataFrame:
     sent_up: points the mid-to-power transfers scored at their mid-major the season before.
     got_back: points the power-to-mid transfers scored at their new mid-major.
     Both are measured in mid-major games, so they are comparable.
+
+    Season totals are distorted when one of the two seasons is short: 2020-21
+    (COVID-19) averaged about 21 games per mid-major against 28-30 in other
+    seasons, which shrinks the points sent up into 2021-22. The per-game version
+    (each player's points per game, summed) is not affected, so the site uses it.
     """
     exchange = con.execute("""
         select season,
@@ -501,6 +522,8 @@ def talent_exchange(con) -> pd.DataFrame:
                count(*) filter (where from_tier = 'power' and to_tier = 'mid') as players_down,
                sum(from_points) filter (where from_tier = 'mid' and to_tier = 'power')::int as points_sent_up,
                sum(to_points) filter (where from_tier = 'power' and to_tier = 'mid')::int as points_got_back,
+               round(sum(ppg_before) filter (where from_tier = 'mid' and to_tier = 'power'), 1) as ppg_sent_up,
+               round(sum(ppg_after) filter (where from_tier = 'power' and to_tier = 'mid'), 1) as ppg_got_back,
                round(avg(ppg_before) filter (where from_tier = 'power' and to_tier = 'mid'), 1) as down_ppg_before,
                round(avg(ppg_after) filter (where from_tier = 'power' and to_tier = 'mid'), 1) as down_ppg_after
         from moves where moved and season >= 2018
@@ -512,6 +535,7 @@ def talent_exchange(con) -> pd.DataFrame:
     """).df()
     return (exchange.merge(mid_points, on="season")
             .assign(got_back_per_point_sent=lambda d: (d.points_got_back / d.points_sent_up).round(2),
+                    got_back_per_ppg_sent=lambda d: (d.ppg_got_back / d.ppg_sent_up).round(2),
                     pct_sent_up=lambda d: (100 * d.points_sent_up / d.mid_points_season_before).round(1),
                     pct_got_back=lambda d: (100 * d.points_got_back / d.mid_points_season_before).round(1)))
 
@@ -604,6 +628,60 @@ def robustness(con, ratings: pd.DataFrame) -> dict:
             "left_d1": [round(float(c[3]), 2), round(float(s[3]), 2)],
         },
         "gap_fixed_membership": {"teams": int(len(keep)), "by_season": {int(k): float(v) for k, v in fixed_gap.items()}},
+    }
+
+
+def page_checks(con) -> dict:
+    """Numbers quoted on the page that no table above holds: transfer shares by tier,
+    and the star exodus under a Power Four tier and two other definitions of a star."""
+    shares = con.execute("""
+        select m.season, t.tier, avg(m.transfer_share) as avg_transfer_share
+        from roster_mix m join tier t using (season, team_id) group by all
+        union all
+        select season, 'all D1', avg(transfer_share) from roster_mix group by all
+    """).df()
+    latest = shares[shares.season == shares.season.max()].sort_values("tier")
+    power4 = (2, 7, 8, 23)  # ACC, Big Ten, Big 12, SEC
+    p4 = ", ".join(map(str, power4))
+    star_defs = {
+        "leading scorer, 250+ points (main definition)": f"s.scoring_rank = 1 and s.points >= {STAR_MIN_POINTS}",
+        "top-two scorer, 12+ points a game": "s.scoring_rank <= 2 and s.points / s.games >= 12",
+        "any player, 15+ points and 20+ minutes a game": "s.points / s.games >= 15 and s.minutes / s.games >= 20",
+    }
+    exodus = {}
+    for label, where in star_defs.items():
+        for tiering, is_power in [("six power conferences", "{t}.tier = 'power'"),
+                                  ("Power Four only", f"{{t}}.conf_id in ({p4})")]:
+            d = con.execute(f"""
+                select s.season + 1 as season, count(*) as stars,
+                       round(100.0 * avg(coalesce(m.moved, false)::int), 1) as pct_moved,
+                       round(100.0 * avg(coalesce(m.moved and {is_power.format(t='nt')}, false)::int), 1) as pct_moved_up
+                from player_season s
+                left join moves m on m.athlete_id = s.athlete_id and m.season = s.season + 1
+                left join tier nt on nt.team_id = m.to_team and nt.season = m.season
+                where {where} and not ({is_power.format(t='s')})
+                  and s.season < (select max(season) from player_season)
+                group by all order by season
+            """).df()
+            exodus[f"{label} | {tiering}"] = {int(r.season): {"stars": int(r.stars), "pct_moved": float(r.pct_moved),
+                                                              "pct_moved_up": float(r.pct_moved_up)}
+                                              for r in d.itertuples() if r.season in (2018, 2026)}
+    games = con.execute("""
+        select r.season, round(avg(r.games), 1) as games
+        from team_results r join tier t using (season, team_id)
+        where t.tier = 'mid' and r.season >= {first} group by all order by r.season
+    """.format(first=FIRST_PLAYER_SEASON)).df()
+    star_points = con.execute(f"""
+        select count(*) as players, round(avg(from_points)) as mean_points, round(median(from_points)) as median_points
+        from moves
+        where moved and from_tier = 'mid' and to_tier = 'power' and from_rank = 1 and from_points >= {STAR_MIN_POINTS}
+          and season >= {ERA_START} and games_after >= 10
+    """).df().iloc[0]
+    return {
+        "mid_major_games_per_team": {int(r.season): float(r.games) for r in games.itertuples()},
+        "called_up_star_points_season_before": {k: int(v) for k, v in star_points.items()},
+        "avg_transfer_share_latest": {r.tier: round(float(r.avg_transfer_share), 3) for r in latest.itertuples()},
+        "star_exodus_by_definition": exodus,
     }
 
 
@@ -715,6 +793,7 @@ def main() -> None:
     findings = paradox(con)
     findings["robustness"] = robustness(con, ratings)
     findings["transfer_push"] = transfer_push(con)
+    findings["page_checks"] = page_checks(con)
     findings["definitions"] = {
         "power_conference_ids": list(POWER_CONF_IDS),
         "first_player_season": FIRST_PLAYER_SEASON,

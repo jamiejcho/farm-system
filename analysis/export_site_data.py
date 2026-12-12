@@ -57,6 +57,7 @@ def main() -> None:
         "robust": findings["robustness"],
         "adjusted": findings["adjusted_change_by_group"],
         "push": findings["transfer_push"],
+        "checks": findings["page_checks"],
         "purdue": records(read("purdue_seasons").query("season >= 2017")),
         "purdueTransfers": records(read("purdue_transfers")),
         "bigTen": records(big_ten),
