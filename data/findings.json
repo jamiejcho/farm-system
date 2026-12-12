@@ -522,20 +522,20 @@
     "importer_team_seasons": 111,
     "mid_major_loss_vs_keeping": 3.72,
     "mid_major_loss_ci95": [
-      2.58,
-      4.81
+      2.61,
+      4.87
     ],
     "power_gain_from_import": 0.51,
     "power_gain_ci95": [
-      -0.95,
-      2.0
+      -0.91,
+      1.91
     ],
     "loss_minus_gain": 3.21,
     "loss_minus_gain_ci95": [
-      1.36,
-      5.09
+      1.39,
+      5.1
     ],
-    "share_of_resamples_loss_over_twice_gain": 0.949,
+    "share_of_resamples_loss_over_twice_gain": 0.96,
     "bootstrap_resamples": 5000
   },
   "called_up_eligibility": {

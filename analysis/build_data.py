@@ -767,8 +767,9 @@ def trade_test(con, n_boot: int = 5000) -> dict:
     whose star was called up (shared slope on last season's margin, as in
     paradox()). A called-up star played the next season, so she had a season
     left; "kept" is the natural counterfactual. Power side: importers vs
-    non-importers, controlling for last season's margin. Team-seasons are
-    resampled with replacement (fixed seed) for 95% intervals.
+    non-importers, controlling for last season's margin. Teams are resampled
+    with replacement (all of a team's seasons together, fixed seed) for 95%
+    intervals.
     """
     fate = con.execute(f"""
         with fate as (
@@ -779,7 +780,7 @@ def trade_test(con, n_boot: int = 5000) -> dict:
             left join moves m on m.athlete_id = s.athlete_id and m.season = s.season + 1
             where s.tier = 'mid' and s.scoring_rank = 1 and s.points >= {STAR_MIN_POINTS}
               and s.season between {ERA_START - 1} and (select max(season) - 1 from player_season))
-        select fate, r0.margin as mb, r1.margin as ma from fate
+        select fate.team_id, fate, r0.margin as mb, r1.margin as ma from fate
         join team_results r0 on r0.team_id = fate.team_id and r0.season = fate.season
         join team_results r1 on r1.team_id = fate.team_id and r1.season = fate.season + 1
         order by fate.season, fate.team_id
@@ -810,11 +811,19 @@ def trade_test(con, n_boot: int = 5000) -> dict:
         X = np.column_stack([np.ones(len(df)), df.imported.astype(float), df.mb])
         return float(np.linalg.lstsq(X, df.ma.values, rcond=None)[0][1])
 
+    # Resample whole teams (each team appears in up to five seasons).
+    def by_team(df: pd.DataFrame):
+        teams = df.team_id.unique()
+        rows = {t: np.flatnonzero(df.team_id.values == t) for t in teams}
+        return teams, rows
+
     rng = np.random.default_rng(2026)
+    ft, fr = by_team(fate)
+    it, ir = by_team(imp)
     ls, gs = [], []
     for _ in range(n_boot):
-        ls.append(loss(fate.iloc[rng.integers(0, len(fate), len(fate))]))
-        gs.append(gain(imp.iloc[rng.integers(0, len(imp), len(imp))]))
+        ls.append(loss(fate.iloc[np.concatenate([fr[t] for t in rng.choice(ft, len(ft))])]))
+        gs.append(gain(imp.iloc[np.concatenate([ir[t] for t in rng.choice(it, len(it))])]))
     ls, gs = np.array(ls), np.array(gs)
     ci = lambda a: [round(float(v), 2) for v in np.percentile(a, [2.5, 97.5])]
     l0, g0 = loss(fate), gain(imp)
