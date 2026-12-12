@@ -268,8 +268,8 @@
         <h2>The short answer</h2>
         <ol>
           <li><b>Yes, and a lopsided one.</b> 1 in 8 mid-major stars is now called up to a power program, where she scores about half as much.</li>
-          <li><b>Mid-majors come out behind on the trade.</b> A call-up costs a mid-major as much as losing her star any other way, about 3.7 points a game against keeping her, while the power program gains too little to measure.</li>
-          <li><b>For Purdue: sign proven scorers, and plan for half their points.</b> Across the Big Ten and nationally, a mid-major import keeps about half her scoring, so a 10-point power-program transfer projects like a 17-point mid-major star.</li>
+          <li><b>Mid-majors come out behind on the trade.</b> A mid-major whose star is called up does about 3.7 points a game worse than one that keeps her, the same as losing her any other way, while the power program gains too little to measure.</li>
+          <li><b>For Purdue: from mid-majors, sign proven scorers and plan for half their points.</b> Across the Big Ten and nationally, a mid-major import keeps about half her scoring while a power-program transfer keeps about all of hers on average, so a 10-point power transfer projects like a 17-point mid-major star.</li>
         </ol>
         <p class="byline">By Jamie Youngjin Cho · Boiler Up, Hammer Data Challenge 2026</p>
       </div>
@@ -396,7 +396,7 @@
       <p class="callout-title">What Purdue's record suggests</p>
       <ol>
         <li><b>From mid-majors, sign scorers and plan for half their points.</b> Purdue's four imports who had averaged 15+ gave it about 9 a game (16.5 → 9.0) and three played 20+ minutes; its six other mid-major imports gave about 4. Both match the Big Ten and national rates above.</li>
-        <li><b>On scoring alone, a 10-point power-program transfer is worth about a 17-point mid-major star.</b> By the national projection, both score about 9 points a game at a power program like Purdue, give or take 4 to 5. Purdue's five went from 7.2 to 9.5 points a game, and four of five scored more.</li>
+        <li><b>On scoring alone, a 10-point power-program transfer is worth about a 17-point mid-major star.</b> By the national projection, both score about 9 points a game at a power program like Purdue, give or take about 5. Purdue's five went from 7.2 to 9.5 points a game, and four of five scored more.</li>
         <li><b>The players Purdue loses keep most of their scoring; its mid-major imports keep half.</b> The 10 who left for other power programs scored 73 points a game combined for Purdue and 70 at their new schools (only 4 of 10 scored more; one had scored no points the season before). Its 10 mid-major imports went from 120 to 61. Two departures were Purdue's leading scorer: Kayana Traylor (left after 2020–21, before Gearlds arrived) and Rashunda Jones (left after 2024–25).</li>
       </ol>
       <p class="note">Purdue's own numbers are small (15 players in, 10 out to power programs); the rates above come from all 977 transfers into power programs since 2021–22. Scoring only, and the data has no NIL or revenue-sharing figures, so it can't say what each kind of transfer costs.</p>
@@ -563,7 +563,7 @@
     <h2>Mid-majors come out behind on the trade; no one clearly comes out ahead</h2>
     <div class="verdict-grid">
       <p><b>The players</b> trade a starring role for a season on a bigger stage, for most, likely their last in D1. NIL money isn't in the data, so whether it pays is theirs to judge.</p>
-      <p><b>The mid-majors</b> lose their stars more often and get back about half the scoring they send up; the bench players sent down are a partial refill.</p>
+      <p><b>The mid-majors</b> lose their stars more often and, in 2025–26, got back about half the scoring they sent up; the bench players sent down are a partial refill.</p>
       <p><b>The power programs</b> may gain slightly, but the data can't confirm it, and no single program visibly gains from one import.</p>
       <p><b>Purdue</b> got its best portal returns from proven mid-major scorers and power-program transfers, the same pattern as the rest of the Big Ten, and twice lost its leading scorer to another power program.</p>
       <p><b>Fans</b> should expect few mid-major Sweet 16 runs while the gap at the top holds.</p>
@@ -1382,7 +1382,7 @@
     d3.select("#calc-proj").text(fmt(P.y));
     d3.select("#calc-range").text(`${fmt(P.lo)} to ${fmt(P.hi)}`);
     const above = v > PM[tier].max_ppg_before;
-    d3.select("#calc-note").text(`Projection from every transfer into a power program since 2021–22 who played at least 10 games (${PM.mid.players} from mid-majors, ${PM.power.players} from power programs), one straight line per origin. About 8 in 10 of those transfers land inside the range, which is the same width at every level; the line explains about a quarter of the variation, because role, fit and injuries matter too.` +
+    d3.select("#calc-note").text(`Projection from every transfer into a power program since 2021–22 who played at least 10 games (${PM.mid.players} from mid-majors, ${PM.power.players} from power programs), one straight line per origin. About 8 in 10 of those transfers land inside the range, which is the same width at every level; the line explains about a quarter of the variation, because role, fit and injuries matter too. Purdue's own players are part of the national fit.` +
       (above ? " (above the highest scorer in the data; treat as a rough guide)" : ""));
     const summary = `${tierName[tier]}, ${fmt(v)} points a game last season: about ${fmt(P.y)} expected in her first season at a power program, likely range ${fmt(P.lo)} to ${fmt(P.hi)}. ${tierName[other]}: about ${fmt(O.y)}.`;
     d3.select("#calc").attr("aria-label", "Range chart. " + summary + " " + calcFitSummary());
