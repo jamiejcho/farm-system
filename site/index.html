@@ -260,9 +260,9 @@
       <div class="short-answer">
         <h2>The short answer</h2>
         <ol>
-          <li><b>Yes, and a lopsided one.</b> One in four mid-major stars now changes teams, and one in eight is called up to a power program, where she scores about half as much.</li>
-          <li><b>Mid-majors lose more than power programs gain.</b> A called-up star barely moves her new team; by our model, her old team's loss is at least twice the new team's gain. The gap between the tiers jumped in 2022–23, and transfers explain little of that jump.</li>
-          <li><b>Purdue has done best with mid-major scorers and power-program transfers</b>, not mid-major role players, though the groups are small.</li>
+          <li><b>Yes, and a lopsided one.</b> One in eight mid-major stars is now called up to a power program, where she scores about half as much.</li>
+          <li><b>Mid-majors lose more than power programs gain.</b> A called-up star barely helps her new team but costs her old one more: by our estimate, at least twice as much. The gap between the tiers jumped in 2022–23, and transfers explain little of that jump.</li>
+          <li><b>Purdue has done best with mid-major scorers and power-program transfers</b> (groups of just 4 and 5 players), not mid-major role players.</li>
         </ol>
         <p class="byline">By Jamie Youngjin Cho · Boiler Up, Hammer Data Challenge 2026</p>
       </div>
@@ -429,7 +429,7 @@
         <p class="note">Mid-major stars and their teams, and power programs, 2021–22 to 2025–26. Each row is that group's average change in margin from one season to the next, adjusted with a shared regression term for the previous season's margin.</p>
       </div>
       <div class="prose">
-        <p><b>Teams that lose a star drop about 1.8 points of margin however she leaves</b> (the data can't tell the three ways apart); teams that keep her improve by about as much. <b>So the difference is mainly in how often stars are taken.</b> For mid-majors as a group, a sideways move is one team's loss and another's gain; the drain is the 1 in 8 stars called up (33 of 277 in 2025–26).</p>
+        <p><b>Teams that lose a star drop about 1.8 points of margin however she leaves</b> (the data can't tell the three ways apart); teams that keep her improve by about as much. <b>So the difference is mainly in how often stars are taken.</b> For mid-majors as a group, a sideways move is one team's loss and another's gain; the drain is the 1 in 8 stars called up (33 of 277 in 2025–26). For most it is a season, not a career: 62% of stars called up from 2021–22 to 2024–25 played one season at the power program and then left D1, so a call-up usually costs the mid-major what was likely her final season. The data has no class years, so it can't say how many had more eligibility left.</p>
       </div>
     </div>
     <details class="more">
@@ -484,7 +484,7 @@
 <section id="gap">
   <div class="wrap">
     <p class="num"><span class="n">5</span>The gap</p>
-    <h2>The gap stepped up in 2022–23, and transfers explain only part of it</h2>
+    <h2>The gap stepped up in 2022–23; transfers explain little of it</h2>
     <div class="figure">
       <p class="fig-title">The gap stepped up in 2022–23; with blowouts capped, it has eased since</p>
       <div class="legend">
@@ -540,12 +540,13 @@
       <p>Expected win rate comes from each game's difference in regular-season ratings, standing in for a seed-adjusted check (the data has no seeds). Games are treated as neutral, though top seeds often host early rounds, so it's a little generous to mid-majors. UConn is counted as a power program throughout (see Method).</p>
     </details>
     <div class="prose">
-      <h3>How much of the gap do transfers explain? Little of the jump, a growing push since</h3>
-      <p>Using the exchange rates from section 4, every cross-tier move nudges the gap, and because about 80% of a team's rating carries over to the next season, the nudges stack.</p>
+      <h3>How much of the gap do transfers explain? Little of it</h3>
+      <p>A model of each team's rating, using the exchange rates from section 4, puts the transfers' push on the gap in 2022–23 at about a quarter of a point, against a jump of 3.7 (2.5 capped). One candidate for the rest is the surge of attention and money that flowed mostly to power programs. The model's push grows after that, to about 1.3 points in 2025–26, but it predicts more widening than happened (about 2.3 points from 2022–23 to 2025–26, against an actual 1.1, and widening where the capped gap shrank), so it overstates what transfers do.</p>
     </div>
-    <div class="duo">
+    <details class="more wide">
+      <summary>Model estimate: the transfers' push on the gap, season by season</summary>
       <div class="figure">
-        <p class="fig-title">By the model, an upper bound: transfers add a growing push to the gap, but little of the 2022–23 jump</p>
+        <p class="fig-title">Model estimate: the transfers' push on the gap</p>
         <div class="legend">
           <span><i style="background:var(--power)"></i>That season's push</span>
           <span><i class="line" style="background:var(--ink)"></i>Running total, with earlier pushes carried over</span>
@@ -553,13 +554,7 @@
         <div class="chart" id="push" role="img" aria-label="Column chart with a line, 2017–18 to 2025–26. The model's push on the gap from each season's cross-tier transfers is about zero until 2021–22, then 0.25, 0.65, 0.75 and 1.34 points. The running total reaches about 2.4 points in 2025–26."></div>
         <p class="note" id="push-note"></p>
       </div>
-      <div class="prose">
-        <p><b>Little of the 2022–23 step:</b> by the model, the transfers' push that season was about a quarter of a point, against a jump of 3.7 (2.5 capped). One candidate for the rest is the surge of attention and money that flowed mostly to power programs. <b>A growing push since:</b> about 1.3 points in 2025–26, as more players cross and each move takes more from the mid-major than it adds to the power program. <b>But treat it as an upper bound:</b> the model predicts about 2.3 points of widening from 2022–23 to 2025–26, against an actual 1.1. It is a model estimate, not a measurement.</p>
-      </div>
-    </div>
-    <details class="more">
-      <summary>How sure is this?</summary>
-      <p>With margins capped, the actual gap shrank 1.1 points from 2022–23 to 2025–26, while the model still predicts widening (about +1.9 capped). Either the model overstates what transfers do, or something else has been pulling the tiers back together, or both. It also isn't a controlled experiment: teams choose their transfers, and programs on the rise or with new coaches recruit more of them, so some of what it credits to transfers may belong to whatever drew them. The push and running total are shown without intervals; they inherit the uncertainty of the exchange rates in section 4. The 2021–22 push uses points from the shortened 2020–21 season, so it is understated.</p>
+      <p>How the model works: every cross-tier move nudges the gap by the exchange rates in section 4, and because about 80% of a team's rating carries over to the next season, the nudges stack. With margins capped, the actual gap shrank 1.1 points from 2022–23 to 2025–26, while the model still predicts widening (about +1.9 capped). Either the model overstates what transfers do, or something else has been pulling the tiers back together, or both. It also isn't a controlled experiment: teams choose their transfers, and programs on the rise or with new coaches recruit more of them, so some of what it credits to transfers may belong to whatever drew them. The push and running total are shown without intervals; they inherit the uncertainty of the exchange rates in section 4. The 2021–22 push uses points from the shortened 2020–21 season, so it is understated.</p>
     </details>
   </div>
 </section>
@@ -1261,17 +1256,19 @@
     waffleAnimate = false;
     // Charts inside closed <details> have no width yet: draw them when opened.
     const shown = id => document.querySelector(id).clientWidth > 0;
-    drawHero(); drawExodusLine(); drawGapLine(); drawTourney(); drawSlope(); drawWhisker(); drawExchange(); drawPush(); drawWorth();
+    drawHero(); drawExodusLine(); drawGapLine(); drawTourney(); drawSlope(); drawWhisker(); drawExchange(); drawWorth();
     drawPurdueTimeline(); drawPurdueScorecard();
     if (shown("#waffle")) drawWaffle();
     if (shown("#strip")) drawStrip();
     if (shown("#purdue-imports")) drawPurdueImports();
+    if (shown("#push")) drawPush();
   }
   document.querySelectorAll("details.more").forEach(d => d.addEventListener("toggle", () => {
     if (!d.open) return;
     if (d.querySelector("#waffle")) { d3.select("#waffle").selectAll("svg").remove(); waffleAnimate = false; drawWaffle(); showPressed("#waffle-seasons"); }
     if (d.querySelector("#strip")) { drawStrip(); showPressed("#strip-seasons"); }
     if (d.querySelector("#purdue-imports")) drawPurdueImports();
+    if (d.querySelector("#push")) drawPush();
   }));
   drawAll();
   let lastW = window.innerWidth, timer;
