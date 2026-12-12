@@ -360,7 +360,7 @@
   <div class="dateline"><div class="wrap"><span>West Lafayette, Ind.</span><span>Purdue · Big Ten</span></div></div>
   <div class="wrap">
     <p class="num"><span class="n">3</span>Close to home</p>
-    <h2>Purdue's best portal bets: mid-major scorers and power-program transfers, not mid-major role players</h2>
+    <h2>Purdue's best portal bets: proven scorers and power transfers</h2>
     <div class="prose">
       <p><b>Purdue sits in the middle of the ladder:</b> it imports mid-major players and loses its own to other power programs. It leans on the portal harder than most: transfers played 45% of its 2025–26 minutes, third of 18 in the Big Ten. The portal era began with a new staff: Katie Gearlds took over in September 2021.</p>
       <p><b>Which transfers paid off?</b> Three of Purdue's four mid-major scorers (15+ points a game) became rotation regulars, at about half their old scoring, the same drop called-up stars show nationally. Mid-major role players mostly fell out of the rotation. Power-program transfers did about as well as the scorers, and four of five scored more at Purdue. The players Purdue lost to other power programs kept scoring at their new schools.</p>
@@ -389,7 +389,7 @@
         <p class="callout-title">What Purdue's record suggests</p>
         <ol>
           <li><b>From mid-majors, buy scorers and plan for half their points.</b> Mid-major players who averaged 15+ gave Purdue about 9 a game (16.5 → 9.0; nationally the typical called-up star goes 15.8 → 8.3). Role players gave about 4.</li>
-          <li><b>Power-program transfers have done best so far.</b> Five players, mostly lower scorers given bigger roles, went from 7.2 to 9.5 points a game, four of them in the rotation, and the two seasons with the most power-program minutes (2021–22 and 2025–26) beat the Big Ten expectation by the most. Nationally, though, transfer share shows no detectable link to margin, so this is a lead to test.</li>
+          <li><b>Power-program transfers have done about as well as the scorers.</b> Five players, mostly lower scorers given bigger roles, went from 7.2 to 9.5 points a game, four of them in the rotation, and the two seasons with the most power-program minutes (2021–22 and 2025–26) beat the Big Ten expectation by the most. Nationally, though, transfer share shows no detectable link to margin, so this is a lead to test.</li>
           <li><b>As a group, the players Purdue loses keep scoring; its mid-major imports halve theirs.</b> The 10 who left for other power programs, including its leading scorer twice (Kayana Traylor in 2021, Rashunda Jones in 2025), scored 73 points a game combined for Purdue and about as much (70) at their new schools, though only 4 of 10 scored more. Its 10 mid-major imports went from 120 to 61.</li>
         </ol>
         <p class="note">Five seasons, 15 players in and 10 out to power programs: patterns worth testing, not proof. The data has no NIL or revenue-sharing figures, so it can't say what each kind of transfer costs.</p>
@@ -448,7 +448,7 @@
         <span><i style="background:var(--mid)"></i>Got back: points a game, at their new mid-major, of transfers from power programs</span>
       </div>
       <div class="chart" id="exchange" role="img" aria-label="Paired column chart, 2017–18 to 2025–26, of points per game summed over every transferring player. Sent up rises from about 70 to about 1,230; got back rises to about 750 in 2022–23 and then falls to about 590. Mid-majors got back 1.26 points per point sent in 2021–22, 0.98 in 2022–23, 0.68 in 2023–24, 0.70 in 2024–25 and 0.48 in 2025–26."></div>
-      <p class="note">All D1 transfers between tiers, not only stars. Each player's points per game, summed (each player counts equally). Before 2021–22 only a few dozen players a year crossed tiers, so the ratio jumps around.</p>
+      <p class="note">All D1 transfers between tiers, not only stars. Each player's points per game, summed (each player counts equally). Players sent up are counted at their old mid-major, before the drop most suffer after moving; players coming back are counted at their new mid-major, so this is the trade as the mid-majors see it. Before 2021–22 only a few dozen players a year crossed tiers, so the ratio jumps around.</p>
     </div>
     <details class="more">
       <summary>The numbers behind the trade</summary>
@@ -486,7 +486,7 @@
     <p class="num"><span class="n">5</span>The gap</p>
     <h2>The gap stepped up in 2022–23, and transfers explain only part of it</h2>
     <div class="figure">
-      <p class="fig-title">The gap stepped up in 2022–23 and stayed there</p>
+      <p class="fig-title">The gap stepped up in 2022–23; with blowouts capped, it has eased since</p>
       <div class="legend">
         <span><i class="line" style="background:var(--ink)"></i>Average power team minus average mid-major</span>
         <span><i class="line" style="background:var(--down)"></i>Same, with margins capped at 25</span>
@@ -545,7 +545,7 @@
     </div>
     <div class="duo">
       <div class="figure">
-        <p class="fig-title">By the model, transfers add a growing push to the gap, but little of the 2022–23 jump</p>
+        <p class="fig-title">By the model, an upper bound: transfers add a growing push to the gap, but little of the 2022–23 jump</p>
         <div class="legend">
           <span><i style="background:var(--power)"></i>That season's push</span>
           <span><i class="line" style="background:var(--ink)"></i>Running total, with earlier pushes carried over</span>
@@ -903,7 +903,7 @@
     f.g.append("g").attr("class", "axis").call(d3.axisLeft(y).ticks(4).tickFormat(d3.format(",")));
     f.g.append("g").attr("class", "axis").attr("transform", `translate(0,${f.h})`)
       .call(d3.axisBottom(x).tickFormat(d => n ? "'" + String(d).slice(2) : seasonLabel(d)));
-    if (!n) f.g.append("text").attr("class", "anno").attr("x", -46).attr("y", -20).text("Points a game");
+    if (!n) f.g.append("text").attr("class", "anno").attr("x", -46).attr("y", -20).text("Combined points a game (sum over players)");
     const g = f.g.selectAll("g.s").data(rows).join("g").attr("class", "s").attr("transform", d => `translate(${x(d.season)},0)`);
     [["up", "ppg_sent_up", C.power], ["back", "ppg_got_back", C.mid]].forEach(([k, key, c]) =>
       g.append("rect").attr("x", xi(k)).attr("width", xi.bandwidth()).attr("y", d => y(d[key])).attr("height", d => f.h - y(d[key])).attr("fill", c));
