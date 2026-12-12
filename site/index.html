@@ -170,6 +170,8 @@
     .calc-out { grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; }
     .calc-out > b { font-size: 48px; grid-row: span 2; }
   }
+  /* Second calculator panel: Purdue's transfers plotted against the national projection lines. */
+  .calc-sub { font: 600 15px/1.35 var(--sans); margin: 14px 0 2px; padding-top: 12px; border-top: 1px solid var(--rule); }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   details.more { max-width: 680px; margin: 2px 0 14px; border-top: 1px solid var(--rule); padding-top: 10px; }
   details.more > summary { font: 600 15px/1.4 var(--sans); color: var(--ink); cursor: pointer; list-style: none; padding: 2px 0; }
@@ -386,6 +388,8 @@
       </div>
       <p class="sr-only" id="calc-live" aria-live="polite"></p>
       <div class="chart" id="calc" role="img"></div>
+      <p class="calc-sub" id="calc-fit-title">Purdue's 15 transfers against the national projection</p>
+      <div class="chart" id="calc-fit" role="img"></div>
       <p class="note" id="calc-note"></p>
     </div>
     <div class="callout">
@@ -1016,11 +1020,6 @@
     });
     return lines;
   }
-  // Small reference marks for averages of a comparison group: a vertical ink tick, or a hollow ink diamond.
-  function refMark(sel, shape, cx, cy) {
-    if (shape === "tick") return sel.append("line").attr("x1", cx).attr("x2", cx).attr("y1", cy - 6).attr("y2", cy + 6).attr("stroke", C.ink).attr("stroke-width", 2);
-    return sel.append("path").attr("d", `M${cx},${cy - 5}L${cx + 5},${cy}L${cx},${cy + 5}L${cx - 5},${cy}Z`).attr("fill", "#fff").attr("stroke", C.ink).attr("stroke-width", 1.5);
-  }
   // Before -> after dumbbells on a shared points axis. rows: {label, before, after, color, edge, lines[], side[]}.
   function drawDumbbells(id, rows, opts) {
     const n = tight(id);
@@ -1031,7 +1030,7 @@
     const m = { t: 26, r: 14 + sideW, l: 10 };
     const w = W - m.l - m.r;
     const x = d3.scaleLinear().domain(opts.domain).range([0, w]);
-    // Key: hollow = season before, filled = the season after; then any reference marks (opts.refs), wrapping to the width.
+    // Key: hollow = season before, filled = the season after, wrapping to the width.
     const key = svg.append("g").attr("transform", `translate(${m.l},12)`);
     let kx = 0, ky = 0;
     const keyItem = (draw, label, cls = "anno") => {
@@ -1045,11 +1044,6 @@
     const noMark = () => {};
     keyItem(k => k.append("circle").attr("r", 5).attr("fill", "#fff").attr("stroke", C.muted).attr("stroke-width", 2), opts.keyBefore);
     keyItem(k => k.append("circle").attr("r", 5).attr("fill", C.ink), opts.keyAfter);
-    if (opts.refs) {
-      kx = 0; ky += 18;
-      if (opts.refsLead) { keyItem(noMark, opts.refsLead); if (n) { kx = 0; ky += 18; } }
-      opts.refs.forEach(rf => keyItem(k => refMark(k, rf.shape, 0, 0), rf.label));
-    }
     m.t = 26 + ky;
     const g = svg.append("g").attr("transform", `translate(${m.l},${m.t})`);
     let yy = 14;
@@ -1065,13 +1059,7 @@
       r.append("circle").attr("cx", x(d.after)).attr("cy", cy).attr("r", 6.5).attr("fill", d.color).attr("stroke", d.edge && d.edge !== d.color ? d.edge : "#fff").attr("stroke-width", 1.5);
       [[lo, "end", -10], [hi, "start", 10]].forEach(([v, anchor, dx]) => r.append("text").attr("class", "anno-strong").attr("x", x(v) + dx).attr("y", cy + 4.5)
         .attr("text-anchor", anchor).style("font-size", "13px").text(v.toFixed(1)));
-      // Reference marks (same group elsewhere) on a rail just under the dumbbell, on the same axis.
       let ly = cy + 26;
-      if (d.refs && d.refs.length) {
-        const ry = cy + 18;
-        d.refs.slice().sort((a, b) => (a.shape === "tick") - (b.shape === "tick")).forEach(rf => refMark(r, rf.shape, x(rf.value), ry));
-        ly += 12;
-      }
       const extra = n && opts.side ? [d.side.join(" · "), ...d.lines] : d.lines;
       extra.forEach((t, i) => {
         const tx = r.append("text").attr("class", "anno").attr("x", 0).attr("y", ly).style("fill", i === 0 && n && opts.side ? C.ink : null).text(t);
@@ -1358,21 +1346,19 @@
       const last = d => d.name.split(" ").slice(-1)[0];
       const side = [`${rot} of ${r.length} played 20+ min${dir === "out" ? " there" : ""}`];
       if (c === C.power) side.push(`${more} of ${r.length} scored more`);
-      // Incoming groups: the same group's first-season average in the rest of the Big Ten and across all power programs.
+      // Incoming groups: the same group's first-season average in the rest of the Big Ten and across all power programs (tooltip only).
       const refs = dir === "in" ? refSets.map(([set, shape]) => {
         const p = D.portal.find(q => q.set === set && q.group === refGroup[gi]);
         return { set, shape, value: p.ppg_after, before: p.ppg_before, n: p.players };
       }) : [];
       const refTip = refs.map(q => `<br>${q.set}: ${q.before.toFixed(1)} → ${q.value.toFixed(1)} (${q.n} players)`).join("");
       return { label: `${t} · ${r.length} players`, before, after, color: c, edge: c === C["mid-light"] ? C.mid : c,
-        lineOpacity: c === C["mid-light"] ? 1 : 0.5, side, lines: [r.map(last).join(", ")], refs,
+        lineOpacity: c === C["mid-light"] ? 1 : 0.5, side, lines: [r.map(last).join(", ")],
         tip: `<b>${t}</b><br>average points a game, ${dir === "in" ? "before → at Purdue" : "for Purdue → at the new school"}: ${before.toFixed(1)} → ${after.toFixed(1)}<br>${side.join("<br>")}${refTip}` };
     });
-    drawDumbbells("#purdue-scorecard", rows, { domain: [0, 20], side: true, keyBefore: "Season before", keyAfter: "First season at the new school", axis: "Average points a game",
-      refsLead: "Same group, first season:", refs: refSets.map(([label, shape]) => ({ label, shape })) });
+    drawDumbbells("#purdue-scorecard", rows, { domain: [0, 20], side: true, keyBefore: "Season before", keyAfter: "First season at the new school", axis: "Average points a game" });
     d3.select("#purdue-scorecard").attr("aria-label", "Dumbbell chart of Purdue's transfers, average points a game the season before and in the first season at the new school: " +
-      rows.map(r => `${r.label}, ${r.before.toFixed(1)} to ${r.after.toFixed(1)}, ${r.side.join(", ")}` +
-        r.refs.map(q => `; ${q.set} average for the same group ${q.value.toFixed(1)}`).join("")).join("; ") + ".");
+      rows.map(r => `${r.label}, ${r.before.toFixed(1)} to ${r.after.toFixed(1)}, ${r.side.join(", ")}`).join("; ") + ".");
   }
 
   // ---------- 5c. Transfer calculator: expected first season at a power program ----------
@@ -1399,10 +1385,92 @@
     d3.select("#calc-note").text(`Projection from every transfer into a power program since 2021–22 who played at least 10 games (${PM.mid.players} from mid-majors, ${PM.power.players} from power programs), one straight line per origin. About 8 in 10 of those transfers land inside the range, which is the same width at every level; the line explains about a quarter of the variation, because role, fit and injuries matter too.` +
       (above ? " (above the highest scorer in the data; treat as a rough guide)" : ""));
     const summary = `${tierName[tier]}, ${fmt(v)} points a game last season: about ${fmt(P.y)} expected in her first season at a power program, likely range ${fmt(P.lo)} to ${fmt(P.hi)}. ${tierName[other]}: about ${fmt(O.y)}.`;
-    d3.select("#calc").attr("aria-label", "Range chart. " + summary);
+    d3.select("#calc").attr("aria-label", "Range chart. " + summary + " " + calcFitSummary());
     clearTimeout(calcLiveTimer);
     if (announce) calcLiveTimer = setTimeout(() => d3.select("#calc-live").text(summary), 450);
     drawCalc();
+    drawCalcFit();
+  }
+  // Purdue's incoming transfers against the national lines: actual first season vs the projection from last season's points.
+  const purdueIns = D.purdueTransfers.filter(d => d.direction === "in").map(d => {
+    const P = project(d.other_tier, d.ppg_before);
+    return { ...d, proj: P.y, inside: d.ppg_after >= P.lo && d.ppg_after <= P.hi, above: d.ppg_after > P.y };
+  });
+  function calcFitSummary(lead = "The panel below plots") {
+    const T = purdueIns, k = t => T.filter(d => d.other_tier === t);
+    const out = T.filter(d => !d.inside);
+    return `${lead} Purdue's ${T.length} incoming transfers since 2021–22 against the national lines: ${T.length - out.length} of ${T.length} fall inside the likely range for where they came from` +
+      (out.length ? ` (outside: ${out.map(d => `${d.name}, ${fmt(d.ppg_before)} to ${fmt(d.ppg_after)}`).join("; ")})` : "") +
+      `. ${k("mid").filter(d => d.above).length} of ${k("mid").length} from mid-majors and ${k("power").filter(d => d.above).length} of ${k("power").length} from power programs scored above their line.`;
+  }
+  function drawCalcFit() {
+    const n = tight("#calc-fit");
+    const { x: v, tier } = calc;
+    const T = purdueIns;
+    d3.select("#calc-fit-title").text(`Purdue's ${T.length} transfers against the national projection`);
+    d3.select("#calc-fit").attr("aria-label", "Scatter chart. " + calcFitSummary("This chart plots") + " Points a game the season before, from 0 to 25, against points a game in the first season at Purdue; a dashed line marks the same as last season.");
+    // Same left/right margins as the range chart above, so the input guides line up.
+    const m = { t: n ? 62 : 44, r: 14, b: 44, l: 10 };
+    const ph = n ? 236 : 250;
+    const f = frame("#calc-fit", m.t + ph + m.b, m);
+    const { g, w } = f;
+    const x = d3.scaleLinear().domain([0, 25]).range([0, w]);
+    const y = d3.scaleLinear().domain([0, 22]).range([ph, 0]);
+    const clipId = "calc-fit-clip";
+    f.svg.append("defs").append("clipPath").attr("id", clipId).append("rect").attr("width", w).attr("height", ph);
+    // Key: Purdue transfer dots, likely range band; wraps on phones.
+    const key = g.append("g").attr("transform", `translate(0,${-m.t + 12})`);
+    let kx = 0, ky = 0;
+    const kItem = (draw, label) => {
+      const t = key.append("text").attr("class", "anno").attr("y", ky + 4).text(label);
+      const iw = 26 + t.node().getComputedTextLength();
+      if (kx > 0 && kx + iw > w) { kx = 0; ky += 18; t.attr("y", ky + 4); }
+      draw(key.append("g").attr("transform", `translate(${kx},${ky})`)); t.attr("x", kx + 26); kx += iw + 16;
+    };
+    kItem(k => { k.append("circle").attr("cx", 5).attr("r", 4.5).attr("fill", C.mid).attr("stroke", C.mid); k.append("circle").attr("cx", 16).attr("r", 4.5).attr("fill", C.power).attr("stroke", C["power-ink"]); }, n ? "Purdue transfer (tap for details)" : "Purdue transfer, by where she came from (hover for details)");
+    kItem(k => { k.append("rect").attr("x", 0).attr("y", -5).attr("width", 10).attr("height", 10).attr("fill", C.mid).attr("opacity", 0.2); k.append("rect").attr("x", 10).attr("y", -5).attr("width", 10).attr("height", 10).attr("fill", C.power).attr("opacity", 0.25); }, "Likely range (about 8 in 10)");
+    // y-axis title above the plot; tick values sit on their grid lines at the left edge.
+    g.append("text").attr("class", "anno").attr("x", 0).attr("y", -10).text(n ? "↑ Points a game, first season at Purdue" : "↑ Points a game in her first season at Purdue");
+    g.append("g").selectAll("line").data(y.ticks(4)).join("line").attr("x1", 0).attr("x2", w).attr("y1", t => y(t)).attr("y2", t => y(t)).attr("stroke", C.rule);
+    const plot = g.append("g").attr("clip-path", `url(#${clipId})`);
+    // National bands and lines, one per origin; the origin chosen in the calculator is drawn stronger.
+    ["mid", "power"].sort(t => t === tier ? 1 : -1).forEach(t => {
+      const p = PM[t], on = t === tier, xs = [0, 25];
+      plot.append("path").attr("d", d3.area().x(d => x(d)).y0(d => y(Math.max(0, project(t, d).lo))).y1(d => y(project(t, d).hi))(xs))
+        .attr("fill", t === "mid" ? C.mid : C.power).attr("opacity", on ? 0.16 : 0.08);
+      plot.append("line").attr("x1", x(0)).attr("x2", x(25)).attr("y1", y(p.intercept)).attr("y2", y(p.intercept + p.slope * 25))
+        .attr("stroke", tierInk(t)).attr("stroke-width", on ? 2.5 : 1.5).attr("opacity", on ? 1 : 0.7);
+    });
+    // Same as last season (y = x).
+    plot.append("line").attr("x1", x(0)).attr("y1", y(0)).attr("x2", x(22)).attr("y2", y(22)).attr("stroke", C.ink).attr("stroke-width", 1).attr("stroke-dasharray", "4 4").attr("opacity", 0.7);
+    const ang = Math.atan2(y(22) - y(0), x(22) - x(0)) * 180 / Math.PI;
+    const lx = n ? 15.5 : 17.5;
+    g.append("text").attr("class", "anno halo").attr("transform", `translate(${x(lx)},${y(lx) - 6}) rotate(${ang})`).attr("text-anchor", "middle").text("Same as last season");
+    // Line labels inside the plot at the right end, along each line: power above its line, mid-major below its line.
+    ["power", "mid"].forEach(t => {
+      const p = PM[t], ang2 = Math.atan2(y(p.intercept + p.slope * 25) - y(p.intercept), x(25) - x(0)) * 180 / Math.PI;
+      const xe = 24.6, dy = t === "power" ? -7 : 15;
+      g.append("text").attr("class", "halo").attr("text-anchor", "end").style("font", "600 12.5px var(--sans)").style("fill", tierInk(t))
+        .attr("transform", `translate(${x(xe)},${y(p.intercept + p.slope * xe) + dy}) rotate(${ang2})`)
+        .text(n ? (t === "power" ? "Power-program line" : "Mid-major line") : (t === "power" ? "National line: from a power program" : "National line: from a mid-major"));
+    });
+    // The calculator's input as a vertical guide.
+    g.append("line").attr("x1", x(v)).attr("x2", x(v)).attr("y1", 0).attr("y2", ph).attr("stroke", C.down).attr("stroke-dasharray", "3 3");
+    // Purdue's transfers.
+    const dots = g.append("g").selectAll("g").data(T).join("g").attr("transform", d => `translate(${x(d.ppg_before)},${y(d.ppg_after)})`);
+    dots.append("circle").attr("r", 5.5).attr("fill", d => tierColor(d.other_tier)).attr("stroke", d => d.other_tier === "power" ? C["power-ink"] : "#fff").attr("stroke-width", 1.5);
+    // Label two: the furthest above her line (label to the left, clear of the lines) and the furthest below (to the right).
+    const byRes = T.slice().sort((a, b) => (b.ppg_after - b.proj) - (a.ppg_after - a.proj));
+    const lab = [byRes[0], byRes[byRes.length - 1]];
+    g.append("g").selectAll("text").data(lab).join("text").attr("class", "anno-strong halo").style("font-size", "12px")
+      .attr("text-anchor", d => d.ppg_after > d.proj ? "end" : "start")
+      .attr("x", d => x(d.ppg_before) + (d.ppg_after > d.proj ? -9 : 9)).attr("y", d => y(d.ppg_after) + 4).text(d => d.name);
+    dots.append("circle").attr("r", 12).attr("fill", "transparent")
+      .on("mousemove", (e, d) => showTip(e, `<b>${d.name}</b><br>${d.other_team} → Purdue, ${seasonLabel(d.season)}<br>${fmt(d.ppg_before)} points a game the season before<br>${fmt(d.ppg_after)} in her first season at Purdue<br>National line: ${fmt(d.proj)}`))
+      .on("mouseleave", hideTip);
+    g.append("g").attr("class", "axis").attr("transform", `translate(0,${ph})`).call(d3.axisBottom(x).ticks(5));
+    g.append("g").selectAll("text").data(y.ticks(4).filter(t => t > 0)).join("text").attr("class", "anno halo").attr("x", 0).attr("y", t => y(t) - 4).text(t => t);
+    g.append("text").attr("class", "anno").attr("x", w).attr("y", ph + 32).attr("text-anchor", "end").text("Points a game the season before");
   }
   function drawCalc() {
     const n = tight("#calc");
