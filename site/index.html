@@ -49,13 +49,7 @@
   .dek { font-size: clamp(19px, 2.4vw, 23px); line-height: 1.45; color: var(--ink); max-width: 760px; margin: 0 0 26px; }
   .byline { color: var(--muted); font-size: 14px; margin: 18px 0 0; }
   .hero-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px 16px; flex-wrap: wrap; }
-  .hero-callout { display: flex; gap: 22px; align-items: flex-end; margin-bottom: 8px; }
-  .hero-callout div { line-height: 1.15; }
-  .hero-callout b { display: block; font: 700 54px/1 var(--serif); }
-  .hero-callout .up b { color: var(--power-ink); }
-  .hero-callout .down b { color: var(--mid); }
-  .hero-callout span { font-size: 13px; color: var(--muted); }
-  .answer-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 32px; margin-top: 26px; align-items: start; }
+  .answer-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 26px; align-items: start; max-width: 760px; }
   .short-answer h2 { font: 700 13px/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
   .short-answer ol { list-style: none; margin: 0; padding: 0; counter-reset: a; }
   .short-answer li { counter-increment: a; position: relative; padding: 12px 0 12px 44px; border-top: 1px solid var(--rule); font-size: 16.5px; line-height: 1.5; }
@@ -148,8 +142,7 @@
     .figure { padding: 12px 12px 8px; margin: 12px 0 16px; }
     .wrap { padding: 0 14px; }
     .hero-fig { padding: 14px 14px 10px; }
-    .hero-callout b { font-size: 40px; }
-    .stat { grid-template-columns: 84px 1fr; gap: 12px; }
+      .stat { grid-template-columns: 84px 1fr; gap: 12px; }
     .stat b { font-size: 27px; }
     .short-answer li { padding-left: 34px; font-size: 16px; }
     .short-answer li::before { font-size: 22px; }
@@ -258,35 +251,26 @@
   <div class="wrap">
     <p class="kicker">NCAA Women's Basketball · 2005–06 to 2025–26</p>
     <h1>The Farm System</h1>
-    <p class="dek">Since the 2021 transfer rule changes, mid-majors have been losing their stars to power programs at a rate unseen before 2020–21. Have they become a farm system? And who wins the trade?</p>
+    <p class="dek">Since the 2021 transfer rule changes, power programs have been calling up mid-major stars at a rate unseen before. Have the mid-majors become a farm system? And who wins the trade?</p>
     <div class="figure hero-fig">
       <div class="hero-head">
         <div>
           <p class="fig-title">Mid-major stars called up to power programs: 2–3 a year before 2020–21, 33 in 2025–26</p>
         </div>
-        <div class="hero-callout" aria-hidden="true">
-          <div class="up"><b>33</b><span>called up, 2025–26</span></div>
-          <div class="down"><b>0</b><span>sent down, 2025–26</span></div>
-        </div>
       </div>
-      <div class="chart" id="hero-flow" role="img" aria-label="Column chart, 2017–18 to 2025–26. Mid-major stars called up to power programs rise from 2 or 3 a year to 33 in 2025–26. Power-conference stars who moved down to a mid-major: one in 2020–21, one in 2022–23, and none in every other season."></div>
-      <p class="note">Stars are team leading scorers with at least 250 points. Counted when they played for a D1 team in the other tier the next season, and labelled by the season they moved into. A power program's leading scorer was sent down only twice in nine seasons, so the one-way pattern is partly how stars are defined. <span class="hint-hover">Hover over any bar, dot or line in the charts for details.</span><span class="hint-touch">Tap any bar, dot or line in the charts for details.</span></p>
+      <div class="chart" id="hero-flow" role="img" aria-label="Column chart, 2017–18 to 2025–26. Mid-major stars called up to power programs rise from 2 or 3 a year to 33 in 2025–26."></div>
+      <p class="note">Stars are team leading scorers with at least 250 points. Counted when they played for a D1 team in the other tier the next season, and labelled by the season they moved into. <span class="hint-hover">Hover over any bar, dot or line in the charts for details.</span><span class="hint-touch">Tap any bar, dot or line in the charts for details.</span></p>
     </div>
     <div class="answer-grid">
       <div class="short-answer">
         <h2>The short answer</h2>
         <ol>
           <li><b>Yes, and a lopsided one.</b> 1 in 8 mid-major stars is now called up to a power program, where she scores about half as much.</li>
-          <li><b>Mid-majors lose more than power programs gain:</b> a mid-major whose star is called up does about 3.7 points a game worse the next season than one that kept her; the power program gains about 0.5, too little to tell from zero. <b>The gap between the tiers jumped in 2022–23, but transfers explain little of that jump.</b></li>
-          <li><b>Purdue's best portal returns came from proven mid-major scorers and power-program transfers</b> (groups of just 4 and 5 players), not mid-major depth.</li>
+          <li><b>Mid-majors lose the trade.</b> A mid-major whose star is called up does about 3.7 points a game worse the next season than one that kept her; the power program gains about 0.5, too little to tell from zero. And the scoring mid-majors get back for each point they send up fell from 1.26 to 0.48.</li>
+          <li><b>For Purdue, the portal follows a clear pattern.</b> Across the Big Ten and nationally, mid-major imports keep about half their scoring at any level and power-program transfers a little more, so a 10-point power transfer projects like a 17-point mid-major star. Purdue's own signings fit it.</li>
         </ol>
         <p class="byline">By Jamie Youngjin Cho · Boiler Up, Hammer Data Challenge 2026</p>
       </div>
-    <div class="stats">
-      <div class="stat"><b>1 in 4</b><span>of 2024–25 mid-major stars played for a new D1 team in 2025–26, nearly half of them at power programs (1 to 3 in 100 before 2020–21).</span></div>
-      <div class="stat"><b>1 for 2</b><span>points a game mid-majors got back from power-program transfers for every 2 they sent up in 2025–26 (all players). In 2021–22 more came back than went up.</span></div>
-      <div class="stat"><b>16 → 8</b><span>points a game for the typical (median) called-up star, before and after. Stars who stayed held their scoring.</span></div>
-    </div>
     </div>
   </div>
 </header>
@@ -572,7 +556,7 @@
 <section id="verdict">
   <div class="wrap">
     <p class="num"><span class="n">6</span>The verdict</p>
-    <h2>Who wins? No one clearly, but mid-majors lose.</h2>
+    <h2>Mid-majors lose the trade; no one clearly wins it.</h2>
     <div class="verdict-grid">
       <p><b>The players</b> trade a starring role for a season on a bigger stage, for most, likely their last in D1. NIL money isn't in the data, so whether it pays is theirs to judge.</p>
       <p><b>The mid-majors</b> lose their stars more often and get back about half the scoring they send up; the bench players sent down are a partial refill.</p>
@@ -970,7 +954,7 @@
     f.g.append("text").attr("class", "anno-strong").attr("x", xL).attr("y", -22).text(sh ? "Before" : "Last season at mid-major");
     f.g.append("text").attr("class", "anno-strong").attr("x", xR).attr("y", -22).attr("text-anchor", "end").text(sh ? "After" : "First season at power program");
     f.g.append("text").attr("class", "anno").attr("x", f.w / 2).attr("y", -22).attr("text-anchor", "middle").text("points per game");
-    const rose = d => d.ppg_after >= d.ppg_before;
+    const rose = d => d.ppg_after > d.ppg_before;
     const color = d => rose(d) ? C.ink : C.down;
     const sw = d => rose(d) ? 1.5 : 1.2, so = d => rose(d) ? 1 : 0.5;
     // Falling lines first, so the few rising (ink) lines sit on top.
@@ -1012,7 +996,7 @@
     drawSlope.highlight(highlighted);
     d3.select("#slope-caption").html(hit ? moverTip(hit).replace(/<br>/g, " · ") : defaultSlopeCaption);
   });
-  const up = movers.filter(d => d.ppg_after >= d.ppg_before).length;
+  const up = movers.filter(d => d.ppg_after > d.ppg_before).length;
   const defaultSlopeCaption = `<span class="hint-hover">Hover over</span><span class="hint-touch">Tap</span> a line to see the player.`;
   d3.select("#slope-caption").html(defaultSlopeCaption);
 
@@ -1487,7 +1471,7 @@
     const f = frame("#hero-flow", n ? 220 : 280, { t: 30, r: 4, b: 34, l: 4 });
     const x = d3.scaleBand().domain(rows.map(d => d.season)).range([0, f.w]).padding(n ? 0.16 : 0.22);
     const top = d3.max(rows, d => d.up);
-    const y = d3.scaleLinear().domain([-top * 0.16, top]).range([f.h, 0]);
+    const y = d3.scaleLinear().domain([0, top]).range([f.h, 0]);
     // Era band: seasons after the one-time transfer rule + NIL (2021-22 on).
     const rx = x(2022) - x.step() * x.padding() / 2;
     f.g.append("rect").attr("x", rx).attr("y", -24).attr("width", f.w - rx + 4).attr("height", f.h + 24).attr("fill", C.down).attr("opacity", 0.14);
@@ -1495,22 +1479,14 @@
     f.g.selectAll("rect.up").data(rows).join("rect").attr("class", "up")
       .attr("x", d => x(d.season)).attr("width", x.bandwidth()).attr("y", d => y(d.up)).attr("height", d => y(0) - y(d.up))
       .attr("fill", C.power);
-    f.g.selectAll("rect.down").data(rows.filter(d => d.down > 0)).join("rect").attr("class", "down")
-      .attr("x", d => x(d.season)).attr("width", x.bandwidth()).attr("y", y(0)).attr("height", d => y(-d.down) - y(0)).attr("fill", C.mid);
     f.g.append("line").attr("x1", 0).attr("x2", f.w).attr("y1", y(0)).attr("y2", y(0)).attr("stroke", C.ink).attr("stroke-width", 1.5);
     f.g.selectAll("text.v").data(rows).join("text").attr("class", "anno-strong").attr("text-anchor", "middle")
       .attr("x", d => x(d.season) + x.bandwidth() / 2).attr("y", d => y(d.up) - 6).style("font-size", n ? "12px" : "14px").text(d => d.up);
-    f.g.selectAll("text.d").data(rows.filter(d => d.down > 0)).join("text").attr("class", "anno").attr("text-anchor", "middle")
-      .attr("x", d => x(d.season) + x.bandwidth() / 2).attr("y", d => y(-Math.max(d.down, 0)) + 14).text(d => d.down);
-    // Direct label for the blue sliver (replaces the legend; the 33 / 0 callout carries the colours).
-    const firstDown = rows.find(d => d.down > 0);
-    if (firstDown) f.g.append("text").attr("class", "anno-strong").attr("text-anchor", "end").style("fill", C.mid)
-      .attr("x", x(firstDown.season) - 5).attr("y", y(0) + 14).text("Sent down");
     f.g.selectAll("text.s").data(rows).join("text").attr("class", "anno").attr("text-anchor", "middle")
       .attr("x", d => x(d.season) + x.bandwidth() / 2).attr("y", f.h + 26).text(d => n ? "'" + String(d.season).slice(2) : seasonLabel(d.season));
     f.g.selectAll("rect.hit").data(rows).join("rect").attr("class", "hit")
       .attr("x", d => x(d.season)).attr("width", x.bandwidth()).attr("y", 0).attr("height", f.h).attr("fill", "transparent")
-      .on("mousemove", (e, d) => showTip(e, `<b>${seasonLabel(d.season)}</b><br>Called up: ${d.up} mid-major leading scorers<br>Sent down: ${d.down} power-program leading scorers`))
+      .on("mousemove", (e, d) => showTip(e, `<b>${seasonLabel(d.season)}</b><br>Called up: ${d.up} mid-major leading scorers`))
       .on("mouseleave", hideTip);
   }
 

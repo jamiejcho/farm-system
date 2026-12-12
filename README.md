@@ -35,10 +35,10 @@ Yes, and a lopsided one. In each of the last two seasons, one in four mid-major 
 | Median power team minus the 25th-best mid-major | 3.7–8.9 (2006–22) → 10.1–10.7 (2023–26); capped 1.4–5.3 → 5.0–6.9 | `gap_by_season.csv` |
 | Top 16 power teams minus top 30 mid-majors (roughly the NCAA tournament field) | 14.9 (2022) → 17.9, 21.0, 22.6, 25.8 (2026); capped 10.0 → 14.0, which only matches 2017 (13.5) | `gap_by_season.csv` |
 | Purdue's transfer share, 2025–26 | 45% (3rd of 18 in the Big Ten) vs. 34% for the average power team and 24% across D1 | `findings.json` (`page_checks`), `big_ten_roster_mix.csv` |
-| Purdue's heaviest portal seasons | 2021–22 (32% of minutes), 2024–25 (30%), 2025–26 (45%), each after a losing season; 2023–24 (6%) followed a winning one | `purdue_seasons.csv` |
+| Purdue's heaviest portal seasons | 2021–22 (32% of minutes), 2024–25 (30%), 2025–26 (45%), each after a losing season; 2023–24 (about 7%) followed a winning one | `purdue_seasons.csv` |
 | Purdue's incoming transfers by type (first season at Purdue) | mid-major 15+ ppg (n=4): 16.5 → 9.0, 3 of 4 played 20+ mpg; mid-major under 15 (n=6): 8.9 → 4.2, 2 of 6; from power programs (n=5): 7.2 → 9.5, 4 of 5 | `purdue_transfers.csv` |
 | Purdue vs. Big Ten expectation (fit on last season's margin) | 2021–22 +5.0, 2022–23 +1.9, 2023–24 −6.2, 2024–25 −14.5 (all transfer minutes from mid-majors, 39% new to D1, 18th of 18), 2025–26 +4.2 (27% of minutes from power transfers) | `purdue_seasons.csv` |
-| Purdue's departures to other power programs vs. its mid-major imports | 10 departures: 73 ppg for Purdue → 70 at their new schools (6 of 10 in the new rotation); 10 mid-major imports: 120 ppg before → 61 at Purdue | `purdue_transfers.csv` |
+| Purdue's departures to other power programs vs. its mid-major imports | 10 departures: 73 ppg for Purdue → 70 at their new schools (6 of 10 played 20+ minutes there); 10 mid-major imports: 120 ppg before → 61 at Purdue | `purdue_transfers.csv` |
 | Movers' team: national rank / made NCAA tournament | 177 → 46 / 15% → 46% (stayers: 196 → 180 / 11% → 14%) | `mover_stage.csv` |
 | Talent exchange: points a game got back per point a game sent up | 1.26 (2022) → 0.98 → 0.68 → 0.70 → 0.48 (2026). Per game, because 2020–21 was shortened (season totals give 1.43 for 2022) | `talent_exchange.csv` |
 | Mid-major stars who moved up: change in points a game | −7.1 (stayed: −0.1; moved to another mid-major: −3.6) | `player_outcomes.csv` |
