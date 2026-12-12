@@ -31,6 +31,8 @@
   a { color: var(--mid); }
   .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
   .prose { max-width: 680px; }
+  .wrap.prose { max-width: 980px; }
+  .wrap.prose > * { max-width: 680px; }
   header.hero { padding: 72px 0 40px; border-bottom: 1px solid var(--rule); }
   .kicker { font: 600 13px/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--power-ink); margin: 0 0 14px; }
   h1 { font: 700 clamp(44px, 9vw, 84px)/1 var(--serif); margin: 0 0 20px; letter-spacing: -.01em; }
@@ -320,6 +322,7 @@
     <p class="num">6 · What it means</p>
     <h2>A wasteful farm system, and what to watch next</h2>
     <p><b>For a mid-major coach,</b> every star is now a flight risk, and keeping her matters. Teams that kept their leading scorer did about 3.6 points of margin better the next season than teams that lost her, however she left. Part of that difference is younger rosters at teams whose star came back; the minutes she plays alone are worth about 1.4 to 1.9 points. The bench players power programs send down are a real, if partial, refill.</p>
+    <p><b>For Purdue,</b> the portal pays off differently depending on where a player comes from. Since 2021–22, Purdue's 10 imports from mid-majors went from 12.0 points a game to 6.1, the same drop seen nationally, while its 5 imports from other power programs went from 7.2 to 9.5. Its own leading scorer has also left for another power school twice in five seasons, so retention matters on the middle rung too. These are small numbers, a pattern rather than proof.</p>
     <p><b>For fans,</b> March upsets by mid-majors have become rarer, and the ratings say that's the gap at the top, not bad luck. As long as that gap holds, expect few mid-major runs to the Sweet 16.</p>
     <p><b>What to watch:</b> 2025–26 was the first season of direct payments to athletes under the House v. NCAA settlement. It also brought the largest push from transfers yet and the 0–25 in March. One season can't show whether pay speeds up the call-ups. 2026–27 will be the first real test.</p>
   </div>
@@ -478,7 +481,8 @@
       .call(d3.axisBottom(x).ticks(narrow() ? 4 : 9).tickFormat(d => narrow() ? seasonLabel(d).slice(2) : seasonLabel(d)));
     [[2021, narrow() ? "Waiver" : "Transfer waiver"], [2022, narrow() ? "Rule + NIL" : "One-time rule + NIL"]].forEach(([s, t]) => {
       f.g.append("line").attr("x1", x(s)).attr("x2", x(s)).attr("y1", -8).attr("y2", f.h).attr("stroke", C.muted).attr("stroke-dasharray", "3 3");
-      f.g.append("text").attr("class", "anno").attr("x", x(s) + 4).attr("y", -12).text(t);
+      const left = narrow() && s === 2021;
+      f.g.append("text").attr("class", "anno").attr("x", left ? x(s) - 4 : x(s) + 4).attr("y", -12).attr("text-anchor", left ? "end" : "start").text(t);
     });
     const series = [
       { data: midExodus, key: "pct_moved_of_all", color: C.mid, name: "Mid-major stars who changed teams" },
