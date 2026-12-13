@@ -18,7 +18,7 @@ Entry for the Boiler Up, Hammer Data Challenge (NCAA Women's Basketball data set
 
 ### Working answer
 
-- **A farm system, and a lopsided one.** In each of the last two seasons, one in four mid-major stars changed teams, up from 1–3 in 100 before 2020–21. Between the tiers stars travel one way: 33 were called up in 2025–26 (1 in 8), and none came down.
+- **A farm system, and a lopsided one.** In each of the last two seasons, one in four mid-major stars changed teams, up from 1–3 in 100 before 2020–21. Between the tiers stars travel one way: 33 were called up in 2025–26 (1 in 8), and none came down that season (two in nine seasons).
 - **Called-up stars score about half as much** (median 15.8 → 8.3 points a game), usually for one season on a much bigger stage.
 - **Mid-majors come out behind on the trade, and the terms are getting worse.** A mid-major whose star is called up does about 3.7 points of margin worse the next season than one that kept her (95% interval 2.6 to 4.9), about the same as losing her any other way, except that she could have played that season at home; for up to 44% the mid-major loses more than one season. Part of the 3.7 may be younger rosters at teams that kept their star. Per game, mid-majors got back 1.26 points per point sent up in 2021–22 and 0.48 by 2025–26.
 - **Power programs gain too little to measure:** about 0.5 points of margin (−0.9 to 1.9). A mid-major point appears to be worth about a third as much at a power program as a point imported from another power program (a ratio of two model coefficients, so a loose estimate: anywhere from almost nothing to two-thirds); the per-point model gives −0.89 vs. +0.18 rating points per 100 points.
