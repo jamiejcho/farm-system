@@ -254,11 +254,11 @@
   <div class="wrap">
     <p class="kicker">NCAA Women's Basketball · 2005–06 to 2025–26</p>
     <h1>The Farm System</h1>
-    <p class="dek">Since transfer rules loosened in 2020–21, power programs have been calling up mid-major stars at a rate unseen before. Have the mid-majors become a farm system? And who wins the trade?</p>
+    <p class="dek">Since transfer rules loosened in 2020–21, power programs have gone from calling up 2 or 3 mid-major stars a year to 33 in 2025–26. Have the mid-majors become a farm system? And who wins the trade?</p>
     <div class="figure hero-fig">
       <div class="hero-head">
         <div>
-          <p class="fig-title">Mid-major stars called up to power programs: 2–3 a year before 2020–21, 33 in 2025–26</p>
+          <p class="fig-title">Mid-major stars called up to power programs: 2–3 a year from 2017–18 to 2019–20, 33 in 2025–26</p>
         </div>
       </div>
       <div class="chart" id="hero-flow" role="img" aria-label="Column chart, 2017–18 to 2025–26. Mid-major stars called up to power programs rise from 2 or 3 a year to 33 in 2025–26."></div>
@@ -269,7 +269,7 @@
         <h2>The short answer</h2>
         <ol>
           <li><b>Yes, and a lopsided one.</b> 1 in 8 mid-major stars is now called up to a power program, where she scores about half as much.</li>
-          <li><b>Mid-majors come out behind on the trade.</b> A mid-major that loses its star does about 3.7 points of margin a game worse the next season than one that keeps her, however she leaves (not all of it her doing); a call-up takes her at least a season early. The power program's gain is too small to measure.</li>
+          <li><b>Mid-majors come out behind on the trade.</b> A mid-major that loses its star does about the same however she leaves: about 3.7 points of margin a game worse the next season than one that keeps her (not all of it her doing). Call-ups make that happen more often, and at least a season early; the power program's gain is too small to measure.</li>
           <li><b>For Purdue: from mid-majors, sign proven scorers and plan for half their points.</b> Nationally, a 10-point power transfer projects like a 17-point mid-major scorer: about 9 points a game either way.</li>
         </ol>
         <p class="byline">By Jamie Youngjin Cho · Boiler Up, Hammer Data Challenge 2026</p>
@@ -490,7 +490,7 @@
       <p class="note">Gap in rating (margin adjusted for opponents and home court), points a game. Ratings average zero across D1 each season, so only the gap between the tiers is meaningful.</p>
     </div>
     <div class="prose">
-      <p>In 2022–23 the rating gap jumped 3.7 points, to about 24, and has edged up slightly since. <b>Part of the step is blowouts:</b> with every game's margin capped at 25 points, the jump is 2.5, and by 2025–26 the capped gap was back near its old high.</p>
+      <p>In 2022–23 the rating gap jumped from about 20 to about 24 points, and has edged up slightly since. <b>Part of the step is blowouts:</b> with every game's margin capped at 25 points, the jump is smaller (2.5 points), and by 2025–26 the capped gap was back near its old high.</p>
     </div>
     <details class="more wide">
       <summary>Every team's rating, season by season</summary>
@@ -533,7 +533,7 @@
     </details>
     <div class="prose">
       <h3>Transfers explain little of the 2022–23 jump</h3>
-      <p>A model built on section 4's exchange rates puts the transfers' push on the 2022–23 step at about a quarter of a point, against the 3.7-point jump in the gap, and it likely overstates (it predicts 2.3 points of widening since, against an actual 1.1). One candidate for the rest is the surge of attention and money toward power programs, which the data can't measure.</p>
+      <p>A model built on section 4's exchange rates puts the transfers' push on the 2022–23 step at about a quarter of a point, against the jump from about 20 to about 24, and it likely overstates (it predicts 2.3 points of widening since, against an actual 1.1). One candidate for the rest is the surge of attention and money toward power programs, which the data can't measure.</p>
     </div>
     <details class="more wide">
       <summary>Model estimate: the transfers' push on the gap, season by season</summary>
@@ -836,7 +836,7 @@
     const bx = x(2023) + 9;
     f.g.append("line").attr("x1", x(2022)).attr("x2", bx).attr("y1", y(s22.gap)).attr("y2", y(s22.gap)).attr("stroke", C.muted).attr("stroke-dasharray", "2 3");
     f.g.append("path").attr("fill", "none").attr("stroke", C.ink).attr("stroke-width", 1.5).attr("d", `M${bx - 4},${y(s22.gap)}H${bx}V${y(s23.gap)}H${bx - 4}`);
-    const stepT = [signed(s23.gap - s22.gap), `(capped ${signed(s23.gap_capped - s22.gap_capped)})`];
+    const stepT = [`${s22.gap.toFixed(0)} → ${s23.gap.toFixed(0)}`, `(capped ${s22.gap_capped.toFixed(0)} → ${s23.gap_capped.toFixed(0)})`];
     const sy = y((s22.gap + s23.gap) / 2);
     if (narrow()) stepT.forEach((t, i) => f.g.append("text").attr("class", "anno-strong halo").attr("x", bx + 5).attr("y", sy - 2 + i * 14).text(t));
     else f.g.append("text").attr("class", "anno-strong halo").attr("x", bx + 6).attr("y", sy + 4).text(stepT.join(" "));
