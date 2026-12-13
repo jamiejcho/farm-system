@@ -4,7 +4,7 @@ Entry for the Boiler Up, Hammer Data Challenge (NCAA Women's Basketball data set
 
 ## Research question
 
-> **Since the 2021 transfer rule changes, have mid-major programs become a farm system for the power conferences, and who actually wins the trade?**
+> **Since transfer rules loosened in 2020–21, have mid-major programs become a farm system for the power conferences, and who actually wins the trade?**
 
 "Mid-major" means any D1 team outside the six power conferences (ACC, Big East, Big Ten, Big 12, Pac-12, SEC), assigned season by season.
 

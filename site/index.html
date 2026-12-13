@@ -253,7 +253,7 @@
   <div class="wrap">
     <p class="kicker">NCAA Women's Basketball · 2005–06 to 2025–26</p>
     <h1>The Farm System</h1>
-    <p class="dek">Since the 2021 transfer rule changes, power programs have been calling up mid-major stars at a rate unseen before. Have the mid-majors become a farm system? And who wins the trade?</p>
+    <p class="dek">Since transfer rules loosened in 2020–21, power programs have been calling up mid-major stars at a rate unseen before. Have the mid-majors become a farm system? And who wins the trade?</p>
     <div class="figure hero-fig">
       <div class="hero-head">
         <div>
@@ -284,7 +284,7 @@
     <h2>A quarter of mid-major stars now move, nearly half of them up</h2>
     <div class="duo text-first">
       <div class="prose">
-        <p><b>Mid-major</b> means any D1 program outside the six power conferences (ACC, Big East, Big Ten, Big 12, Pac-12, SEC). Through 2019–20, 3 to 7 mid-major stars a year changed teams. From 2020–21, transfers could play right away; NIL money and an extra COVID-19 year arrived at the same time, so the data shows timing, not cause.</p>
+        <p><b>Mid-major</b> means any D1 program outside the six power conferences (ACC, Big East, Big Ten, Big 12, Pac-12, SEC). Through 2019–20, 3 to 7 mid-major stars a year changed teams. From 2020–21, transfers could play right away; NIL money (July 2021) and an extra COVID-19 year followed close behind, so the data shows timing, not cause.</p>
       </div>
       <div class="figure">
         <p class="fig-title">Mid-major stars changing teams: 1% in 2017–18, 25% in 2025–26 (12% called up)</p>
@@ -305,7 +305,7 @@
         <p class="caption" id="waffle-caption"></p>
       </div>
       <p>"Left D1" covers players who graduated or turned pro, but also those who sat out, were injured or moved to a non-D1 school. Counting only stars who stayed in D1, 52% changed teams in 2025–26, a figure inflated because fewer stars came back as the extra COVID-19 eligibility year ran out. The 2021–22 point rests on a smaller base: in the shortened 2020–21 season only 191 mid-major stars reached 250 points, against about 270 in other years. Players who sat out a season don't register as transfers, so all transfer rates here are lower bounds.</p>
-      <p>The rule dates: a blanket NCAA waiver let transfers play immediately in 2020–21, and in April 2021 the one-time transfer exception made that permanent from 2021–22 on. NIL rules changed on July 1, 2021 (sources under Method).</p>
+      <p>The rule dates: a blanket NCAA waiver let transfers play immediately in 2020–21, and in April 2021 the one-time transfer exception made that permanent from 2021–22 on. NIL rules changed on July 1, 2021 (sources under Method). The stars counted in 2020–21 changed teams before the December 2020 waiver.</p>
     </details>
   </div>
 </section>
@@ -411,7 +411,7 @@
         <span><i style="background:var(--power)"></i>Transfers from power programs</span>
       </div>
       <div class="chart" id="purdue-timeline" role="img" aria-label="Purdue by season, 2016–17 to 2025–26: average scoring margin against D1 teams with the Big Ten expectation, and where its minutes came from. Margin falls from +5.3 in 2022–23 to −12.6 in 2024–25, when returning players played 32% of minutes, players new to D1 39% and mid-major transfers 30%, and recovers to −2.8 in 2025–26, when 27% of minutes came from power-program transfers and 18% from mid-majors."></div>
-      <p class="note">Games against D1 opponents only; 2020–21 was shortened by COVID-19. Big Ten expectation: the margin a Big Ten team usually has the season after a given margin, so it already allows for the usual bounce-back (2021–22 on).</p>
+      <p class="note">Games against D1 opponents only; 2020–21 was shortened by COVID-19. Minutes start in 2017–18: the player analysis begins in 2016–17 (earlier box scores cover too few games), so there is no prior roster to trace 2016–17's minutes from. Big Ten expectation: the margin a Big Ten team usually has the season after a given margin, so it already allows for the usual bounce-back (2021–22 on).</p>
     </div>
     <div class="prose">
       <p><b>2024–25 was the low point:</b> with returning players on only 32% of minutes, Purdue went 9–19, last in the Big Ten by margin and 14.5 points below expectation. In 2025–26 it went 13–17, about 4 points better than expected, with power-program transfers on 27% of minutes; one season can't show they were the reason.</p>
@@ -1278,6 +1278,12 @@
         acc += val;
       });
     });
+    // Seasons with no earlier player data to trace minutes from (2016-17 is the first season of the player analysis).
+    rows.filter(d => d.transfer_share == null).forEach(d => {
+      const cx = x(d.season) + x.bandwidth() / 2, cy = y2(0.5);
+      const t = f.g.append("text").attr("class", "anno-d").attr("text-anchor", "middle").attr("pointer-events", "none").style("fill", "#9aa3ad");
+      (n ? ["n/a"] : ["No", "prior", "season", "data"]).forEach((l, i, a) => t.append("tspan").attr("x", cx).attr("y", cy + (i - (a.length - 1) / 2) * 14 + 4).text(l));
+    });
     if (!n) {
       const lastRow = tr[tr.length - 1]; let acc = 0;
       // Desktop: these right-side labels name each series, so the legend is shown on phones only.
@@ -1537,10 +1543,10 @@
     const x = d3.scaleBand().domain(rows.map(d => d.season)).range([0, f.w]).padding(n ? 0.16 : 0.22);
     const top = d3.max(rows, d => d.up);
     const y = d3.scaleLinear().domain([0, top]).range([f.h, 0]);
-    // Era band: seasons after the one-time transfer rule + NIL (2021-22 on).
-    const rx = x(2022) - x.step() * x.padding() / 2;
+    // Era band: transfers eligible at once (2020-21 waiver, then the one-time rule) + NIL (2021).
+    const rx = x(2021) - x.step() * x.padding() / 2;
     f.g.append("rect").attr("x", rx).attr("y", -24).attr("width", f.w - rx + 4).attr("height", f.h + 24).attr("fill", C.down).attr("opacity", 0.14);
-    f.g.append("text").attr("class", "anno-strong").attr("x", rx + 8).attr("y", -10).text(n ? "New rules →" : "One-time transfer rule + NIL →");
+    f.g.append("text").attr("class", "anno-strong").attr("x", rx + 8).attr("y", -10).text(n ? "New rules →" : "Transfers eligible at once, then NIL →");
     f.g.selectAll("rect.up").data(rows).join("rect").attr("class", "up")
       .attr("x", d => x(d.season)).attr("width", x.bandwidth()).attr("y", d => y(d.up)).attr("height", d => y(0) - y(d.up))
       .attr("fill", C.power);
