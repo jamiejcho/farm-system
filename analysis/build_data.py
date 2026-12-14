@@ -268,6 +268,27 @@ def ols(X: np.ndarray, y: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     return coef, se
 
 
+def turnover_table(con) -> None:
+    """Share of last season's minutes (primary team) a team lost before this season.
+
+    gone: players not in D1 the next season (mostly graduations, settled before
+    any import). lost: gone plus players who transferred out (some of those may
+    have left because a star was arriving). The *_nostar versions leave out the
+    team's leading scorer, so the mid-major star herself isn't controlled away.
+    """
+    con.execute("""
+        create or replace table turnover as
+        select a.season + 1 as season, a.team_id,
+               coalesce(sum(a.minutes) filter (where m.athlete_id is null or m.moved), 0) / sum(a.minutes) as lost,
+               coalesce(sum(a.minutes) filter (where m.athlete_id is null), 0) / sum(a.minutes) as gone,
+               coalesce(sum(a.minutes) filter ((m.athlete_id is null or m.moved) and a.scoring_rank <> 1), 0) / sum(a.minutes) as lost_nostar,
+               coalesce(sum(a.minutes) filter (where m.athlete_id is null and a.scoring_rank <> 1), 0) / sum(a.minutes) as gone_nostar
+        from player_season a
+        left join moves m on m.athlete_id = a.athlete_id and m.season = a.season + 1
+        group by all
+    """)
+
+
 def paradox(con) -> dict:
     """Who wins? Fallout for mid-majors; gain for power importers."""
     fallout = con.execute(f"""
@@ -292,8 +313,11 @@ def paradox(con) -> dict:
     """).df()
 
     # Same measure for every group: next-season change in margin, adjusted to a
-    # common starting margin (each group's own intercept, shared slope on last
-    # season's margin centred at the tier mean).
+    # common starting margin and a common share of last season's minutes lost to
+    # players who left D1, mostly graduations settled before any transfer (each
+    # group's own intercept, shared slopes, centred at the tier mean). The
+    # mid-major star's own minutes are left out of that share.
+    turnover_table(con)
     fate_rows = con.execute(f"""
         with fate as (
             select s.season, s.team_id,
@@ -305,10 +329,12 @@ def paradox(con) -> dict:
             left join moves m on m.athlete_id = s.athlete_id and m.season = s.season + 1
             where s.tier = 'mid' and s.scoring_rank = 1 and s.points >= {STAR_MIN_POINTS}
               and s.season between {ERA_START - 1} and (select max(season) - 1 from player_season))
-        select fate.team_id, fate, r0.margin as margin_before, r1.margin as margin_after
+        select fate.team_id, fate, r0.margin as margin_before, r1.margin as margin_after,
+               coalesce(l.gone_nostar, 0) as turnover
         from fate
         join team_results r0 on r0.team_id = fate.team_id and r0.season = fate.season
         join team_results r1 on r1.team_id = fate.team_id and r1.season = fate.season + 1
+        left join turnover l on l.team_id = fate.team_id and l.season = fate.season + 1
     """).df()
 
     def adjusted(df: pd.DataFrame, group: str, n_boot: int = 2000) -> list[dict]:
@@ -317,11 +343,11 @@ def paradox(con) -> dict:
 
         def fit(d: pd.DataFrame) -> np.ndarray:
             D = np.column_stack([(d[group] == g).astype(float) for g in groups])
-            X = np.column_stack([D, d.margin_before - d.margin_before.mean()])
+            X = np.column_stack([D, d.margin_before - d.margin_before.mean(), d.turnover - d.turnover.mean()])
             return np.linalg.lstsq(X, (d.margin_after - d.margin_before).values, rcond=None)[0][:len(groups)]
 
         D = np.column_stack([(df[group] == g).astype(float) for g in groups])
-        X = np.column_stack([D, df.margin_before - df.margin_before.mean()])
+        X = np.column_stack([D, df.margin_before - df.margin_before.mean(), df.turnover - df.turnover.mean()])
         y = (df.margin_after - df.margin_before).values
         coef = np.linalg.lstsq(X, y, rcond=None)[0]
         resid = y - X @ coef
@@ -344,11 +370,12 @@ def paradox(con) -> dict:
               and from_rank = 1 and from_points >= {STAR_MIN_POINTS}
             group by all)
         select t.season, t.team_id, coalesce(i.stars_in, 0) > 0 as imported,
-               r0.margin as margin_before, r1.margin as margin_after
+               r0.margin as margin_before, r1.margin as margin_after, coalesce(l.gone, 0) as turnover
         from tier t
         left join imports i using (season, team_id)
         join team_results r1 on r1.team_id = t.team_id and r1.season = t.season
         join team_results r0 on r0.team_id = t.team_id and r0.season = t.season - 1
+        left join turnover l on l.team_id = t.team_id and l.season = t.season
         where t.tier = 'power' and t.season >= {ERA_START}
     """).df()
     coef, se = ols(np.column_stack([importers.imported.astype(float), importers.margin_before]),
@@ -795,9 +822,11 @@ def trade_test(con, n_boot: int = 5000) -> dict:
             left join moves m on m.athlete_id = s.athlete_id and m.season = s.season + 1
             where s.tier = 'mid' and s.scoring_rank = 1 and s.points >= {STAR_MIN_POINTS}
               and s.season between {ERA_START - 1} and (select max(season) - 1 from player_season))
-        select fate.team_id, fate, r0.margin as mb, r1.margin as ma from fate
+        select fate.team_id, fate, r0.margin as mb, r1.margin as ma,
+               coalesce(l.gone_nostar, 0) as gone, coalesce(l.lost_nostar, 0) as lost from fate
         join team_results r0 on r0.team_id = fate.team_id and r0.season = fate.season
         join team_results r1 on r1.team_id = fate.team_id and r1.season = fate.season + 1
+        left join turnover l on l.team_id = fate.team_id and l.season = fate.season + 1
         order by fate.season, fate.team_id
     """).df()
     imp = con.execute(f"""
@@ -806,24 +835,26 @@ def trade_test(con, n_boot: int = 5000) -> dict:
             where moved and from_tier = 'mid' and to_tier = 'power'
               and from_rank = 1 and from_points >= {STAR_MIN_POINTS}
             group by all)
-        select t.season, t.team_id, coalesce(i.n, 0) > 0 as imported, r0.margin as mb, r1.margin as ma
+        select t.season, t.team_id, coalesce(i.n, 0) > 0 as imported, r0.margin as mb, r1.margin as ma,
+               coalesce(l.gone, 0) as gone, coalesce(l.lost, 0) as lost
         from tier t
         left join imports i using (season, team_id)
         join team_results r1 on r1.team_id = t.team_id and r1.season = t.season
         join team_results r0 on r0.team_id = t.team_id and r0.season = t.season - 1
+        left join turnover l on l.team_id = t.team_id and l.season = t.season
         where t.tier = 'power' and t.season >= {ERA_START}
         order by t.season, t.team_id
     """).df()
     groups = ["kept", "up", "side", "left"]
 
-    def loss(df: pd.DataFrame) -> float:
+    def loss(df: pd.DataFrame, ctl: list[str]) -> float:
         D = np.column_stack([(df.fate == g).astype(float) for g in groups])
-        X = np.column_stack([D, df.mb - df.mb.mean()])
+        X = np.column_stack([D, df.mb - df.mb.mean()] + [df[c] - df[c].mean() for c in ctl])
         c = np.linalg.lstsq(X, (df.ma - df.mb).values, rcond=None)[0]
         return float(c[0] - c[1])
 
-    def gain(df: pd.DataFrame) -> float:
-        X = np.column_stack([np.ones(len(df)), df.imported.astype(float), df.mb])
+    def gain(df: pd.DataFrame, ctl: list[str]) -> float:
+        X = np.column_stack([np.ones(len(df)), df.imported.astype(float), df.mb] + [df[c] for c in ctl])
         return float(np.linalg.lstsq(X, df.ma.values, rcond=None)[0][1])
 
     # Resample whole teams (each team appears in up to five seasons).
@@ -832,24 +863,44 @@ def trade_test(con, n_boot: int = 5000) -> dict:
         rows = {t: np.flatnonzero(df.team_id.values == t) for t in teams}
         return teams, rows
 
-    rng = np.random.default_rng(2026)
     ft, fr = by_team(fate)
     it, ir = by_team(imp)
-    ls, gs = [], []
-    for _ in range(n_boot):
-        ls.append(loss(fate.iloc[np.concatenate([fr[t] for t in rng.choice(ft, len(ft))])]))
-        gs.append(gain(imp.iloc[np.concatenate([ir[t] for t in rng.choice(it, len(it))])]))
-    ls, gs = np.array(ls), np.array(gs)
     ci = lambda a: [round(float(v), 2) for v in np.percentile(a, [2.5, 97.5])]
-    l0, g0 = loss(fate), gain(imp)
+
+    def spec(ctl: list[str]) -> dict:
+        rng = np.random.default_rng(2026)
+        ls, gs = [], []
+        for _ in range(n_boot):
+            ls.append(loss(fate.iloc[np.concatenate([fr[t] for t in rng.choice(ft, len(ft))])], ctl))
+            gs.append(gain(imp.iloc[np.concatenate([ir[t] for t in rng.choice(it, len(it))])], ctl))
+        ls, gs = np.array(ls), np.array(gs)
+        l0, g0 = loss(fate, ctl), gain(imp, ctl)
+        return {
+            "mid_major_loss_vs_keeping": round(l0, 2), "mid_major_loss_ci95": ci(ls),
+            "power_gain_from_import": round(g0, 2), "power_gain_ci95": ci(gs),
+            "loss_minus_gain": round(l0 - g0, 2), "loss_minus_gain_ci95": ci(ls - gs),
+            "share_of_resamples_loss_over_gain": round(float(np.mean(ls > gs)), 3),
+            "share_of_resamples_loss_over_twice_gain": round(float(np.mean(ls > 2 * gs)), 3),
+        }
+
+    base = spec([])
     return {
         "mid_major_teams": len(fate), "called_up_teams": int((fate.fate == "up").sum()),
         "kept_teams": int((fate.fate == "kept").sum()),
         "power_team_seasons": len(imp), "importer_team_seasons": int(imp.imported.sum()),
-        "mid_major_loss_vs_keeping": round(l0, 2), "mid_major_loss_ci95": ci(ls),
-        "power_gain_from_import": round(g0, 2), "power_gain_ci95": ci(gs),
-        "loss_minus_gain": round(l0 - g0, 2), "loss_minus_gain_ci95": ci(ls - gs),
-        "share_of_resamples_loss_over_twice_gain": round(float(np.mean(ls > 2 * gs)), 3),
+        # Unadjusted (last season's margin only), kept for comparison.
+        **base,
+        # Headline: same control on both sides for the share of last season's
+        # minutes lost to players who left D1 (mostly graduations, settled before
+        # any import, so the import can't have caused them).
+        "adjusted_for_players_leaving_d1": spec(["gone"]),
+        # Stricter check: also adjusts for teammates who transferred out; some may
+        # have left because a star was arriving, so this may over-adjust.
+        "adjusted_for_all_departures": spec(["lost"]),
+        "importer_minutes_lost_share": round(float(imp[imp.imported].lost.mean()), 3),
+        "non_importer_minutes_lost_share": round(float(imp[~imp.imported].lost.mean()), 3),
+        "importer_minutes_left_d1_share": round(float(imp[imp.imported].gone.mean()), 3),
+        "non_importer_minutes_left_d1_share": round(float(imp[~imp.imported].gone.mean()), 3),
         "bootstrap_resamples": n_boot,
     }
 

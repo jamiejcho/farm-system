@@ -60,61 +60,61 @@
     {
       "group": "kept star",
       "teams": 563,
-      "adjusted_change": 1.82,
+      "adjusted_change": 1.75,
       "se": 0.26,
       "ci95": [
-        1.42,
-        2.24
+        1.34,
+        2.15
       ]
     },
     {
       "group": "lost star to a power team",
       "teams": 132,
-      "adjusted_change": -1.89,
+      "adjusted_change": -1.91,
       "se": 0.54,
       "ci95": [
-        -2.9,
-        -0.89
+        -2.91,
+        -0.86
       ]
     },
     {
       "group": "lost star to another mid-major",
       "teams": 142,
-      "adjusted_change": -1.9,
+      "adjusted_change": -1.93,
       "se": 0.53,
       "ci95": [
-        -2.89,
-        -0.98
+        -2.88,
+        -0.96
       ]
     },
     {
       "group": "star left D1 (graduated or turned pro)",
       "teams": 453,
-      "adjusted_change": -1.76,
+      "adjusted_change": -1.65,
       "se": 0.29,
       "ci95": [
-        -2.36,
-        -1.23
+        -2.22,
+        -1.1
       ]
     },
     {
       "group": "power team did not import a star",
       "teams": 279,
-      "adjusted_change": 0.65,
+      "adjusted_change": 0.55,
       "se": 0.39,
       "ci95": [
-        0.0,
-        1.25
+        -0.09,
+        1.18
       ]
     },
     {
       "group": "power team imported a star",
       "teams": 111,
-      "adjusted_change": 1.16,
+      "adjusted_change": 1.42,
       "se": 0.62,
       "ci95": [
-        -0.04,
-        2.33
+        0.17,
+        2.64
       ]
     }
   ],
@@ -559,7 +559,50 @@
       1.39,
       5.1
     ],
+    "share_of_resamples_loss_over_gain": 1.0,
     "share_of_resamples_loss_over_twice_gain": 0.96,
+    "adjusted_for_players_leaving_d1": {
+      "mid_major_loss_vs_keeping": 3.66,
+      "mid_major_loss_ci95": [
+        2.53,
+        4.8
+      ],
+      "power_gain_from_import": 0.86,
+      "power_gain_ci95": [
+        -0.59,
+        2.28
+      ],
+      "loss_minus_gain": 2.79,
+      "loss_minus_gain_ci95": [
+        0.97,
+        4.71
+      ],
+      "share_of_resamples_loss_over_gain": 0.999,
+      "share_of_resamples_loss_over_twice_gain": 0.899
+    },
+    "adjusted_for_all_departures": {
+      "mid_major_loss_vs_keeping": 3.07,
+      "mid_major_loss_ci95": [
+        1.95,
+        4.24
+      ],
+      "power_gain_from_import": 1.71,
+      "power_gain_ci95": [
+        0.3,
+        3.08
+      ],
+      "loss_minus_gain": 1.35,
+      "loss_minus_gain_ci95": [
+        -0.43,
+        3.2
+      ],
+      "share_of_resamples_loss_over_gain": 0.937,
+      "share_of_resamples_loss_over_twice_gain": 0.432
+    },
+    "importer_minutes_lost_share": 0.561,
+    "non_importer_minutes_lost_share": 0.438,
+    "importer_minutes_left_d1_share": 0.347,
+    "non_importer_minutes_left_d1_share": 0.276,
     "bootstrap_resamples": 5000
   },
   "called_up_eligibility": {
