@@ -81,13 +81,17 @@
   /* Pull-stat band between sections */
   .verdict-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; margin-top: 8px; }
   .verdict-grid p { margin: 0; padding: 14px 16px; background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; font-size: 16px; line-height: 1.5; }
-  /* "What to watch": a full-width ink strip under the five verdict cards. */
+  /* "What to watch": a full-width ink strip under the verdict cards. */
+  .tests { list-style: none; margin: 8px 0 12px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .tests li { margin: 0; padding: 14px 16px; border: 1px solid var(--rule); border-radius: 10px; background: var(--panel); font-size: 16px; line-height: 1.5; }
+  .tests .mark { display: inline-block; font: 700 12px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; padding: 5px 9px; border-radius: 999px; margin-right: 8px; vertical-align: 2px; }
+  .tests .mark.yes { background: var(--ink); color: #fff; }
+  .tests .mark.barely { color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
   .verdict-grid p.watch { grid-column: 1 / -1; background: var(--ink); border-color: var(--ink); color: #fff; padding: 14px 20px; }
-  /* Desktop: three cards, then two wider ones, so the row has no empty cell. */
+  /* Desktop: two cards side by side, then the watch strip. */
   @media (min-width: 761px) {
     .verdict-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-    .verdict-grid p { grid-column: span 2; }
-    .verdict-grid p:nth-child(4), .verdict-grid p:nth-child(5) { grid-column: span 3; }
+    .verdict-grid p { grid-column: span 3; }
   }
   /* Phone: the verdict is a compact rule-separated list; the watch strip stays last. */
   @media (max-width: 640px) {
@@ -269,7 +273,7 @@
         <h2>The short answer</h2>
         <ol>
           <li><b>Yes, and a lopsided one.</b> 1 in 8 mid-major stars is now called up to a power program, where she scores about half as much.</li>
-          <li><b>After a call-up, the mid-major falls behind and the power program gains about a point.</b> Against mid-majors that kept their star, her old team's margin (points a game it wins or loses by) is about 3.7 worse the next season; against power programs that didn't import one, the program that signs her gains about 1, possibly nothing.</li>
+          <li><b>The farm falls behind; the big club gains about a point.</b> Her old team's margin is about 3.7 points a game worse the next season than at mid-majors that kept their star; her new team gains about 1, possibly nothing.</li>
           <li><b>For Purdue: count a mid-major scorer's points at half.</b> Nationally, a 10-point power transfer projects like a 17-point mid-major scorer: about 9 points a game either way.</li>
         </ol>
         <p class="byline">By Jamie Youngjin Cho · Boiler Up, Hammer Data Challenge 2026</p>
@@ -284,7 +288,7 @@
     <p class="num"><span class="n">1</span>The exodus</p>
     <h2>A quarter of mid-major stars now move, nearly half of them up</h2>
     <div class="prose">
-      <p><b>Mid-major</b> means any D1 program outside the six power conferences (ACC, Big East, Big Ten, Big 12, Pac-12, SEC). The share of mid-major stars changing teams rose from 1% to 3% a year through 2019–20 to 25% in 2025–26; 12% were called up. Since 2020–21 transfers can play right away, and NIL money (July 2021) and an extra COVID-19 year followed close behind, so the data shows timing, not cause. <b>Between the tiers, stars travel one way:</b> of the 70 stars who moved in 2025–26, 33 went up and 37 sideways; only two power-program stars came down in nine seasons. Counting all players, some still come down (section 4).</p>
+      <p><b>Mid-major</b> means any D1 program outside the six power conferences (ACC, Big East, Big Ten, Big 12, Pac-12, SEC). <b>We call it a farm system if it passes three tests:</b> stars flow one way, the teams that send them (the farm) fall behind, and the teams that receive them (the big club) get stronger. Through 2019–20, 1% to 3% of mid-major stars changed teams each year; in 2025–26, 25% did, and 12% were called up. Since 2020–21 transfers can play right away, and NIL money (July 2021) and an extra COVID-19 year followed close behind, so the data shows timing, not cause. <b>Between the tiers, stars travel one way:</b> of the 70 stars who moved in 2025–26, 33 went up and 37 sideways; only two power-program stars came down in nine seasons. Counting all players, some still come down (section 4).</p>
     </div>
     <details class="more wide">
       <summary>Every star, season by season, and how the count works</summary>
@@ -557,11 +561,14 @@
 <section id="verdict">
   <div class="wrap">
     <p class="num"><span class="n">6</span>The verdict</p>
-    <h2>Yes, a farm system: stars go up, play smaller roles, and the mid-majors they leave fall back</h2>
+    <h2>Yes, a farm system: stars flow up and the farm falls behind, but the big club gains only about a point</h2>
+    <ol class="tests">
+      <li><span class="mark yes">Yes</span><b>Stars flow one way.</b> Counting stars only, 33 were called up in 2025–26; two power-program stars came down in nine seasons.</li>
+      <li><span class="mark yes">Yes</span><b>The farm falls behind.</b> A mid-major that loses her does about 3.7 points a game worse than one that keeps her, as when she leaves any other way but at least a season early; in 2025–26, mid-majors as a group got back about half the scoring they sent up.</li>
+      <li><span class="mark barely">Barely</span><b>The big club gets stronger.</b> About 1 point a game, and in the main estimate possibly nothing (1.7 in the stricter check), partly because she arrives in a smaller role and scores about half as much.</li>
+    </ol>
     <div class="verdict-grid">
       <p><b>The players</b> trade a starring role for a season on a bigger stage, for most, likely their last in D1 (NIL money isn't in the data).</p>
-      <p><b>The mid-majors</b> lose their stars more often and, in 2025–26, got back about half the scoring they sent up.</p>
-      <p><b>The power programs</b> gain about 1 point of margin per call-up, possibly nothing, partly because she arrives in a smaller role.</p>
       <p><b>Purdue</b> should count a mid-major scorer's points at half: a 10-point power transfer projects like a 17-point mid-major scorer, and from mid-majors the 15+ scorers are the likeliest to earn starter minutes (74% against 41%).</p>
       <p class="watch"><b>What to watch:</b> 2025–26, the first season schools could pay players directly, brought 33 call-ups, up from 29; 2026–27 will show whether pay speeds them up.</p>
     </div>
